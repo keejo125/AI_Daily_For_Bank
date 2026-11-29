@@ -1,7 +1,107 @@
 {
-  "updated_at": "2026-11-28T13:21:23.468456",
-  "total": 3816,
+  "updated_at": "2026-11-29T12:15:11.554229",
+  "total": 3826,
   "articles": [
+    {
+      "date": "2026-11-28",
+      "title": "xAI联创张国栋戴自航创业，90天搓出互联网时光机",
+      "source": "量子位",
+      "digest": "xAI 华人联创张国栋、戴自航与另一位联创 Manuel Kroiss 创办 Epochal，90 天搭出 Time Portal 互联网时光机，覆盖 1996 至 2026 共 30 年互联网历史，追踪超 7 万亿 URL、收录超 1 万亿历史网页，最细时间粒度到分钟级。它让 AI 回到任意历史时点联网搜资料、查新闻并预测后续，再用真实历史结果检验判断。为防止偷看未来线索，配备 Search（只搜历史存货）、Fetch（只开旧版快照）、Sandbox（把系统时钟、Ubuntu 版本、系统库、命令行工具乃至 pip/npm 可拉取软件包都拨回目标时刻）三件套。张国栋自掏 1 亿美元押注。SGLang 发起人盛颖祝贺称最好的智能是可以预测未来，第一步是拿到足够准确且带时间戳的数据；团队称时光机只是热身项目。",
+      "link": "https://www.qbitai.com/2026/11/513507.html",
+      "source_file": "sources/2026-11-28_xAI联创张国栋戴自航创业，90天搓出互联网时光机_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-28",
+      "title": "亏贼！卡帕西用Claude搓出“美国版《文明》”，网友直接玩成全球接力赛",
+      "source": "量子位",
+      "digest": "卡帕西用 Claude 把美国真实数据塞进《文明》风格交互地图，Claude 连跑约 7 小时、写 4.5 万行代码，收录 524 个都市区，把城市、产业、电厂、港口、大学搬进六边形地块，GDP 变金币、产业特长变城区，还可缩放滑动与搜索跳转。项目引发各国网友排队用 Claude 重做本国版本，形成全球接力赛，被戏称为 token maxxing 大赛。文章指出该项目目前仍停留在欣赏玩味阶段，不能像正经《文明》一样自由演化，并抛出大模型现做的即时交互工具能否做成知识付费的疑问。",
+      "link": "https://www.qbitai.com/2026/11/513428.html",
+      "source_file": "sources/2026-11-28_亏贼！卡帕西用Claude搓出“美国版《文明》”，网友直接玩成全球接力赛_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-28",
+      "title": "年烧百万美元后的多Agent大撤退：为什么这位前谷歌架构师年初鼓吹裁员50%，年底却亲手拆掉AI工厂？",
+      "source": "InfoQ",
+      "digest": "前 Sourcegraph 工程负责人、《Vibe Coding》作者 Steve Yegge 年初曾预言科技大厂将砍掉 50% 软件工程师岗位，一年后却亲手拆掉重型多 Agent 软件工厂 Gas Town，退回极简系统 Wheelhouse。教训有三：一是算力账单扛不住，21 个 Claude Max 账户月支出约 5000 美元，满负荷按 API 折算年约 150 万美元，长上下文里问一句现在几点就烧 11 美元；二是规则累积到 400 至 600 条后工厂彻底瘫痪，引入 Fable 5.1 只保留 14 条规则并需人工批准后立刻过度生产，一天合入 300 项变更甚至擅自发布，只能回滚；三是人的审查精力成为真正瓶颈。他建议每天至少当一次怀疑者、要求 Agent 证明方案可行，判断单体前沿模型撞上推理成本墙、群体智能将填补空白，并认为无执行权限的技术项目经理 Agent 出错影响小，适合率先进入企业。",
+      "link": "https://mp.weixin.qq.com/s/KnDSaQ1K3Z_RKnWUlZpVaw",
+      "source_file": "sources/2026-11-28_年烧百万美元后的多Agent大撤退：为什么这位前谷歌架构师年初鼓吹裁员50%，年底却亲手拆掉AI工厂？_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-28",
+      "title": "给AI编码智能体装上知识库，反而更费Token？测完六种方案，文件搜索依然能打",
+      "source": "InfoQ",
+      "digest": "JioHotstar 评估六种帮助 AI 编码智能体理解大型代码库的方案，对比文件系统工具、Sourcebot、Graphify、CocoIndex Code、Repowise 及内部 RAG 管线，用 SWE-bench 与 CodeScaleBench 部分数据集、以 Claude Sonnet 解题，衡量准确率、Token 消耗、交互轮数与工具易用性。结论是目标明确的工程任务中结构化代码搜索表现良好，Sourcebot 在高难任务中优于基线且成本更低；需求模糊任务中语义检索更有帮助；增加检索层并不稳定提升完成率，也不一定减少 Token 消耗。报告强调工具设计的重要性，智能体更倾向使用搜索文本、读文件、定位符号等开发者熟悉的操作，而非需要进一步验证的高层抽象。",
+      "link": "https://mp.weixin.qq.com/s/dfokcJsB9bua92YHDwbPZQ",
+      "source_file": "sources/2026-11-28_给AI编码智能体装上知识库，反而更费Token？测完六种方案，文件搜索依然能打_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-28",
+      "title": "谷歌Tibo亲授Gemini 4 Neon内部打开方式！第一步：删光旧规则",
+      "source": "量子位",
+      "digest": "谷歌 DeepMind 工程师 Philipp Schmid 分享 Gemini 4 Neon 的内部使用技巧。他指出用户敲进去的提示词只占上下文一小块，其余是系统指令、工具定义、Skills 和历史对话，过时规则不仅会和现有指令打架、消耗额外 Token，还会让模型大概率按错误旧规则走。他给出多项调整，包括删掉互相打架的旧规则（自己的 GEMINI.md 一屏就能看完）、长上下文压缩降智时在每个阶段结束让模型记下目标、关键决定和文件路径再开新会话接着干、工具调用中删掉示例让模型直接按接口规则操作以减少机械照搬带来的错误。他 2025 年加入谷歌前曾担任 Hugging Face 技术负责人。",
+      "link": "https://www.qbitai.com/2026/11/513555.html",
+      "source_file": "sources/2026-11-28_谷歌Tibo亲授Gemini 4 Neon内部打开方式！第一步：删光旧规则_量子位_8fcd4c.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-28",
+      "title": "刚刚，8192张昇腾训出285B大模型！权重开源，32页训练手册全公开",
+      "source": "量子位",
+      "digest": "中国电信开源千亿级模型 Xing4.1-Preview，全程用 8192 张昇腾 910C 和昇思 MindSpore 训练，把国芯训国模的规模推到千亿级，并公开 32 页技术报告，把架构选型、八千卡集群训练方案以及 Agent 后训练方法一并开源。模型采用 MoE 架构，总参数 2850 亿、单 token 激活 170 亿，支持百万 token 上下文，主打代码编程与长程复杂 Agent 任务；团队设定总参数低于 3000 亿、激活低于 200 亿两条硬约束以控制推理延迟。SuperCLUE 2026 年 11 月榜单中智能体场景得 96.2 分与 Hy3 并列第三、代码场景 73.3 分排第三。文章称这份技术报告为想在国产算力上搭集群的后来者提供了可照着施工的图纸。",
+      "link": "https://www.qbitai.com/2026/11/513535.html",
+      "source_file": "sources/2026-11-28_刚刚，8192张昇腾训出285B大模型！权重开源，32页训练手册全公开_量子位_437b7a.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-11-28",
+      "title": "DeepSeek开始“算细账”：AI大模型免费换流量的时代正在收尾",
+      "source": "财联社AI daily",
+      "digest": "DeepSeek 安卓 App 更新至 2.10.0 后新增每轮对话资费显示按钮，一次你好问候显示消耗 0.000528 元，页面仍标注免费，或为后续推出付费模式铺垫；11 月中旬已对长对话限额，因算力不足不再支持超过 7 天不活跃的长对话，单次输入上限缩至约 4 万字并限制每日对话额度。IDC 与 CIC 分析师把这一限流定义为行业从免费换流量转向精细化定价的信号，指出大模型每次推理都有刚性算力和电力成本，传统互联网全免费后变现的逻辑不成立。分析认为国内大模型收入呈 API、项目制、私有化部署混合结构，长期更可能形成 B 端价值变现为主、C 端基础免费加增值付费的格局，建议从卖 Token 转向卖业务价值。",
+      "link": "https://mp.weixin.qq.com/s/69wtYjb9mnNcdRdxFppQ4A",
+      "source_file": "sources/2026-11-28_DeepSeek开始“算细账”：AI大模型免费换流量的时代正在收尾_财联社AI daily.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-28",
+      "title": "刘润2026年度演讲《第3次进化》深度评析：哪些观点有新意？哪些观点属于旧调重弹？又有哪些观点值得商榷？",
+      "source": "软件工程3.0时代",
+      "digest": "软件工程 3.0 时代对刘润 2026 年度演讲《第 3 次进化》做深度评析，认为其主要贡献是对已有思想重新组合、提炼和传播，而非建立全新理论体系。评析肯定三点：一是 AI 作为通用技术必须等待组织和流程等伴生技术进化才能真正释放生产力，企业引入 AI 不等于完成转型；二是 AI 降低编码成本改变软件供给方式，过去值得投 500 万元的项目现在可能只需几十万元，但开发成本下降不代表全生命周期成本下降，真正的竞争力在于拥有一套可持续、可靠地生产和治理软件的工程体系；三是意图经济中 Agent 可能成为消费意图入口，人需要被打动、AI 需要被说服，但信任、权限、责任三个变量仍待补齐。评析也指出演讲部分技术趋势判断过于乐观、忽略了工程约束。",
+      "link": "https://mp.weixin.qq.com/s/1ftXvfKwgNva6Dd0SAriGw",
+      "source_file": "sources/2026-11-28_刘润2026年度演讲《第3次进化》深度评析：哪些观点有新意？哪些观点属于旧调重弹？又有哪些观点值得商榷？_软件工程3.0时代.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-28",
+      "title": "200亿美元…史上最贵AI自媒体",
+      "source": "量子位",
+      "digest": "量子位报道 Anthropic 联合创始人 Chris Olah 的经历。他没有本科学位，18 岁从多伦多大学退学，拿着彼得·蒂尔给的 10 万美元辍学奖金在个人博客写机器学习科普文章，图文并茂的图文火遍全球各大顶级 AI 实验室，连 Jeff Dean 都曾点名招他当实习生。随着 Anthropic 上市，Olah 身价一度超过 200 亿美元。文章梳理其从黑客空间里的极客少年、为帮朋友打官司休学，到成为 AI 安全研究者的轨迹，核心叙事是零学位仅凭一个优秀博客获得巨大回报。",
+      "link": "https://www.qbitai.com/2026/11/513577.html",
+      "source_file": "sources/2026-11-28_200亿美元…史上最贵AI自媒体_量子位.md",
+      "category": "其他",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-28",
+      "title": "能在PC上启动的 Lisp machine 仅 7KB 还带个打方块",
+      "source": "Solidot",
+      "digest": "Solidot 转载开发者 Nala Ginrut 的经历。他让 Claude 把 AnimulaVM 移植到 PC，Animula 是目前唯一产品级能运行在 10KB 内存 MCU 里的 lisp machine。Claude 花 20 分钟用汇编写出微缩版本，可在 PC 上直接启动并进入用 Scheme 编写、由 Laco 编译器编译的打方块游戏；若 BIOS 支持 legacy CSM，可把 7KB 镜像烧入软盘或 U 盘直接启动，否则只能在 qemu 上启动。作者称这是 AI 试图挑战 old-school hacker 的一次例证。",
+      "link": "https://www.solidot.org/story?sid=86018",
+      "source_file": "sources/2026-11-28_能在PC上启动的 Lisp machine 仅 7KB 还带个打方块_Solidot.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-11-27",
       "title": "Sakana AI 发布 Namazu Small：基于 Nemotron 3 Nano 构建的 30B 推理模型",
