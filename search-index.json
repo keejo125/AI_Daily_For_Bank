@@ -1,7 +1,197 @@
 {
-  "updated_at": "2026-11-30T06:48:10.771981",
-  "total": 3839,
+  "updated_at": "2026-12-01T05:17:08.030309",
+  "total": 3858,
   "articles": [
+    {
+      "date": "2026-11-30",
+      "title": "Confluent 用 Agent 重写 Kafka 客户端翻车：测试全过，性能却因一行 sleep 彻底崩盘",
+      "source": "InfoQ",
+      "digest": "InfoQ 报道 Confluent 团队的工程复盘：两名资深工程师借助 AI 智能体，用近三个月尝试把 Apache Kafka 的 Java 客户端重写为 Rust。首轮基准测试暴露一个典型问题，代码顺利编译、移植的单元测试全绿，网络循环却每转一圈都执行一次 sleep，导致性能崩盘。团队扔掉第一版转换代码、收紧指令从头重做。之所以要动底层核心，是因为十余年来非 Java 客户端全靠 C 语言库 librdkafka 支撑，而 Kafka 一个典型版本包含二十项以上 KIP，两套实现难以同步。团队计划以 Java 客户端为参考实现，产出 Rust 核心后为 Python、JavaScript、.NET、C 加一层薄绑定。Confluent 首席工程师、Apache Kafka PMC 成员 Andrew Schofield 总结，AI 至今无法在无人看管下合理翻译复杂客户端，它放大的是工程师生产力而非取代工程师，所有 AI 翻译代码已按 Apache License 2.0 开源。",
+      "link": "https://mp.weixin.qq.com/s/1zC_3yXOF7HyEoFEt5bl1Q",
+      "source_file": "sources/2026-11-30_Confluent 用 Agent 重写 Kafka 客户端翻车：测试全过，性能却因一行 sleep 彻底崩盘_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "MCP大更新！和Skills合体了，能跑Agent自主循环",
+      "source": "量子位",
+      "digest": "量子位报道 Anthropic 在 MCP 诞生两周年之际宣布的一批新功能。MCP 服务器现在可以自带 Skills，Claude 接入后按需加载使用，开发者更新 MCP 服务器时 Skills 同步更新；Claude 还把连接器与 Skills 统一到插件入口下，一个插件可只包含连接器、只包含 Skills 或两者打包。这项名为 Skills over MCP 的功能已在 Claude 与 Claude Code 开启公开 Beta 测试。此外 MCP 服务器还能接手长时间运行的任务，在执行过程中主动向用户请求输入，甚至直接接收 PDF、表格、图片等文件。文章提到崔添翼对此评价万物皆插件，并关联到 DeepSeek Harness 此前更新插件市场、支持直接添加 Git 仓库作为插件来源。两者在插件化方向上形成呼应。",
+      "link": "https://mp.weixin.qq.com/s/47hPMoelUtaomrOPizTYxA",
+      "source_file": "sources/2026-11-30_MCP大更新！和Skills合体了，能跑Agent自主循环_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Netomi为企业解锁智能体网络：数字体验随客户探索动态生成",
+      "source": "OpenAI",
+      "digest": "OpenAI 官网客户案例介绍创业公司 Netomi 的企业级 agentic web 实践。Netomi 的 Agentic Digital Experience Studio 借助 OpenAI 的前沿智能，随每位客户的探索过程动态塑造品牌的数字体验。文章指出，大型企业服务数百万客户长期依赖分工，营销、商务、客服各管一段并各自考核目标；企业最初用 AI 与客户交互时，沿用了这种熟悉的角色划分。Netomi 的方案尝试让智能体贯穿客户旅程，把分散在各环节的关系与体验重新组织起来。该案例归类为 OpenAI 客户故事，展示前沿模型在企业数字体验场景中的落地方式。",
+      "link": "https://openai.com/business/customer-stories/netomi-2026",
+      "source_file": "sources/2026-11-30_Netomi unlocks the agentic web for the enterprise_OpenAI.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "OpenAI声明：人必须始终掌控未来，AI应最大化人的赋能",
+      "source": "OpenAI",
+      "digest": "OpenAI 发布由 Sam Altman、Greg Brockman 及公司署名的立场声明，核心观点是 AI 应当最大化人的赋能，并确保人始终掌控未来。声明称，这既是继续建设 AI 的理由，也是给超级智能相对人的能力上限设置边界的理由。文章列举 AI 已在加速科学发现、催生新企业、帮助寻找疾病疗法、强化国家安全包括防御网络威胁等方面发挥作用。OpenAI 主张在推进能力的同时明确限制，使技术发展保持在人可掌控的范围内。这是公司对 AI 治理与能力边界的公开表态。",
+      "link": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "source_file": "sources/2026-11-30_People must remain in control of the future_OpenAI.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Shopify 推出 Remote Dev，协调 AI 驱动的移动应用开发",
+      "source": "InfoQ",
+      "digest": "InfoQ 报道 Shopify 推出 Remote Dev 远程移动开发环境，用于协调 AI 驱动的移动应用开发。Shopify 工程师指出，并行运行多个智能体工作流会迅速占满开发机资源，三四个工作流就足以把笔记本压到极限，而且合上盖子任务就会中断。此前 Shopify 为 Web 与后端场景开发了 River，但 River 基于 Linux，无法构建 iOS 应用。Remote Dev 使用一组运行 Shopify 开发环境和 iOS 模拟器的远程 Mac，通过 SSH 访问，Android 模拟器跑在独立 Linux 虚拟机上，开发者可在同一 SSH 会话中并行构建与测试 iOS 和 Android 版本。每个 River 会话有独立环境，可让一个智能体调试 Android、另一个开发 iOS、还有一个测试 PR，全部并行推进。",
+      "link": "https://www.infoq.cn/article/p1T4GMO9EiC6Lz1AKswu",
+      "source_file": "sources/2026-11-30_Shopify 推出 Remote Dev，协调 AI 驱动的移动应用开发_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "“笑死，谷歌亲自教你怎么蒸馏 Gemini”",
+      "source": "InfoQ",
+      "digest": "InfoQ 报道谷歌发布的一份企业蒸馏操作指南。当一些模型厂商严防被蒸馏时，谷歌把从数据集准备、教师模型配置到学生模型训练、任务监控、结果评估的流程写成文档，连 API 请求示例和训练参数都备好。文档给出的务实理由是前沿模型对某些企业应用配置过高，企业更需要在保证任务质量前提下降低延迟和成本。优享阶段组合是以 Gemini 3.1 Pro 为教师、Gemini 2.5 Flash 为学生；开放的监督微调与蒸馏微调服务中，教师模型包括智谱 GLM-5.2 MaaS，学生模型包括 Qwen 3 和 Gemma 3 系列。其推理路径蒸馏属过程监督变体，让学生模仿旗舰模型的任务拆解、假设验证与逻辑回溯。企业只需提供 JSONL 格式提示词数据集，不必人工标注标准答案，教师模型自动生成目标回答与原始思考过程，文档建议至少准备一千个样本。",
+      "link": "https://www.infoq.cn/article/fWwXzAiVBZ2l6vbb3CdR",
+      "source_file": "sources/2026-11-30_“笑死，谷歌亲自教你怎么蒸馏 Gemini”_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "从微服务到智能体：分布式系统的下一次演进",
+      "source": "InfoQ",
+      "digest": "InfoQ 译文探讨分布式系统的下一次演进。核心观点是智能体 AI 系统把分布式系统设计从编排服务转向在运行时编排决策：与微服务不同，智能体系统引入由上下文、推理与工具选择驱动的非确定性执行路径，决策质量与延迟、可用性、吞吐量一样成为第一等的可靠性关注点，生产故障多表现为推理质量隐性下降而非明确系统错误。作者基于搜索、推荐与服务基础设施的运维经验指出，微服务解决的是服务分解，智能体解决的是决策分解，两者在控制流、状态管理与故障语义三个维度存在根本差异。有效的智能体架构需要有界自主、评估闭环以及混合式的确定性回退系统，可观测性与可靠性实践必须随之演进。",
+      "link": "https://www.infoq.cn/article/et5NTZgD7ZSiBz6p3I59",
+      "source_file": "sources/2026-11-30_从微服务到智能体：分布式系统的下一次演进_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "封号靠大 V 捞人、涨价靠用户抓包，Google 把 AI 编程用户惹毛了",
+      "source": "InfoQ",
+      "digest": "InfoQ 报道 Google 旗下 AI 编程工具 Antigravity 接连卷入两场争议。一名开发者准备使用 Antigravity 时整个 Google 账号突然被停用，事件引发数百万围观，最终以账号恢复、Google 承认风控误判告终。另一名开发者通过对照实验发现，升级到 1.5.17 版本后使用自定义 Agent 时 Gemini 的五小时及每周配额消耗是 1.5.16 版本的四倍，而默认 Agent 表现与此前一致，这一变化未出现在版本更新日志中。开发者在 GitHub 提交 Issue，Google 工程师确认差异化配额规则属有意设计并关闭 Issue，引来五百多个点踩。文章指出，随着 AI 编程工具深入日常工作流，开发者开始关注模型能力之外的问题，每天能用多少 AI、能否继续使用，以及这些规则何时变化、有多少可预知。",
+      "link": "https://www.infoq.cn/article/vVGey0MX14ae87Yev4Pk",
+      "source_file": "sources/2026-11-30_封号靠大 V 捞人、涨价靠用户抓包，Google 把 AI 编程用户惹毛了_InfoQ_62e208.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "让 AI Agent 学会数据可视化：15 条设计规则与实战经验 ｜ 技术实践",
+      "source": "InfoQ",
+      "digest": "InfoQ 译文介绍 Snowflake Cortex Agent 驱动的 Streamlit 应用 Chartify，其 Agent 遵循十五条规则选择图表类型、排序方式和配色方案，规则提炼自作者多年图表制作经验、五本数据可视化书籍及一篇图表设计论文。作者区分了 AI 驱动应用与 Agent：前者只做一次模型调用并返回内容，后者能查询数据、调用工具、查看返回结果再决定下一步。新版 Chartify 让 Agent 查询 Snowflake 数据、提出图表方案并按数据验证，验证失败有一次修改机会。文章最有价值的经验来自 Agent 完全做对的一次经历：Agent 按规则建议按营收从高到低排列各地区，图表却按字母顺序显示，问题出在渲染代码而非 Agent，由此作者指出除检查推荐结果外还要检查实际传给渲染器的内容，代码已收录在配套仓库。",
+      "link": "https://www.infoq.cn/article/Xaz0JDCXJEyAdoCu2ahF",
+      "source_file": "sources/2026-11-30_让 AI Agent 学会数据可视化：15 条设计规则与实战经验 ｜ 技术实践_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "马斯克围观“Claude攻破RSA”，反转了",
+      "source": "量子位",
+      "digest": "量子位报道围绕前沿 AI 攻破 RSA 传闻的一次反转。Anthropic 工程师 Steve Weis 在 X 上只发了一行字和一个网址，即密码学事件审查组 cirg.org，在 AI 破解密码传闻暗流涌动一周的敏感节点引发猜测：师出 RSA 发明人之一 Ron Rivest 门下、审查组又聚齐 21 位顶尖密码学家，官网还挂着即将发布的声明，很多人认定破解 RSA-2048 的就是 Claude，帖子浏览量突破五百万。随后 Steve Weis 澄清自己只是发链接分享这个由密码学家志愿组建、用于评估并协助应对密码分析进展的小组，并称未来会需要这样的机构和新发布渠道。评论区对这次乌龙反应激烈。极客公园的报道进一步指出，把密码学界逼进战时状态的并非硬件突破，而是过去两个月在纯数学领域狂飙突进的 AI。",
+      "link": "https://www.qbitai.com/2026/11/513838.html",
+      "source_file": "sources/2026-11-30_马斯克围观“Claude攻破RSA”，反转了_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "国芯训国模，真交卷了",
+      "source": "智东西",
+      "digest": "智东西报道中国电信星辰 AGI 实验室的开源主力模型 Xing4.1-Preview，其技术报告登上 Hugging Face Papers 榜首。该模型 2850 亿参数，全程在 8192 张国产昇腾芯片和国产 MindSpore 框架上完成预训练，是国内少见的从第一行代码到最后一轮预训练全跑在国产算力与框架上的千亿级主力模型。在 2026 年 11 月 SuperCLUE 两大生产力测评中，thinking 模式在智能体场景以 96.2 分并列第三，代码场景以 73.3 分位列第三。智东西围绕长程复杂智能体、智能体协同办公、深度研究、PPT 生成、代码开发五个场景实测：跨境电商断货应急调度中模型识破隐性约束并在 DAG 中做到读写分离、预埋回滚路径；协同办公中同时扮演三个 Agent 产出口径一致的三份文档，但在超长多文档并行生成时跨段校准仍有提升余地。",
+      "link": "https://mp.weixin.qq.com/s/Fjat7u1OYW0bQxzbf8Mr1w",
+      "source_file": "sources/2026-11-30_国芯训国模，真交卷了_智东西.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-11-30",
+      "title": "范式智能开源Phai-A1/Phai-M1：权重上线Hugging Face与ModelScope",
+      "source": "量子位",
+      "digest": "量子位报道范式智能（前第四范式）首批自研基础模型 Phai-A1、Phai-M1 开源，权重可在 Hugging Face 与 ModelScope 下载，支持本地部署、二次开发、领域微调与部署优化，距 11 月 18 日开放线上体验仅一周。Phai-A1 面向代码与 Agent 场景，为 35B MoE 架构，可在单张消费级显卡本地运行，官方称在 SWE-bench Verified 等六项软件工程与通用基准上领先同参数级别模型，推理速度更快，原生支持百万级上下文，后训练数据直接覆盖百万 Token 场景。Phai-M1 面向影视级视频生成，三分钟可生成十五秒音画同步高清视频。Phai 系列训练之初即考虑国产算力环境，已跑通基于国产算力平台的全部核心后训练流程。这是这家成立十二年的企业 AI 公司首次开放自研基础模型权重。",
+      "link": "https://www.qbitai.com/2026/11/513820.html",
+      "source_file": "sources/2026-11-30_范式智能开源Phai-A1_Phai-M1：权重上线Hugging Face与ModelScope_量子位.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Agent Sandbox极速版：从隔离运行时，走向企业级精细化治理",
+      "source": "阿里云基础设施",
+      "digest": "阿里云基础设施介绍智能体沙箱 Agent Sandbox 极速版，在兼容 E2B 开发体验的基础上补齐企业侧治理闭环。随着 Agent、Computer Use 与不可信代码执行成为 AI 应用标配，企业需要的不只是能跑起来的沙箱，而是可授权、可版本化、可多团队隔离的运行时平台。新版本以 Team 作为一级资源边界，通过受限 API Key 实现动作与能力级最小权限，再用模板与沙箱标签支持企业级分账，整套能力与阿里云 RAM、资源组、可观测体系对齐。文章以企业内部多场景共用沙箱为例指出，若仍是一把万能 Key 加一套默认规格，测试环境 Key 误配进生产、内部试跑与 C 端高峰挤在同一配额、算法组实验沙箱与线上会话混在同一资源池等问题会集中暴露。新版本让云沙箱从隔离执行环境演进为可运营的企业级 Agent 运行时。",
+      "link": "https://mp.weixin.qq.com/s/WsEO3FX0jMi6K2gRhkQksg",
+      "source_file": "sources/2026-11-30_Agent Sandbox极速版：从隔离运行时，走向企业级精细化治理_阿里云基础设施.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Agent如何跨Session持续工作？实测JiuwenAgentOS Hyper-Agent",
+      "source": "InfoQ",
+      "digest": "InfoQ 实测华为 openJiuwen 发布的 Hyper-Agent 架构，探讨 Agent 如何跨越 Session 持续工作。文章指出企业办公环境高度分散，员工可能同时使用飞书、钉钉、企业微信等平台，不同平台上下文难以互通，员工被迫充当上下文搬运工，反复转发记录、同步需求、解释背景。即便办公 Agent 能完成技术调研、文档生成到 PPT 制作等复杂任务，若只能在单一会话中工作，切换平台或开启新会话时仍需重新交代背景。Hyper-Agent 提出 Agent 不应与某个 Session 绑定，Session 只是底层调度资源，系统负责会话分配、并发调度与上下文接续，用户围绕任务本身而非会话推进工作。这一设计让 Agent 成为上下文的长期维护者，跨越不同会话与平台持续推进同一项任务。",
+      "link": "https://www.infoq.cn/article/RAa7xcRsVBzcQhxEMIVi",
+      "source_file": "sources/2026-11-30_Agent如何跨Session持续工作？实测JiuwenAgentOS Hyper-Agent_InfoQ_df8132.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "openJiuwen 首发 CoRSI：以协同演进，迈向 AI 研发下一代 AI",
+      "source": "CSDN",
+      "digest": "CSDN 刊文介绍 openJiuwen 首发并开源的协同自我改进引擎 CoRSI，它是 JiuwenAgentOS 的持续演进引擎，以 Artifact、Harness 与模型的协同演进为核心。文章梳理 RSI 发展的四个阶段：理论奠基、搜索与自博弈、大模型驱动的自我改进，以及 2026 年开始的研发自动化。CoRSI 将 RSI 界定为形成自我强化的改进闭环，一次改进需同时满足可验证、可保留、作用于后续自我改进三项条件，AI 辅助编程和一次性调参不算 RSI。演进对象分为 Artifact、Harness 和模型三类，成熟度分 R0 至 R4 五级，当前整体处于 R0 至 R2。工程落地普遍存在单点演进缺少协同、验证薄弱结果难采信、只看当前最优经验难积累、组件耦合难按需组合、缺少生产治理等不足。团队认为 RSI 当前主要瓶颈在改进的判定、保留与持续收益。",
+      "link": "https://mp.weixin.qq.com/s/EzWsc0iPL7qtiZ36gH5oNg",
+      "source_file": "sources/2026-11-30_openJiuwen 首发 CoRSI：以协同演进，迈向 AI 研发下一代 AI_CSDN.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "一键部署 AI 研发团队，AgentTeams v1.2.9 来了",
+      "source": "阿里云云原生",
+      "digest": "阿里云云原生发布 AgentTeams v1.2.9，新增一键部署 AI 研发团队，配套 Dashboard v1.4.4。文章指出 Vibe Coding 缩短了从想法到代码的时间，但要把编码提效延伸到整个研发周期，还需做好需求确认、开发与测试之间的交接及最终验收。新版团队可从 GitHub Issue 出发，分工完成分析、开发和独立测试，交付测试报告与待审核 PR，任务系统按依赖推进派发和交接，用户负责确认需求、审批工具调用并决定是否合并 PR。内置的 Cloud Native 研发小队是协作示例：Leader 默认每三十分钟对仓库做一次只读巡检，发现新 Issue 经管理员确认后创建任务，推送代码与创建 PR 需相应授权。小队按四角色分工，研发 Leader 拆解任务、定义节点依赖并汇总交付，Issue 分析员梳理需求，另有开发与独立测试角色，形成从 Issue 到待审核 PR 的完整链路。",
+      "link": "https://mp.weixin.qq.com/s/ZOQIfM9K1HbQez9fZ_CzLA",
+      "source_file": "sources/2026-11-30_一键部署 AI 研发团队，AgentTeams v1.2.9 来了_阿里云云原生.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "从写代码到定义意图：SDD与规约工程的理论与实践",
+      "source": "软件工程3.0时代",
+      "digest": "软件工程3.0时代刊文探讨从写代码到定义意图的转变。文章指出，当 AI Agent 能理解任务、分析代码库、设计方案、编写代码、执行测试甚至自主完成跨模块修改后，开发瓶颈已从编码能力与速度转向人是否准确表达真正想构建的系统、Agent 是否正确理解业务意图与质量约束、不同 Agent 能否在统一目标下协同。作者提出规约应成为人与 Agent 共同理解、协作和验证的依据，并阐述 SDD 规约驱动开发：先明确意图和规约，再由 Agent 按规约开展分析、设计、实现与验证，发现规约缺失或歧义就返回澄清修订，而非靠追加提示词修补代码。SDD 强调规约持续演进而非一次性写完文档。文章进一步提出规约工程，回答如何系统生产、管理、使用和验证规约，让规约从经验走向工程。",
+      "link": "https://mp.weixin.qq.com/s/I81TB3gl6QD6H6hj3QKmFw",
+      "source_file": "sources/2026-11-30_从写代码到定义意图：SDD与规约工程的理论与实践_软件工程3.0时代.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "体验「小豆」一周：国内最好的 PA，依然不够「好用」｜AI 上新",
+      "source": "极客公园",
+      "digest": "极客公园实测豆包旗下个人智能体小豆。11 月 24 日小豆开启邀请制公测，用户凭邀请码开通并获得免费额度。文章把小豆放到 Personal AI 赛道背景中观察：两个月前 Meta Muse 在北美上线四十天美国下载量破千万，点燃 Personal Agent 热度，此后 xAI Grok Bot、OpenAI Dots、Anthropic Claude Duet、创业公司 Instinct 密集跟进。但赛道热度跑在验证之前，Muse 上线两个月积累千万用户，30 日留存仅 17.1%。国内市场一度沉寂，腾讯元宝的小元内测链接迅速关闭，微信小微仍在灰度，阿里千问 Go 一个半月处于邀测状态。作者拿到邀请码后实测小豆，重点考察它是否真的认识用户，检验 Personal AI 能否把尝鲜用户沉淀为长期习惯。",
+      "link": "http://www.geekpark.net/news/374701",
+      "source_file": "sources/2026-11-30_体验「小豆」一周：国内最好的 PA，依然不够「好用」｜AI 上新_极客公园.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "腾讯想对豆包，再来一次「偷袭珍珠港」",
+      "source": "极客公园",
+      "digest": "极客公园分析腾讯在 AI 入口之争中的新打法。据 QuestMobile 今年 9 月数据，独立豆包 App 月活达 4.19 亿，是第二名千问的 2.65 倍，腾讯元宝月活仅 3733 万，正面追赶窗口基本关闭。腾讯把突破口放在元宝搜索：10 月下旬通过腾讯云对外开放搜索 API，11 月 11 日元宝搜索网页版上线；微信生态内 AI 搜索渗透更早，读公众号长文时 @元宝可生成结构化摘要，刷视频号可一键唤起 AI 提炼信息，负一屏 AI 搜索入口持续迭代。这些碎片化调用每天数以亿计，嵌入内容消费全流程，多数用户甚至未意识到触发了完整搜索引擎能力。文章把它类比为十年前微信靠春节红包在移动支付战场撕开缺口，疑问藏在微信里的元宝搜索会否成为下一个改写格局的红包。",
+      "link": "http://www.geekpark.net/news/374702",
+      "source_file": "sources/2026-11-30_腾讯想对豆包，再来一次「偷袭珍珠港」_极客公园.md",
+      "category": "国内",
+      "is_model_related": false
+    },
     {
       "date": "2026-11-29",
       "title": "Claude Code新模式来了！不换模型，Token消耗最高砍掉77%",

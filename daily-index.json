@@ -1,6 +1,18 @@
 {
   "issues": [
     {
+      "date": "2026-11-30",
+      "weekday": "周一",
+      "stats": {
+        "国际": 10,
+        "国内": 9,
+        "同业": 0,
+        "其他": 0,
+        "total": 19
+      },
+      "summary": "Confluent 用 Agent 重写 Kafka 客户端翻车：测试全过，性能却因一行 sleep 彻底崩盘/MCP大更新！和Skills合体了，能跑A..."
+    },
+    {
       "date": "2026-11-29",
       "weekday": "周日",
       "stats": {
