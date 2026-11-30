@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01T05:17:08.030309",
-  "total": 3858,
+  "updated_at": "2026-12-01T07:08:10.539695",
+  "total": 3863,
   "articles": [
     {
       "date": "2026-11-30",
@@ -9,6 +9,16 @@
       "digest": "InfoQ 报道 Confluent 团队的工程复盘：两名资深工程师借助 AI 智能体，用近三个月尝试把 Apache Kafka 的 Java 客户端重写为 Rust。首轮基准测试暴露一个典型问题，代码顺利编译、移植的单元测试全绿，网络循环却每转一圈都执行一次 sleep，导致性能崩盘。团队扔掉第一版转换代码、收紧指令从头重做。之所以要动底层核心，是因为十余年来非 Java 客户端全靠 C 语言库 librdkafka 支撑，而 Kafka 一个典型版本包含二十项以上 KIP，两套实现难以同步。团队计划以 Java 客户端为参考实现，产出 Rust 核心后为 Python、JavaScript、.NET、C 加一层薄绑定。Confluent 首席工程师、Apache Kafka PMC 成员 Andrew Schofield 总结，AI 至今无法在无人看管下合理翻译复杂客户端，它放大的是工程师生产力而非取代工程师，所有 AI 翻译代码已按 Apache License 2.0 开源。",
       "link": "https://mp.weixin.qq.com/s/1zC_3yXOF7HyEoFEt5bl1Q",
       "source_file": "sources/2026-11-30_Confluent 用 Agent 重写 Kafka 客户端翻车：测试全过，性能却因一行 sleep 彻底崩盘_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Gemini为何重回前沿：DeepMind新掌门解析递归自我改进RSI",
+      "source": "DeepTech深科技",
+      "digest": "DeepTech深科技报道谷歌DeepMind新任掌门人Kavukcuoglu关于Gemini重回前沿的解释。今年8月SemiAnalysis曾唱衰Gemini，称DeepMind不再是前沿实验室；随着Gemini 4 Argon、Carbon、Hydrogen、Neon相继发布，开发者评价好转，Neon在Artificial Analysis综合智能评测中位列全球第三，部分智能体任务超过Claude和GPT系列。Kavukcuoglu将扭转局面归因于布林推动的递归自我改进RSI。文中区分了知识蒸馏与RSI：前者以大模型当老师迁移能力降本，如Antigravity中Carbon规划审查、Hydrogen编写测试，使额度消耗减少24%、任务提速19%；后者试图用已有智能研发更强AI，让模型自主完成探索数据架构算法、提假设、跑实验、训练筛选候选的闭环。谷歌尚未实现完整闭环，但Gemini部分研发算力已交由AI智能体自主实验，AlphaEvolve发现的调度算法释放约0.7%全球计算资源，并将矩阵运算加速23%、训练时间缩短约1%。访谈也提出AI能否发现下一座山即实现范式跃迁的疑问。",
+      "link": "https://mp.weixin.qq.com/s/jD5Eh2B4GpE7TqUU6F7Vpw",
+      "source_file": "sources/2026-11-30_Gemini为什么突然又行了？DeepMind新掌门人：因为RSI_DeepTech深科技.md",
       "category": "国际",
       "is_model_related": false
     },
@@ -84,6 +94,16 @@
     },
     {
       "date": "2026-11-30",
+      "title": "吴恩达谈Agent：错误分析与评估驱动是团队分水岭，AI原生转型需十年",
+      "source": "奇点折射",
+      "digest": "奇点折射整理斯坦福CS 329Z课程炉边对话中吴恩达关于Agent的观点。吴恩达指出聊天机器人为完成工作而非学习设计，认知外包会损害学习，并援引宾夕法尼亚大学研究称使用聊天机器人的学生期末或数学闭卷成绩低17%。他认为人类在架构选择、产品优先级等判断型任务上仍占绝对优势。关于Agent开发，他强调优秀与较弱团队的根本差距在于能否坚持严谨的错误分析和评估驱动流程：项目早期快速搭建粗糙原型看它在哪里失败，中后期建立高质量基准测试集并做严格评估与CI回归测试，多数团队只掌握其中一端。他补充，自动化人类已知如何完成的任务较易，而挑战人类未知的任务时错误分析更为困难。代码方面他基本不再手动编写或逐行审查，但主张高风险代码仍需人工把关。对AI原生转型，他判断需要约十年，真正持久的差距在于如何把AI落到具体行业并重组团队。",
+      "link": "https://mp.weixin.qq.com/s/Z4iw4VbzPX6oyLq8GBnqZA",
+      "source_file": "sources/2026-11-30_聊天机器人不适合帮助人类学习，甚至表现很糟糕！AI大神吴恩达谈Agent：实现AI原生转型需要十年时间_奇点折射.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
       "title": "让 AI Agent 学会数据可视化：15 条设计规则与实战经验 ｜ 技术实践",
       "source": "InfoQ",
       "digest": "InfoQ 译文介绍 Snowflake Cortex Agent 驱动的 Streamlit 应用 Chartify，其 Agent 遵循十五条规则选择图表类型、排序方式和配色方案，规则提炼自作者多年图表制作经验、五本数据可视化书籍及一篇图表设计论文。作者区分了 AI 驱动应用与 Agent：前者只做一次模型调用并返回内容，后者能查询数据、调用工具、查看返回结果再决定下一步。新版 Chartify 让 Agent 查询 Snowflake 数据、提出图表方案并按数据验证，验证失败有一次修改机会。文章最有价值的经验来自 Agent 完全做对的一次经历：Agent 按规则建议按营收从高到低排列各地区，图表却按字母顺序显示，问题出在渲染代码而非 Agent，由此作者指出除检查推荐结果外还要检查实际传给渲染器的内容，代码已收录在配套仓库。",
@@ -101,6 +121,16 @@
       "source_file": "sources/2026-11-30_马斯克围观“Claude攻破RSA”，反转了_量子位.md",
       "category": "国际",
       "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Qwen-Audio-3.1-Live发布：全双工实时语音模型，边听边说边办事",
+      "source": "千问大模型",
+      "digest": "千问大模型发布Qwen-Audio-3.1-Live，一款面向实时通话与任务协作的全双工实时语音模型，支持边听、边说、边办事。用户可在模型回答时继续补充信息，模型据新内容调整回应。产品采用双流交错架构，把用户语音与模型状态放在同一时间线上，共同学习说什么与什么时候说；接话判断随交流持续更新以修正抢话和误停；表达持续生成，同传、跟读、声音调整与推理工具调用可边听边推进。配套实时协作Harness通过任务管理、上下文衔接和音频处理协调前后台，支持多任务并行，用户可随时补充条件、修改要求或取消任务。模型采用语音前台加可配置后台模型或业务系统的分工，已上线千问AI平台并提供API，适用于客服、移动办公、同声传译、车载语音等场景。",
+      "link": "https://mp.weixin.qq.com/s/4c2RjOa39oAhC9LMTjZiwQ",
+      "source_file": "sources/2026-11-30_Qwen-Audio-3.1-Live：边听、边说、边办事_千问大模型.md",
+      "category": "国内",
+      "is_model_related": true
     },
     {
       "date": "2026-11-30",
@@ -139,6 +169,16 @@
       "digest": "InfoQ 实测华为 openJiuwen 发布的 Hyper-Agent 架构，探讨 Agent 如何跨越 Session 持续工作。文章指出企业办公环境高度分散，员工可能同时使用飞书、钉钉、企业微信等平台，不同平台上下文难以互通，员工被迫充当上下文搬运工，反复转发记录、同步需求、解释背景。即便办公 Agent 能完成技术调研、文档生成到 PPT 制作等复杂任务，若只能在单一会话中工作，切换平台或开启新会话时仍需重新交代背景。Hyper-Agent 提出 Agent 不应与某个 Session 绑定，Session 只是底层调度资源，系统负责会话分配、并发调度与上下文接续，用户围绕任务本身而非会话推进工作。这一设计让 Agent 成为上下文的长期维护者，跨越不同会话与平台持续推进同一项任务。",
       "link": "https://www.infoq.cn/article/RAa7xcRsVBzcQhxEMIVi",
       "source_file": "sources/2026-11-30_Agent如何跨Session持续工作？实测JiuwenAgentOS Hyper-Agent_InfoQ_df8132.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Chatterfly发布：腾讯AI原生语音助手，语音直接成稿与执行任务",
+      "source": "腾讯云",
+      "digest": "腾讯云介绍腾讯AI原生语音助手Chatterfly正式上线。产品依托中文输入积累与天籁语音技术，在术语、符号、网址及轻声、嘈杂、弱网等复杂环境下稳定识别，支持声纹模式与个人词条记忆。其核心是语音+Skills模式，首期上线工作汇报、会议纪要、项目推进、营销文案、备忘与待办、VibeCoding提示词优化6个Skill，开启后结合当前场景自动选择，去掉语气词、理顺语序、分点归纳完成改写润色。除成稿外，语音还能直接下达任务，涵盖联网问答、文本创作、语音修改内容与同声传译，例如选中一段文字用一句话完成调结构、换人名、统一术语、删冗余与总结。目前已覆盖macOS、Windows、iOS、Android四端。",
+      "link": "https://mp.weixin.qq.com/s/DUnFpz_rk9BhBDrDoN9ZTA",
+      "source_file": "sources/2026-11-30_Chatterfly发布，我简单说几句_腾讯云.md",
       "category": "国内",
       "is_model_related": false
     },
@@ -189,6 +229,16 @@
       "digest": "极客公园分析腾讯在 AI 入口之争中的新打法。据 QuestMobile 今年 9 月数据，独立豆包 App 月活达 4.19 亿，是第二名千问的 2.65 倍，腾讯元宝月活仅 3733 万，正面追赶窗口基本关闭。腾讯把突破口放在元宝搜索：10 月下旬通过腾讯云对外开放搜索 API，11 月 11 日元宝搜索网页版上线；微信生态内 AI 搜索渗透更早，读公众号长文时 @元宝可生成结构化摘要，刷视频号可一键唤起 AI 提炼信息，负一屏 AI 搜索入口持续迭代。这些碎片化调用每天数以亿计，嵌入内容消费全流程，多数用户甚至未意识到触发了完整搜索引擎能力。文章把它类比为十年前微信靠春节红包在移动支付战场撕开缺口，疑问藏在微信里的元宝搜索会否成为下一个改写格局的红包。",
       "link": "http://www.geekpark.net/news/374702",
       "source_file": "sources/2026-11-30_腾讯想对豆包，再来一次「偷袭珍珠港」_极客公园.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-11-30",
+      "title": "OC AgentSpace发布：面向多Agent并发协作的桌面工作站",
+      "source": "腾讯开源",
+      "digest": "腾讯开源介绍OpenCloudOS推出的面向多Agent并发协作的桌面工作站AgentSpace。它将完整操作系统、真实图形桌面与Agent运行引擎封装为系统镜像，让开发机变成专属Agent工作机，并兼容任意主流Harness。平台将所有Agent会话收敛到统一Web控制台，每个Bot配备独立X11/VNC桌面与浏览器，支持后台并发执行代码与GUI软件操作，遇到验证码可全屏人工接管后再交还Agent。跨Harness之间可通过内置send_message异步传递文本与截图，Agent还可经系统MCP自主创建新Bot分工，并支持通过企业微信、微信等IM远程调度。控制台集成AgentSight观测面板，从Token成本核算、调用链回溯与内核级行为采集三个维度提供可观测性，识别失败重试循环、低缓存命中，自动提炼工作目录外写入、sudo提权等高风险动作线索。镜像提供ISO与qcow2两种格式。",
+      "link": "https://mp.weixin.qq.com/s/37mLB_7USC9fiCEZFxVVxg",
+      "source_file": "sources/2026-11-30_面向多 Agent 并发协作的桌面工作站：OC AgentSpace正式发布！_腾讯开源.md",
       "category": "国内",
       "is_model_related": false
     },
