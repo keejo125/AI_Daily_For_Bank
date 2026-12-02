@@ -1,7 +1,317 @@
 {
-  "updated_at": "2026-12-02T08:41:35.828714",
-  "total": 3885,
+  "updated_at": "2026-12-03T07:14:25.614997",
+  "total": 3916,
   "articles": [
+    {
+      "date": "2026-12-02",
+      "title": "Mistral 发布多模态嵌入模型 Clipstral：12 亿参数开放权重",
+      "source": "MarkTechPost",
+      "digest": "Mistral AI 发布 Mistral Multimodal Embed，代号 Clipstral，是 12.4 亿参数的开放权重嵌入模型，把图像、视频与多语言文本映射到同一向量空间。Apache 2.0 许可，附推理代码与技术报告。一个编码器即可支持图文检索、视频检索、零样本分类与去重，输出 1024 维 L2 归一化向量，两向量点积等于余弦相似度。可在单张 H100 或 H200 上运行。6 项图像检索基准平均 R@1 达 80.2，领先 Qwen3-VL-Embedding-2B 的 77.5；细粒度分类 V* 仅 40.3%，远低于人类的 98.6%。",
+      "link": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/",
+      "source_file": "sources/2026-12-02_Mistral AI Releases Mistral Multimodal Embed, a 1._MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Prior Labs 发布 TabPFN-4：可用千万行上下文的表格基础模型",
+      "source": "MarkTechPost",
+      "digest": "Prior Labs 发布表格基础模型 TabPFN-4，单次前向传播可用 1000 万行作为上下文，是上一代 100 万行上限的 10 倍。模型通过上下文学习预测新表格：把带标签训练行与未标签测试行一起输入，一次前向即返回结果，无需逐数据集训练或调参，已通过 Prior Labs API 开放，暂不开放权重。厂商预览报告称其在 10 项基准中的 9 项排名第一，在 10 万行以上表格任务中以 1560 Elo 领先次优模型 RealMLP 的 1268，但在 TabArena 上以 1984 Elo 略低于 LimiX-2 的 1994。",
+      "link": "https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/",
+      "source_file": "sources/2026-12-02_Prior Labs Releases TabPFN-4_ A Tabular Foundation_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-02",
+      "title": "刚刚，OpenAI全新GPT-6.2登场！",
+      "source": "新智元",
+      "digest": "OpenAI 在 AWS 大会发布 GPT-6.2 Cyber 网安模型。同日英国 AI 安全研究所公布测评，GPT-6.2 Astra 最快 5 小时击穿人类专家耗时 5 个月打造的最难网络靶场 Zero Energy，12 次测试全部攻破，上一代 GPT-6 Astra 有效运行的 11 次也全部成功，而开考前中位估计认为今年发布的模型无人能过关。Cyber 被纳入受控安全计划破晓，红线 Daybreak Red 做授权红队演练，蓝线 Daybreak Blue 负责日常代码审查与防守核验。配套方面，最高 2500 万美元额度定向补贴医疗、金融、交通等七大关键行业，并把 AWS 漏洞管理 Continuum 接入 Daybreak，按真实路径验证漏洞后推给 Codex 修补。",
+      "link": "https://mp.weixin.qq.com/s/dFcANuE45GPGLjaV2H1gzw",
+      "source_file": "sources/2026-12-02_刚刚，OpenAI全新GPT-6.2登场！_新智元.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-02",
+      "title": "刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了",
+      "source": "量子位",
+      "digest": "亚马逊云科技在 re:Invent 2026 发布首个开源前沿模型 Amazon Ergo，采用 MoE 架构，总参数 1.1 万亿、单 Token 激活 550 亿，上下文窗口 100 万 Token，最大输出 128K。在 DeepSWE、AutomationBench-AA 两项测试中获参评模型第二名，仅次于 Kimi K3.1 Pro，超过 Claude Opus 5.5 和 GPT-6 Astra；在 7 项编程测试中全部拿下参评美国开放权重模型第一。推理速度最高 2200 Token/s，标准模式每百万 Token 输入输出分别为 1 美元和 3 美元。权重已在 Hugging Face 开放，可通过 SGLang、vLLM 运行与微调。文章认为其推理快、成本低、擅长 Agent 任务，呼应了 AWS 关于 AI Agent 的趋势判断。",
+      "link": "https://www.qbitai.com/2026/12/514404.html",
+      "source_file": "sources/2026-12-02_刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了_量子位.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-02",
+      "title": "黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Coding和Agent",
+      "source": "量子位",
+      "digest": "华盛顿 GTC 上黄仁勋首次缺席，重磅议题由英伟达副总裁轮番讲解。英伟达官宣新一代旗舰开源模型 Nemotron 4，主攻 Coding 和 Agent，Super 版本 Token 吞吐量最高达同类模型 5 倍；同时首次推出专门承担决策任务的 8B 模型 Nemotron 3.5 Decision，用于判断该用哪个工具、找哪个模型、何时动用更昂贵的模型。文章还提到英伟达明年计划把 72 颗 Rubin 送入太空。",
+      "link": "https://www.qbitai.com/2026/12/514331.html",
+      "source_file": "sources/2026-12-02_黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Coding和Agent_量子位.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-02",
+      "title": "2026 年十大 AI 网关盘点：Bifrost、Portkey、LiteLLM、Kong 等",
+      "source": "MarkTechPost",
+      "digest": "介绍 AI 网关作为应用与模型供应商之间的控制层，用统一 API 提供路由、重试、故障转移、缓存、预算与日志。2026 年市场变化明显：Palo Alto Networks 于 5 月 29 日收购 Portkey，Mintlify 收购 Helicon 并使其进入维护模式，LiteLLM 在 3 月遭遇 PyPI 供应链攻击，网关选择已不只关乎功能，也关乎供应商与安全风险。文章给出分类建议：自托管性能最佳为 Bifrost，Go 二进制、Apache 2.0 许可、5000 RPS 下开销约 11 微秒；带护栏的最佳开源网关为 Portkey，MIT 许可、支持 1600 多个模型；采用最广的是 LiteLLM，拥有 5.38 万 GitHub 星、100 多家供应商；面向 API 平台团队推荐 Kong AI Gateway，把 LLM、MCP 与 A2A 流量统一在一套栈中；托管方案则以 Cloudflare 等为代表。",
+      "link": "https://www.marktechpost.com/2026/12/01/10-best-ai-gateways/",
+      "source_file": "sources/2026-12-02_10 Best AI Gateways in 2026_ Bifrost, Portkey, Lit_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Anthropic 详解 Claude Code 如何利用 AI 实现代码评审自动化",
+      "source": "InfoQ",
+      "digest": "Anthropic 介绍 Claude Code 团队的代码评审流程，结合多层自动化验证、AI 辅助评审与基于风险等级的人工审批。6 月至 9 月合并的 Pull Request 数量翻倍，需要 Revert 撤销的变更比例下降 40% 以上。创建 PR 前 Claude 运行测试、构建和 Linter，由独立 Agent 在新上下文中审查；PR 阶段评审 Agent 检查 Bug，多个 Agent 独立调查，再由另一组验证结果，安全问题未解决可直接阻止合并。人工审批按风险分级：低风险免审批，中风险一人，高风险两人，CI 等关键领域始终人工监督。评审最多三轮，一轮通过率从 65% 升至 78%，五轮以上比例从 8.9% 降至 1.5%。架构决策与最终结果仍由人负责，指挥 Agent 的人对生成代码承担责任。",
+      "link": "https://www.infoq.cn/article/RyGJNOKyhxROuw17mjb8",
+      "source_file": "sources/2026-12-02_Anthropic 详解 Claude Code 如何利用 AI 实现代码评审自动化_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Anthropic、OpenAI 掌门人同日 “刹车” 前沿模型升级的背后：AI 对齐为什么这么难？工程师该怎么解？",
+      "source": "51CTO技术栈",
+      "digest": "11 月 30 日，Anthropic CEO 阿莫迪发文宣布把下一代前沿模型预训练从 11 月推迟到 2027 年 1 月，至少延后六周，数十名技术人员从预训练转岗到对齐、安全、监控与保障，累计修复约 1.8 万个内部安全问题。他提出实验性速度限制：模型训练完成后设 14 天等待期，期间不得用于提升未来 AI 能力，并呼吁立法把间隔提高到强制性的 60 至 90 天。数小时后 OpenAI 的奥特曼与布罗克曼联名发文呼应，提出动态调整智能上限、跨过能力门槛前先证明安全保障两条原则，但未提政府监管与强制执行机制。文章梳理对齐难点与工程解法，指出 Anthropic 偏立法导向的硬限速，OpenAI 偏行业自愿的动态标准。",
+      "link": "https://mp.weixin.qq.com/s/N4u8LXciakLSzOCx-G14RA",
+      "source_file": "sources/2026-12-02_Anthropic、OpenAI 掌门人同日 “刹车” 前沿模型升级的背后：AI 对齐为什么这么难？工程师该怎么解？_51CTO技术栈.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "OpenAI 扩大 ChatGPT 主动式助手 dots 的开放范围",
+      "source": "OpenAI",
+      "digest": "OpenAI 把主动式个人助手 dots 扩展至全球 ChatGPT Plus 用户，并覆盖欧洲经济区、英国和瑞士的更多套餐。dots 已在 Plus、Pro、Business Standard 和 Business Premium 全球开放，在 ChatGPT Enterprise 默认启用。dots 能承担持续职责，主动发现并完成任务：发现账单异常涨价后寻找更优方案、留意已购商品降价并按用户批准发起退款、跨网站寻找符合预算的公寓、发现志愿活动日程冲突并协助调整排班；工作中可夜间寻找潜在客户、准备材料、更新演示文稿、剪辑短演示、标记可能影响发布的 Bug。",
+      "link": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "source_file": "sources/2026-12-02_Bringing dots to more people in ChatGPT_OpenAI.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Meta Muse Charm正式开售：299美元，把个人AI Agent装进口袋",
+      "source": "AI VISION",
+      "digest": "Meta 于 12 月 1 日开放订购独立 AI 硬件 Muse Charm，售价 299 美元，12 月 3 日在美国线下门店上市，购机赠 12 个月 Verizon 5G 服务。设备约 2 英寸 OLED 触控屏，可放口袋或挂钥匙扣，主打个性化 AI 角色，可设定名字、外观、服装、声音与说话风格。语音是主要交互方式，按压侧键即可实时连续对话。配前后双摄、麦克风、扬声器、指纹识别，支持蓝牙、Wi-Fi 与 5G，续航最长 24 小时，IP54 防尘防水。背后的个人 AI Agent 名为 Muse，目标是理解需求、调用第三方服务并执行任务，支持视觉识别、查询商品价格、从海报提取时间地点并协助安排日程。",
+      "link": "https://mp.weixin.qq.com/s/L1cO35lvLOcu36B65SmJPA",
+      "source_file": "sources/2026-12-02_Meta Muse Charm正式开售：299美元，把个人AI Agent装进口袋_AI VISION.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "OpenAI 与 AWS 在 re:Invent 扩大合作",
+      "source": "OpenAI",
+      "digest": "OpenAI 在 re:Invent 宣布扩大与 AWS 的合作，帮助企业加强网络防御并推动 AI 投入生产。OpenAI 模型在 Bedrock 上线不到 6 个月，增速超过任何其他供应商。开发者可在 Bedrock 使用 Astra 等前沿模型和 Codex，Bedrock Managed Agents for OpenAI 进入公开预览，帮助构建跨长程任务保持上下文的智能体。AWS 工程团队用 Codex 构建内部工具并推进代码审查。合格客户可通过 Daybreak Red 使用 GPT-6 Cyber、通过 Daybreak Blue 使用 GPT-6 Sol 和 Luna 发现应用漏洞并测试防御，GPT-6.2 Cyber 即将上线 Bedrock。摩根大通已在 Bedrock 上用 Cyber 模型做红队演练和渗透测试。",
+      "link": "https://openai.com/index/openai-aws-reinvent-2026",
+      "source_file": "sources/2026-12-02_OpenAI and AWS expand partnership at re_Invent_OpenAI.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "OpenAI 与 Salesforce 扩大合作，将 Salesforce 工作流引入 ChatGPT",
+      "source": "OpenAI",
+      "digest": "OpenAI 与 Salesforce 扩大合作，把销售、营销与收入运营工作流引入 ChatGPT，并用 OpenAI 模型驱动更多 Salesforce 产品。Salesforce 将向全体开发者和知识员工提供 ChatGPT Enterprise 与 Codex。增强版 Salesforce 插件进入测试，团队可在 ChatGPT 中语音查询客户信息，并把持续工作交给主动式助手 dots。插件新增 Marketing Cloud 与 Revenue Cloud 工作流，以及新的 Sales Cloud 技能。dots 是可承担持续工作的个人 AI 助手，可在 ChatGPT 或 Slack 中被指派任务，利用 Salesforce 客户信息准备材料、执行任务并跟进进展，用户无需迁移数据或替换既有流程。",
+      "link": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "source_file": "sources/2026-12-02_OpenAI and Salesforce expand partnership to bring _OpenAI.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "亚马逊爆更智能体全家桶！新模型、新芯片都来了，五大中国模型上桌",
+      "source": "智东西",
+      "digest": "智东西报道 AWS 在 re:Invent 密集发布 20 多项智能体相关产品，覆盖 Agentic AI 五层技术体系。底层推出 Nitro V7、基于 Graviton 5 的多个新实例、P7-VeraRubin UltraServer，Trainium4 UltraServer 预计 2027 年下半年投产，未来两年再部署 200 万颗英伟达 GPU。数据层推出 DuckDB Scales。推理层发布开源智能体模型 Ergo，标准版每秒 400 Token，高速版每秒 2000 Token。Bedrock 已提供 DeepSeek、MiniMax、月之暗面、阿里千问、智谱 GLM 等中国模型。AWS 与 OpenAI 扩大合作，符合条件客户可获总额 2500 万美元信用额度，有效期至 2027 年 3 月 31 日。",
+      "link": "https://mp.weixin.qq.com/s/PbYcm3co4h-y6mSYPnAW4Q",
+      "source_file": "sources/2026-12-02_亚马逊爆更智能体全家桶！新模型、新芯片都来了，五大中国模型上桌_智东西.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "刚刚，Claude登上Apple Watch！小扎的AI电子宠物刚开卖就尴尬了",
+      "source": "APPSO",
+      "digest": "Anthropic 推出 Claude 的 Apple Watch 版本，支持双向语音对话，用户可直接开口提问、收听回答，也能从最近的聊天继续交流。使用需 watchOS 26 及以上系统的 Apple Watch 和配对 iPhone，首次打开时保持 iPhone 在附近即可自动登录。同日 Meta 独立 AI 硬件 Muse Charm 正式开卖，售价 299 美元并附赠一年 Verizon 5G 服务，仅限美国地区；Meta 此前也已将个人 AI Agent Muse 搬上 Apple Watch。文章指出，当越来越多事情只需动嘴交给 AI，智能手机正迎来形态各异的新对手。",
+      "link": "https://mp.weixin.qq.com/s/MoKNQgRwQq8VRHi52NEl1g",
+      "source_file": "sources/2026-12-02_刚刚，Claude登上Apple Watch！小扎的AI电子宠物刚开卖就尴尬了_APPSO.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "微软 Ignite 2026 回顾：Copilot 成为工作操作系统，智能体治理走向生产环境",
+      "source": "InfoQ",
+      "digest": "Microsoft Ignite 2026 聚焦在生产环境运行 AI 智能体，微软把 Copilot 定位为工作操作系统，将智能体身份、治理和成本控制扩展到 Azure、Foundry、Entra 和 Defender。Nadella 提出客户必须能检查并独立验证 AI 行为，宣布与 NIST 智能体标准计划一致的 AI 透明度计划，并反对让模型审计模型的层层黑箱。Azure Cobalt 200 虚拟机正式发布，采用台积电 3 纳米工艺、132 个 Arm Neoverse V3 核心，已在 14 个区域运行，2026 年底扩展至 23 个区域，CPU 性能较 Cobalt 100 最高提升 50%。另有多 GPU 机密计算、AKS Kata CoCo 容器、Agent Sandbox 虚拟机级隔离、Agent Grid 统一策略等预览功能。",
+      "link": "https://www.infoq.cn/article/pCC6pesrYxWGuG0xVO1N",
+      "source_file": "sources/2026-12-02_微软 Ignite 2026 回顾：Copilot 成为工作操作系统，智能体治理走向生产环境_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "新人更吃香，老程序员反而要重新证明自己！亚马逊经理：企业对工程师的要求正在分化",
+      "source": "51CTO技术栈",
+      "digest": "前亚马逊工程师、AI 评论作者内特·B·琼斯整理与创业者、企业从业者交流时发现的工作变化。一些公司更愿招初级工程师，因为新人会问更好的问题、更好奇、愿意尝试更多办法；资深候选人则被追问经验究竟能解决什么难题，并对投入效果负责。核心变化是用会 AI 已难单独成为优势，尤其当一项工作可被 Agent 接手。他把注意力放到 Agent 运行之后：谁有权修改数据、多个 Agent 同时写入会怎样、能否及时发现并停止错误行为。以零售企业为例，Agent 归并商品规格后团队却难追踪改动来自哪里、由谁接手，熟悉系统的工程师价值在于追踪问题、让系统保持可靠。",
+      "link": "https://mp.weixin.qq.com/s/15eO3GJK3PAcqw2c5BkPdQ",
+      "source_file": "sources/2026-12-02_新人更吃香，老程序员反而要重新证明自己！亚马逊经理：企业对工程师的要求正在分化_51CTO技术栈.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "深度｜谷歌CEO万字访谈：跨产品 Personal Agent 将统一谷歌全家桶体验，RSI 还很遥远",
+      "source": "Z Finance",
+      "digest": "Alphabet CEO 皮查伊接受 Big Technology 播客访谈，阐述谷歌 AI 战略。核心观点包括：不会满足于够用的模型，前沿能力本身是战略优势；前沿研究算力投入优先于部分短期商业收益，已放弃一些云业务收入；算力短缺需提前两三年下注；AI 基建有真实需求，但电力、内存等瓶颈可能造成局部过度建设。下一阶段产品形态是多个智能体持续协作，个人智能体携带用户上下文，统一 Gemini、搜索、Gmail 和 Workspace 体验。AI 正参与模型研发，但距完全自主的递归自我改进仍远，安全需多层防护与独立评估。世界模型被其视为通往通用智能的重要路径。",
+      "link": "https://mp.weixin.qq.com/s/n4ntDXqHgMYPxkrtUJgRBQ",
+      "source_file": "sources/2026-12-02_深度｜谷歌CEO万字访谈：跨产品 Personal Agent 将统一谷歌全家桶体验，RSI 还很遥远_Z Finance.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "走出 IDE 窗口，JetBrains 把代码智能交给 Agent",
+      "source": "InfoQ",
+      "digest": "Rider 2026.3 的启动画面因一个操纵机械臂切割宝石的拟人形象引发 Why 式讨论，把 JetBrains 近两年的产品变化重新放到聚光灯下。2026 年 9 月 22 日，CEO Kirill Skrygan 发文正式推出 JetBrains Air，把过去半年围绕 Agentic Development 的尝试，包括开发环境、Central、共享上下文、云端 Agent、自动化、治理与 AI 成本控制统一收拢。Skrygan 表示，整个软件开发系统可以集中在一个窗口中的时代即将结束。JetBrains 正从个人开发者工作台扩展到完整软件生产过程，重新定义 IDE 边界：Agent 如何被启动、执行、协调、审查和治理。",
+      "link": "https://www.infoq.cn/article/AMagQR0OG5ktWENMNg1R",
+      "source_file": "sources/2026-12-02_走出 IDE 窗口，JetBrains 把代码智能交给 Agent_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "黑粉头子都表示“Gemini真香”，DeepMind 后训练掌门人揭秘：10 万人肉实战喂出的谷歌翻身仗",
+      "source": "InfoQ",
+      "digest": "InfoQ 编译对 DeepMind 后训练副总裁 Melvin Johnson 与开发者体验负责人 Omar Sanseviero 的专访。从 Argon、Carbon、Hydrogen 到 Gemini 4 Neon，谷歌两个月内扭转舆论：曾批评 Argon 架构审查中 92 条陈述有 47 条与事实不符的 Theo Browne，在 Neon 上线第二天发文认栽；开发者 Philipp Schmid 称换用 Neon 后删掉了几乎所有项目级 AGENTS.md 和 GEMINI.md 规则文件。后训练团队不再盯外部榜单，而是把收购来的 Antigravity 真实开发工具当训练环境，让超 10 万名谷歌内部工程师高强度实战打磨；升级评分器严打偷懒作弊，考察代码在工程中的可合并性，并把真实用户偏好注入训练流程。",
+      "link": "https://www.infoq.cn/article/SA6Z38zWz6WxFIzmdoO5",
+      "source_file": "sources/2026-12-02_黑粉头子都表示“Gemini真香”，DeepMind 后训练掌门人揭秘：10 万人肉实战喂出的谷歌翻_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "影视飓风给大模型出了一道调色题，11 个顶尖模型集体翻车",
+      "source": "InfoQ",
+      "digest": "影视飓风联合多所高校研究者 11 月 24 日在 arXiv 提交论文，推出面向真实影视制作场景的评测基准 MediaStormBench。其中 CameraLogBench 考察：视频素材丢失原始编码信息时，AI 能否仅凭画面识别相机 Log 曲线为后期调色提供依据。11 款顶尖模型最高正确率仅 20%，即使固定选同一答案也能超过其中 7 款，Claude Opus 5.5 猜对了品牌却选错 Log 曲线。研究收集 330 段专业实拍素材，覆盖 20 台相机机身和 12 种官方 Log 曲线。进一步测试发现，看懂画面和准确测量画面之间仍有不小距离。",
+      "link": "https://www.infoq.cn/article/FcdHdIKS3efQBtf3Qjro",
+      "source_file": "sources/2026-12-02_影视飓风给大模型出了一道调色题，11 个顶尖模型集体翻车_InfoQ.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-02",
+      "title": "AI Infra 的下一场效率革命：从极致优化到自我进化",
+      "source": "InfoQ",
+      "digest": "一个 AI Agent 连续工作 40 小时，把 GPU 算子性能提升至原来的 1.55 倍，成本不到一万元。整个过程中 AI 反复编写代码、调用编译器、运行程序、检查计算结果，并根据真实硬件返回的性能数据修改优化方案。长期从事软硬件协同研究的戴国浩团队正探索 RSI（递归自我改进）方向。文章指出，过去几年大模型基础设施的核心命题是用更多 GPU、更大规模集群生产 Token，但随着 Agent 兴起，算力需求正在变化，高度依赖工程师经验的底层优化工作，正变成 AI 可自主执行、反复试错的工程流程。",
+      "link": "https://mp.weixin.qq.com/s/AYg4PabdBPSmynE54tJxOg",
+      "source_file": "sources/2026-12-02_AI Infra 的下一场效率革命：从极致优化到自我进化_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "AI Native 落地的天坑地缝：不是模型不够强，是组织装不下概率",
+      "source": "InfoQ",
+      "digest": "TGO 鲲鹏会广州十月分会走进伊的家与伊智科技，苏煦烽分享企业从 AI 试点走向生产时遇到的问题。以广告投放为例，方案从初稿到能向客户确认，中间还要核对点位、档期和投放条件，AI 可以把初稿写得更快，但跨部门逐项确认的链路并未改变，从客户需求到可交付结果的周期没有等比缩短。团队为此重排流程、验证结果并处理例外。核心观点是：不是模型不够强，而是组织装不下概率，企业需要重新设计流程和责任边界，来承接 AI 的概率性输出。",
+      "link": "https://www.infoq.cn/article/aL0OyeDH84VB9Ygw8RvJ",
+      "source_file": "sources/2026-12-02_AI Native 落地的天坑地缝：不是模型不够强，是组织装不下概率_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "AI 越来越强，为什么你的 AI 项目还在推倒重来？",
+      "source": "InfoQ",
+      "digest": "从学提示词、建知识库做 RAG，到搭 Workflow、做 Agent，再到 MCP、Skill、Memory、Harness、Agent Loop，技术与概念不断涌现。两年前搭建一个智能体可能只需要在平台上拖拽节点，如今能力边界已大幅拓展。文章追问：去年搭建的智能体，今年还有多少人在用？指出企业 AI 应用开发方式变化很快，每次技术演进都在拓展能力边界，也在改变解决问题的方式，频繁推倒重来造成投入浪费，需要在快速演进中建立更稳定的架构与复用思路。",
+      "link": "https://www.infoq.cn/article/j8ERUAmIZqBHeOeNHymi",
+      "source_file": "sources/2026-12-02_AI 越来越强，为什么你的 AI 项目还在推倒重来？_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "LLM 可靠性分层机制实测：准确率、有效产出率与验证机制的局限",
+      "source": "InfoQ",
+      "digest": "InfoQ 认证架构师项目学员实测 LLM 可靠性分层机制。在确定性规则检查、多次采样投票、第二模型评判、无佐证不放行、人工审核等六种机制测试中，发现这些分层机制能按可信程度筛选答案，却几乎无法纠正错误。有效产出率即正确答案占比，能揭示只看准确率的盲点：模型每三次回答仅一次正确，却对三分之二答案表现完全自信。模型凭记忆回忆 SNOMED 编码时 13% 至 18% 凭空捏造，改为从候选列表选择则得分提高 10 倍。用 CADEC 不良药物事件语料库评测后，结论是最大性能提升来自让模型匹配语料库标注规范，而非使用领域适配模型。",
+      "link": "https://www.infoq.cn/article/QvSJ0tyVuUJ8bK4ZxkO2",
+      "source_file": "sources/2026-12-02_LLM 可靠性分层机制实测：准确率、有效产出率与验证机制的局限_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Qoder发布全新QBot能力，可7×24在线、自主完成任务",
+      "source": "阿里云",
+      "digest": "阿里云码上 2027 大会发布 QBot，一支 0 门槛配置、7×24 在线、自主完成任务的 AI 团队。用户一句话输入目标，QBot 即可动态组织多个 Bot 分工协作并按进展推进交付。它具备主动服务能力，围绕目标自主拆解、推进、检查，遇到问题先自己想办法，还能感知外部事件变化并提出建议，跨会话记住用户工作背景、习惯与边界条件。执行安卓开发任务时会先分析云电脑配置，构建应用、完成端到端测试，最后把截图录屏发给人确认。支持多 Bot 协同，主 Bot 把子任务派给有名字有角色的专业 Bot。任务跑在云端，桌面端与移动端围绕同一任务协作，电脑关闭后仍持续运行。",
+      "link": "https://mp.weixin.qq.com/s/QNB9AWL1eOL7QV8k5TEsEg",
+      "source_file": "sources/2026-12-02_Qoder发布全新QBot能力，可7×24在线、自主完成任务_阿里云.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "一文读懂Agent Harness",
+      "source": "腾讯云开发者",
+      "digest": "腾讯云开发者 Agent 系列首篇，从架构全景讲解 Agent Harness。2026 年 Agent 从会聊天走向能干活，而真正能干活的 Agent 远不只是大模型，还需要运行时、工具、技能、上下文、记忆、权限与安全等一整套工程，业界把它称为 Agent Harness。文章拆解本地 Agent 和云端 Agent 分别由哪些模块组成，讨论业务该如何在两者之间做选择，以及如何借助开源框架和云上智能体平台快速搭建属于自己的 Agent。",
+      "link": "https://mp.weixin.qq.com/s/uI7ItDRWKRZcNyTQsrx9dw",
+      "source_file": "sources/2026-12-02_一文读懂Agent Harness_腾讯云开发者.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "三万字长文：大模型百万上下文难在哪里？",
+      "source": "腾讯技术工程",
+      "digest": "腾讯技术工程 binnnliu 的长文，从 Hy4-Flash 和 Hy4 发布切入，指出相对 Hy3 的质的飞跃：原生支持多模态和 1M 上下文，Hy4 以 770B 参数跻身最强开源模型之列。但把视角拉回模型架构会发现，包括混元在内的国内领先开源模型核心骨架并未根本改变，仍是 Transformer Decoder-only 架构与 Attention、FFN、残差连接的组合。在相似底座之上，各家竞争的核心答案是效率与成本。文章围绕百万上下文展开，探讨长上下文在注意力、显存与推理等方面的工程难点和优化思路。",
+      "link": "https://mp.weixin.qq.com/s/TGCA8sBQ_qIC9ZlO8gD-aQ",
+      "source_file": "sources/2026-12-02_三万字长文：大模型百万上下文难在哪里？_腾讯技术工程.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "容器服务 Agent 正式商业化！所有用户赠送 200 Credits",
+      "source": "阿里云基础设施",
+      "digest": "阿里云容器服务 Agent 正式商业化，所有用户赠送 200 Credits。这是 AI 原生容器智能管理平台，覆盖容器集群和应用的全生命周期。AIOps 场景提供 7×24 自主巡检和异常诊断，减少人工值守和排障投入；DevOps 场景协助应用部署和发布检查，减少交付中的重复操作；AI 应用场景支持用自然语言描述业务需求，低门槛搭建数据标注、数据管线、RL 训练等任务。针对大规模 Kubernetes 集群运维中一次故障排查需横跨控制面、数据面与应用的问题，平台提供统一的智能管理能力。",
+      "link": "https://mp.weixin.qq.com/s/6OCycxUngr2m-fF8nMkUcA",
+      "source_file": "sources/2026-12-02_容器服务 Agent 正式商业化！所有用户赠送 200 Credits_阿里云基础设施.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "运维团队的新同事来了：STAROps 7 位数字专家亮相",
+      "source": "阿里云云原生",
+      "digest": "阿里云全域智能运维平台 STAROps 首批上线 7 款数字员工专家模板，覆盖稳定性、日志与安全、成本治理三大方向。应用守护专家沿调用链找出受影响接口，结合版本、代码改动和接口表现给出继续放量或回滚依据；云上稳定性专家巡检健康、配置、配额、告警；主机运维专家检查负载、磁盘、进程；数据库守护专家追查慢 SQL 与锁等待，并对照优化前后效果；日志专家在 SLS 中生成查询和告警配置；安全巡检专家排查公网暴露、身份操作等风险。用户可按团队需要挑选专家参与日常运维。",
+      "link": "https://mp.weixin.qq.com/s/inFplU8TqwWuSvqh-Rg8Wg",
+      "source_file": "sources/2026-12-02_运维团队的新同事来了：STAROps 7 位数字专家亮相_阿里云云原生.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "阿里云刘伟光：AI Coding 在企业中的价值远未释放，还需放大器去扩大空间",
+      "source": "InfoQ",
+      "digest": "阿里云智能集团资深副总裁刘伟光在码上 2027 大会表示，AI Coding 虽已进入真实研发流程，但从编程提速到企业生产力还需一个放大器，即模型加工程化、Agent Infra 与企业转型路径。他认为模型生成代码不代表项目完成交付，需通过明确架构界定任务、测试检验成果并不断反馈改进。工程层面需要旧资产激活、开放集成、全流程交付和自主进化；AgentCore 提供 7×24 运行环境、测试流程、交付进程和安全治理。落地保障包括可度量价值、最优安全治理和最强组织能力。阿里 AI Coding 已服务工商银行、建设银行等头部客户。",
+      "link": "https://www.infoq.cn/article/7mg1N4TmoEDyseG4w738",
+      "source_file": "sources/2026-12-02_阿里云刘伟光：AI Coding 在企业中的价值远未释放，还需放大器去扩大空间_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "证券行业智能化风控新探索",
+      "source": "金融电子化",
+      "digest": "西部证券统一风控联合工作组介绍自研的智能化统一风控平台。面对金融市场复杂性增加、风险事件频发与监管趋严，平台定位为完全自主研发、信创适配、大模型赋能、业技深度融合的数字化平台，围绕全、快、深、智建设。全业务全风险覆盖，接入投资交易、行情、清算等多系统数据统一监控；引入实时估值模型，盘中自动计量风险敞口、限额指标和损益，延时控制在秒级；建立压力测试、损益分解等穿透式管理工具。平台按风险识别、业务评估、控制缓释、风险监测、风险报告五类场景，服务五大业务板块。",
+      "link": "https://mp.weixin.qq.com/s/bOrZuRoR-CDCI8AH0F8Ahw",
+      "source_file": "sources/2026-12-02_证券行业智能化风控新探索_金融电子化.md",
+      "category": "同业",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-01",
       "title": "刚刚，Meta爆改升级Scaling Law",
