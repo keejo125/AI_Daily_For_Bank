@@ -1,7 +1,147 @@
 {
-  "updated_at": "2026-12-04T06:53:29.872296",
-  "total": 3939,
+  "updated_at": "2026-12-05T05:25:57.393906",
+  "total": 3953,
   "articles": [
+    {
+      "date": "2026-12-04",
+      "title": "Claude Code 被曝其“不再询问”功能会泄露密钥",
+      "source": "InfoQ",
+      "digest": "智能体安全厂商Apiiro发现，Claude Code的“不再询问”功能会把批准的shell命令存为永久权限规则，写入.claude/settings.local.json，文件可能嵌入凭证、密码与API令牌，并可能在仓库内被无意提交。Apiiro在该文件检出1122个密钥，另在git历史、共享settings.json及聊天记录发现1160个；GitGuardian在公共GitHub仓库检出31088个密钥，其中5343个仍有效，Docker Hub镜像另有613个，共63个组织受影响。gitleaks等通用扫描器因密钥内嵌在Shell命令文本中难以识别。建议用git rm --cached取消跟踪并加入.gitignore，轮换所有暴露凭证，改用环境变量引用密钥。",
+      "link": "https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz",
+      "source_file": "sources/2026-12-04_Claude Code 被曝其“不再询问”功能会泄露密钥_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "OpenAI和Anthropic底层架构接近Kimi，后训练全靠30人熬夜打补丁｜前核心研究员万字揭秘",
+      "source": "InfoQ",
+      "digest": "11月30日播客Sabrina Halper Show放出70分钟对谈，嘉宾为23岁的前OpenAI核心研究员Will DePue，20岁入职，最初5人时加入Sora核心团队，随后深度参与GPT-4o、o3、o4-mini与GPT-5的后训练对齐，2026年4月离职。他称OpenAI与Anthropic底层架构并无“黑魔法”，Kimi K3等开源模型架构已接近未公开私有模型，真正壁垒在于持续做对工程决策，懂研究、知道在哪押注撤退、搭好基础设施。他把OpenAI称为“多动症”科研文化、突破多但不扎实，Anthropic极靠谱但突破少。他还透露Anthropic押注递归自我改进（RSI）后OpenAI立项“自动化研究实习生”，核心研发讨论全在Slack流转，并称赞中国团队效率高，但认为单靠蒸馏追不上前沿。",
+      "link": "https://www.infoq.cn/article/lohZSy8mWjkDdF4NXeUr",
+      "source_file": "sources/2026-12-04_OpenAI和Anthropic底层架构接近Kimi，后训练全靠30人熬夜打补丁｜前核心研究员万字揭_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "奥特曼马斯克握手言和！Grok Build重获全系GPT-6",
+      "source": "量子位",
+      "digest": "OpenAI官宣撤回对AI编程工具Grok Build（原名Cursor）的断供决定，与SpaceX签下新合作协议，不仅原有模型直连服务全部恢复，还把刚发布的旗舰GPT-6.2 Astra连同6.2 Sol等全系GPT-6模型纳入其模型库。此前8月SpaceX以600亿美元全股票收购Cursor母公司Anysphere，OpenAI触发“控制权变更”条款宣布11月12日断供，并指责马斯克旗下公司有违约前科。11月12日大限到来时OpenAI改为“临时延期”，11月30日SpaceX砍掉Cursor品牌更名Grok Build，官方演示视频一度抹去OpenAI模型，仅展示Anthropic与谷歌。两天后双方达成和解。Astra主打跨服务复杂排障与高难度架构任务，Sol侧重日常代码编写。",
+      "link": "https://www.qbitai.com/2026/12/515018.html",
+      "source_file": "sources/2026-12-04_奥特曼马斯克握手言和！Grok Build重获全系GPT-6_量子位_f6bd5d.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "程序员的机会藏在旧代码里！Uber工程师：CTO都想回来写代码了，初级开发者更难入行了",
+      "source": "51CTO技术栈",
+      "digest": "《The Pragmatic Engineer》作者Gergely Orosz在LDX3纽约大会分享，他走访OpenAI、Anthropic、Cursor等公司后观察到多重变化。他与20至25位正在或打算休整的工程负责人交流，有人因不切实际的效率要求、经营困难或担心失去竞争力离开，同时有管理者想亲手做东西，Cockroach Labs联合创始人彼得·马蒂斯重新参与开发。他建议工程负责人继续亲自开发、交付到生产环境。岗位边界上，OpenAI过去专门找iOS和Android工程师，如今借Codex等工具不再强调区分，前端工程师可做更多后端工作，但技术差别仍在。他认为测试、设计、开发顺序等老问题重新受重视，软件改造成本下降会带来更多迁移、重写与重构，经验并未失去价值。",
+      "link": "https://mp.weixin.qq.com/s/k-2Rcvqfu7rkT8poYYDioA",
+      "source_file": "sources/2026-12-04_程序员的机会藏在旧代码里！Uber工程师：CTO都想回来写代码了，初级开发者更难入行了_51CTO技术栈.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "谷歌发布 Agent Compute Engine，用于安全运行 AI 智能体",
+      "source": "InfoQ",
+      "digest": "谷歌发布Agent Compute Engine，一项在隔离微虚拟机中运行AI智能体并具备检查点能力的托管服务，可将凭证、API密钥与OAuth刷新令牌置于智能体沙箱之外，通过外部Agent Gateway认证请求并按需注入密钥。架构用写时复制内存共享在单一操作系统模板上跑多个智能体，并以快速检查点挂起空闲微虚拟机以降低成本与延迟，在会话与系统更新间保留持久化工作区。编排harness完全运行在沙箱之外，生成确定性审计轨迹关联每次工具调用。支持交互式智能体、持久化Linux工作区、模型评估与强化学习并行环境、轻量沙箱四类负载，谷歌已在Gemini、Antigravity及模型评估中内部使用。同时开源Kubernetes原生运行时Agent Substrate，可挂起空闲智能体并保留状态。该服务计划未来数月推出预览版。",
+      "link": "https://www.infoq.cn/article/rgfVjeeVZC3SWmwoZyF3",
+      "source_file": "sources/2026-12-04_谷歌发布 Agent Compute Engine，用于安全运行 AI 智能体_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "35B！阿里Qwen4开源首发：1/6成本更强性能，比肩千亿旗舰，18GB内存能跑",
+      "source": "智东西",
+      "digest": "阿里开源Qwen4-35B-A3B，Qwen4系列首款开源模型，35B参数仅激活3B的MoE，原生多模态、支持百万Token上下文。12项评测中11项超过同规模Inkling 2 Mini，10项领先上代Qwen3.8-27B，软件工程等6项胜过千亿参数Qwen3.8-Flash-Next。Artificial Analysis智能指数25分，为1500亿参数以下及激活参数低于50亿的模型中最高。Unsloth 3-bit量化后仅需18GB内存加20GB SSD即可本地运行，24GB统一内存的MacBook也可跑；开发者实测RTX 3090达123.3 Token/s。API定价每百万Token输入0.4元、输出2.4元，单任务成本0.55美元约为上代六分之一。",
+      "link": "https://mp.weixin.qq.com/s/zIDGsEv-ydHgu5s5Jrp_XQ",
+      "source_file": "sources/2026-12-04_35B！阿里Qwen4开源首发：1_6成本更强性能，比肩千亿旗舰，18GB内存能跑_智东西.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Qoder 资深产品专家刘洋洋：企业集成解决方案及开放生态",
+      "source": "Qoder",
+      "digest": "12月2日阿里云AI Coding大会专场，Qoder资深产品专家刘洋洋介绍Harness技术积累、企业集成方案与开放生态。他指出编程智能体已成企业AI化通用引擎，平台近一半任务并非代码生成，可服务员工提效、集成到自有产品、触达更多场景三个层面。Qoder产品家族共用同一套Harness，无论桌面端、云端还是嵌入智能设备均可复用，已发布并开源新一代Harness架构，采用事件驱动、手脑分离、状态外置设计。企业集成通过Agent SDK与Cloud Agents两种形态开放：前者含执行、上下文、规划、工具调用与过程控制能力，可接入AI PC、车机及内部工作台，联想天禧、荣耀YOYO Claw、新东方、阿里健康已落地；Qoder CLI提供Headless模式接入CI/CD。",
+      "link": "https://mp.weixin.qq.com/s/UdXUjFca2HTi_58Zf9IYEg",
+      "source_file": "sources/2026-12-04_Qoder 资深产品专家刘洋洋：企业集成解决方案及开放生态_Qoder.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Qoder 资深产品专家张燎原：从 AI Coding 到 AI 持续交付，Qoder 助力企业效能提升",
+      "source": "Qoder",
+      "digest": "同场专场上Qoder资深产品专家张燎原分享从编码提效到端到端交付的实践。他提出Agentic Coding三个结构性转变：协作方式从Copilot辅助转向完整任务委派，工作对象从代码工程转向需求交付，衡量方式从Token生成量转向Token效率。编码提速后瓶颈上移到需求澄清、下移到测试验证，清晰意图含目标、范围边界与完成标准（DoD）三要素。Forge模式让人提需求并确认最终结果、智能体推进中间环节，工作流分需求澄清、实现、验证、确认四环，适合全栈开发、遗留代码维护与系统升级。他强调交付需证据链，汇总测试、扫描与评审结果供人判断影响半径，并提出工程治理要让代码结构便于AI理解。",
+      "link": "https://mp.weixin.qq.com/s/sgN7sLV8S_HNDMnCJ0a-wQ",
+      "source_file": "sources/2026-12-04_Qoder 资深产品专家张燎原：从 AI Coding 到 AI 持续交付，Qoder 助力企业效能提升_Qoder.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "WorkBuddy 应用生成背后的数据层：腾讯云 PG",
+      "source": "InfoQ",
+      "digest": "腾讯WorkBuddy 5.5.6上线全栈“应用”生成，用户一句话生成带云数据库、文件存储、注册登录的完整网页应用，其表、行、用户权限与向量索引都跑在腾讯云PostgreSQL上。用户只需确认开启云服务，几秒内触发资源分配、初始化、签发访问凭据、建表建索引、定义行级安全策略并发布HTTPS接口，全程无人工参与，数据库有了不看控制台的新用户Agent。文章引IDC预测2030年全球活跃Agent五年增近80倍、年复合增长率139%，Gartner预测2028年80%生成式AI商业应用将构建在现有数据管理平台之上。腾讯云PG把业务数据、向量、图谱、记忆统一在同一实例、同一套RLS权限与备份监控中，AI应用无需额外向量库。",
+      "link": "https://mp.weixin.qq.com/s/Ozu5rXZkqUjkyOcPeITrhw",
+      "source_file": "sources/2026-12-04_WorkBuddy 应用生成背后的数据层：腾讯云 PG_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "从逛应用到改应用：JiuwenAgentOS里的Agent原生应用初体验",
+      "source": "CSDN",
+      "digest": "openJiuwen发布JiuwenAgentOS的“Harnessless”开发范式，作者在一台i5-14600KF、32GB内存Windows电脑上接智谱GLM云端API，完整走了一遍从用户到开发者的流程。批准计划后Coding Agent实际干约27分钟，产出能运行、能上架的应用并进入应用市场，从卡片启动、点开使用到改版上架全流程在同一界面闭环。Harnessless并非没有Harness，而是通用机制由平台内置，应用只管业务规则、界面与结果处理：登记进市场后由市场分配端口、注入Gateway地址并启动；应用用AI走Gateway会话接口，不写死模型与provider；单Agent还是蜂群由平台决定。其底子是插件化架构，应用市场、连接器、技能、插件均可安装卸载，加能力不动核心。",
+      "link": "https://mp.weixin.qq.com/s/YDnojJszvc_lzT1hIN1lhw",
+      "source_file": "sources/2026-12-04_从逛应用到改应用：JiuwenAgentOS里的Agent原生应用初体验_CSDN.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "被 QBot 种草后，顺手用 AI 网关解锁 Qoder 的自定义模型玩法",
+      "source": "阿里云云原生",
+      "digest": "文章记录用阿里云AI网关为Qoder自定义模型提供统一管理的实践。Qoder新发布的QBot是“7×24小时在线的AI团队”，任务默认在云端执行、模型由云端目录统一提供并按Credits计费；桌面端则保留自定义模式，可用自己的API Key接入第三方模型，用于本地任务、Agents与自动化。重度使用时直接填各家模型厂商Key会带来费用核对与配额管理难题，作者提出在Qoder与模型服务之间加一层AI网关：换模型只改Model ID、调用费用按百炼等平台价格结算不消耗Credits、Token消耗与耗时在控制台可查、原始Key不落个人电脑由网关统一发放回收，并支持Fallback与智能路由兜底稳定性。文章给出创建Serverless实例、配置消费者授权、在Qoder添加模型三步操作指南。",
+      "link": "https://mp.weixin.qq.com/s/3GJC-jePaARTYlXfBUcodA",
+      "source_file": "sources/2026-12-04_被 QBot 种草后，顺手用 AI 网关解锁 Qoder 的自定义模型玩法_阿里云云原生.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "豆包工作AI同事来了！进通讯录、走审批，团队共用的领先形态长这样",
+      "source": "量子位",
+      "digest": "12月3日豆包工作AI同事面向所有飞书企业客户全量开放，开通送14天免费试用。它是9月发布的豆包工作伙伴升级形态，有专属工牌、部门和直属上级，能进企业通讯录、权限按需配置，可在群里被@接任务、跨群找同事对齐进度、读写云文档与多维表格，甚至进入业务系统查数、填台账、走审批。量子位在飞书为其办了次“入职”：企业管理员授权后创建，填部门、挂直属上级，设置“跨群开放”与“群信息隔离”，经直属上级和部门负责人双重审批后上岗。实测把一款AI App“照片转视频”功能上线活动从零推进到送审，AI同事先顺群聊记录补齐前情、调取灰度数据，拆出活动页、主图、15秒短视频三样交付物，中途换人接手或改规则也能顺着上下文继续。此前元气森林、名创优品、博世中国等上千家企业已共创。",
+      "link": "https://www.qbitai.com/2026/12/514978.html",
+      "source_file": "sources/2026-12-04_豆包工作AI同事来了！进通讯录、走审批，团队共用的领先形态长这样_量子位_9a36ab.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "超越OpenRouter，百度盯上AI模型交易：不只比价格，还要给供应商算信用账",
+      "source": "InfoQ",
+      "digest": "百度智能云词元所平台上线AI模型交易服务，试图解决同一模型不同供应商服务质量难比较的问题。文章以DeepSeek-V4.1-Flash为例，词元所上5家供应商价格、首Token延迟、吞吐各异；引开发者Mo Moustafa 9月对OpenRouter的对比，同为DeepSeek V4 Flash，官方服务GPQA Diamond约90%、TAU-Bench约81%，DigitalOcean仅75%和58%，说明量化精度、推理引擎、工具调用解析、GPU调度等都会影响交付。OpenRouter 10月28日改为综合响应速度、吞吐与可靠性路由，首Token延迟改善16.9%、吞吐提升16.3%、容量错误减少46%、成本增约6%。词元所通过模型验真、持续监测与信用评级建立统一评价，试运行一个月入驻供应资源超100个、日均调用超5000万次、Token超7000亿。国家数据局数据显示国内日均词元调用从2024年初约1000亿增至2026年6月超500万亿。",
+      "link": "https://www.infoq.cn/article/W0QrZuHl44D7W774UWLw",
+      "source_file": "sources/2026-12-04_超越OpenRouter，百度盯上AI模型交易：不只比价格，还要给供应商算信用账_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-04",
+      "title": "面壁智能周树峰：密度定律推动智能从云端走向端侧",
+      "source": "量子位",
+      "digest": "2026企业家博鳌论坛期间，面壁智能副总裁周树峰接受新华网专访，提出密度定律推动智能从云端走向端侧。他认为大模型最大能力密度随时间指数级增长，实现同等智能所需参数越来越少，面壁追踪“同等智能所需最小模型变小”与“端侧能装下模型变大”两条曲线的交点即为该级智能端侧落地时刻，并判断当20到30瓦功耗承载人脑级智能时，端侧通用人工智能将成为可外推的工程问题。智能经济变革沿三维度展开：供给从云端集中转向云侧端侧协同、成本成倍下降、产业格局重演大型机走向个人终端路径。业务上面壁提出“面壁+行业伙伴计划”，不自研手机等硬件，专注为终端提供“大脑”，今年已将35B MoE多模态模型部署到旗舰手机，并为智能座舱提供断网可用、数据不出车的端侧全模态方案。他将普惠分“先通”与“后专”两阶段，愿景是每人拥有本地专属模型、知识库与智能体。",
+      "link": "https://www.qbitai.com/2026/12/514935.html",
+      "source_file": "sources/2026-12-04_面壁智能周树峰：密度定律推动智能从云端走向端侧_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-03",
       "title": "Ai2 开源 MolmoWeb 2：基于强化学习训练的视觉网页智能体",
