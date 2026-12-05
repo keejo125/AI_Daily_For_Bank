@@ -1,7 +1,177 @@
 {
-  "updated_at": "2026-12-05T05:25:57.393906",
-  "total": 3953,
+  "updated_at": "2026-12-06T05:24:11.282622",
+  "total": 3970,
   "articles": [
+    {
+      "date": "2026-12-05",
+      "title": "DeepSeek爆改成循环Transformer！4张GPU就能循环8轮",
+      "source": "量子位",
+      "digest": "加州大学圣迭戈分校、清华大学与南京大学等机构的研究，把DeepSeek V4.1-Flash改造成Loop Transformer：将编码器18层圈成循环块，用同一组权重连跑8轮，每轮通过门控机制重新混入原始输入防止遗忘。同样循环8轮，每Token全局KV缓存占用仅为传统方案的1/36.8，做法是把多轮循环嫁接到DeepSeek原有的因果编码器解码器共享缓存架构，让各轮共用同一份历史缓存。4张GB200实测中，传统逐层逐轮方案连1个128K请求都放不下即爆显存，新方法一口气装下38个；8K输入1K输出的并发测试峰值吞吐达基线3.6倍。研究在不增加参数量前提下获得更深的网络表达能力。",
+      "link": "https://www.qbitai.com/2026/12/515552.html",
+      "source_file": "sources/2026-12-05_DeepSeek爆改成循环Transformer！4张GPU就能循环8轮_量子位_f1018b.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Mistral发布Crashtral：1.5B碰撞仿真基础模型",
+      "source": "MarkTechPost",
+      "digest": "Mistral AI发布Crashtral（Mistral Crash Dynamics），为其首个物理基础模型，用于预测整车正面碰撞时的变形情况，属Forged家族，与Timestral、Clipstral并列。研究显示，单一模型在多个车型上训练后，单车碰撞预测误差低于为每个车型单独训练的专家模型。模型含1.5B参数的L版及29M的S版、358M的M版，预训练网格节点约70万至270万，运行于英伟达数据中心GPU，单张H200可在3000万节点网格上训练M模型，2000万节点网格单帧推理约9秒。在8种受测架构中该模型单车碰撞预测误差最低且训练算力更少，乘员载荷准则预测表现最佳。对CAE团队而言，微调所需的高代价求解器运行次数远少于从零训练。",
+      "link": "https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/",
+      "source_file": "sources/2026-12-05_Mistral AI Releases Crashtral, a 1.5B Crash Simula_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Sakana AI推出HilbNets：统一几何深度学习框架",
+      "source": "MarkTechPost",
+      "digest": "Sakana AI与宾夕法尼亚大学、东北大学、哈佛、布朗大学合作发布HilbNets，为NeurIPS 2026 Spotlight论文提出的一套几何深度学习框架，让空间中每个点承载一个完整函数，图卷积、sheaf、规范等变及时空图网络都成为其特例，代码以MIT许可开源。该框架不是单一模型，受测HilbNets参数量5756至190268，含12个输入时间步，运行于Python 3.11与PyTorch 2.2.2。在METR-LA与PEMS-BAY数据集上，学习到的对齐在每一预测时域都优于不对齐版本，60分钟METR-LA达3.938 MAE、比冻结恒等版本低14.5%，但仍落后于规模大得多的STAEformer。",
+      "link": "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/",
+      "source_file": "sources/2026-12-05_Sakana AI Introduces HilbNets, a Unified Geometric_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-05",
+      "title": "20 年后，发明了云的亚马逊云科技，要开始为 Agent 重新做云",
+      "source": "极客公园",
+      "digest": "2026年re:Invent上，亚马逊云科技围绕Agent重构整个技术栈，从开发工具、数据库、数据分析到模型推理、计算芯片、安全治理与企业采购流程。副总裁Marc Brooker称读博三年写1.1万行代码，2016年做Lambda写7.7万行，今年借AI Agent写出超30万行，效率近百倍。Developer Keynote推出Kiro Crew持久化开发工作空间，可同时调度一支各有独立记忆与会话的机器人集群，实现个体即全栈；团队版Shared Kiro Crew让成员共享记忆、技能与任务安排，一人对Agent的纠正可转化为团队共享技能。Project C2将Agentic AI与自动化推理结合查复杂软件缺陷，已在22个开源项目发现超800个Bug，多涉竞态与线程安全问题。另推出Strands harness与Strands Box支撑Agent开发运行环境。",
+      "link": "http://www.geekpark.net/news/374937",
+      "source_file": "sources/2026-12-05_20 年后，发明了云的亚马逊云科技，要开始为 Agent 重新做云_极客公园.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Claude预训练loss曲线公开！烧掉的算力远低预期",
+      "source": "量子位",
+      "digest": "Anthropic联合创始人、Scaling Law奠基人之一Jared Kaplan公开历代Claude预训练损失曲线，涵盖2022年早期模型到最新旗舰乃至未发布内部模型。要点包括：至少两款未公开内部模型预训练Loss低于Fable 5.2，其中最低者为Anthropic内部部署的最强模型；今年绝大多数Claude模型训练算力不足10的26次方FLOPs，部分远低于此；预训练几乎原地踏步但模型能力照样狂飙，GPT-4o到o3即典型案例；限制预训练反而可能放大AI安全风险，迫使大厂加码强化学习。Kaplan公开家底是为与OpenAI首席科学家Jakub Pachocki辩论，焦点已从如何让AI更强转向如何控制变强速度，AI自主研发下一代AI成为两大实验室重点关注的风险。",
+      "link": "https://www.qbitai.com/2026/12/515539.html",
+      "source_file": "sources/2026-12-05_Claude预训练loss曲线公开！烧掉的算力远低预期_量子位_2f9977.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "“几乎所有人都可能失去工作”，Anthropic研究员警告：1.3年后，AI或将全面超越人类",
+      "source": "CSDN",
+      "digest": "在Anthropic工作一年半、负责Claude安全防护的研究员Tao Lin给出激进判断：最快2027年、约1.3年后，AI就可能在编程、电影制作、政治等几乎所有领域达到甚至超越顶尖人类专家水平，此后所有人可能永久失去就业能力，若对齐问题无法解决，人类甚至可能逐渐失去对世界的控制权。他日常负责审查用户请求、拦截涉生物武器与网络攻击等风险指令，此前做过自动化对齐研究与AI控制，监测已部署模型是否窃取权重或欺骗员工。他主张AI公司应把研发速度放慢至目前的四分之一，并称公众对包括自己在内的AI开发者感到愤怒完全合情合理。",
+      "link": "https://mp.weixin.qq.com/s/FNg6Wy_T17phMgQzEZ1VkA",
+      "source_file": "sources/2026-12-05_“几乎所有人都可能失去工作”，Anthropic研究员警告：1.3年后，AI或将全面超越人类_CSDN.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "刚刚，奥数金牌正式进入15B模型时代！国产开源，手机就能跑",
+      "source": "量子位",
+      "digest": "面壁智能推出端侧模型MiniCPM5-15B-A2.5B，总参数15B、每Token激活2.5B的稀疏MoE，为手机与PC本地运行设计。该模型达IMO与CMO双奥数金牌水平：CMO六道证明题在4.5小时无人干预下获123分满分126分，仅一名人类满分选手更高，丢分是第六题只写类似可得扣3分；IMO获32分满分42分、高金牌线3分。IMO-ProofBench得64.1分，同表其余最高35.8分；数学、代码、工具调用综合均分64.4分在11款模型中第一，AA-Index得11分列20B以下第一。量子位在M4 Pro、24GB内存MacBook Pro上用llama.cpp跑4-bit量化版，断网完成读文件改代码等真实任务。",
+      "link": "https://www.qbitai.com/2026/12/515458.html",
+      "source_file": "sources/2026-12-05_刚刚，奥数金牌正式进入15B模型时代！国产开源，手机就能跑_量子位.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-05",
+      "title": "2026 是个人提效年，2027 是组织提效年：企业 AI 落地的下半场怎么走？",
+      "source": "InfoQ",
+      "digest": "Aloudata创始人兼CEO周卫林提出，2026年是个人提效年、2027年是组织提效年，企业AI落地下半场拼的是围绕任务重组组织进化。他以老师用AI出题、学生用AI答题、老师用AI批改为例指出，每个动作都变快，但学生究竟学会什么值得追问；企业中产品经理、开发、测试各自用AI省时，若关键业务边界仍到评审或联调才问清，交付周期不会提前。他建议围绕任务在源头由产品、开发、测试与业务方共同拉齐场景用例集与评估标准，如订单退款时优惠券退不退等边界白纸黑字定死，开发与验证Agent拿同一套标准并行推进，省掉的是跨角色的等待、反复解释与返工。他称提效本质是一次主权让渡，组织需完成第二次让渡。",
+      "link": "https://mp.weixin.qq.com/s/j4mEoY4rC_s3DSGrPT5pJQ",
+      "source_file": "sources/2026-12-05_2026 是个人提效年，2027 是组织提效年：企业 AI 落地的下半场怎么走？_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "AgentScope Durable 把 Super-agent 架构带到企业级分布式场景",
+      "source": "阿里云云原生",
+      "digest": "阿里云介绍AgentScope Durable如何把Super-agent架构带到企业级分布式场景。开发者常同时开多个会话分别改代码、查文档、做评审，评审发现假设有误时需手动切换窗口同步信息；订单客服Agent场景也有类似问题。Super-agent把协调工作交给Router主Agent，负责记住目标、验收条件与已委派任务；Worker执行具体委派，各有独立会话、工具与工作区，交接时Router给约束与材料，Worker交回结论、证据与产物位置，完整日志留在各自会话。AgentScope异步子Agent由运行时独立调度，任务受理即返回可查询ID，Router可先答复用户或继续派活，Worker完成先回先用。文章以订单客服Agent跨会话推进工单为例，并说明服务重启后后台结果如何回到原会话。",
+      "link": "https://mp.weixin.qq.com/s/xlvv2k-az5zvWDXqUauEwg",
+      "source_file": "sources/2026-12-05_AgentScope Durable 把 Super-agent 架构带到企业级分布式场景_阿里云云原生.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "openJiuwen CoRSI首发基于“内外卷”的卷积RSI自我改进技术ConvRSI",
+      "source": "CSDN",
+      "digest": "openJiuwen CoRSI首发基于内外卷的卷积RSI自我改进技术ConvRSI，探索多智能体在多轮协作中以更低计算开销改进任务表现。多智能体递归自我改进轮数一多，后续步骤要等前一轮完成，智能体间用文本反复交换中间结果还要多次编解码，计算开销与等待时间增加且早期错误会传递。ConvRSI先做内卷，用智能体内部卷积融合任务、角色等特征，再做外卷，用图卷积沿协作拓扑聚合各智能体消息，两步都在潜在空间完成，同一轮内可并行更新，各轮所需软前缀可在协作开始前预计算。Sequential Light模式跑三轮，MATH-500达75.0%准确率、MBPP+达32.9% pass@1，两项总耗时均短于同轮数的两种递归基线。",
+      "link": "https://mp.weixin.qq.com/s/4X0dFHyfqeo8fm13jNwPxQ",
+      "source_file": "sources/2026-12-05_openJiuwen CoRSI首发基于“内外卷”的卷积RSI自我改进技术ConvRSI_CSDN.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "上世纪国产Agent论文火了！满篇当今AI热词，武汉理工出品",
+      "source": "量子位",
+      "digest": "网友挖出中国研究人员25年前的一篇论文《基于多Agent技术的CAPP系统体系结构的研究》，作者盛步云、杨明忠，2001年发表于《中国机械工程》，收稿日期为1999年11月10日，当时武汉理工大学尚未组建。论文已讨论自主行动、任务拆解、学习与记忆、多Agent协作等今天AI圈的热门课题：Agent要有自己的行动计划、能与人及彼此交流协作、具备学习记忆能力，还讨论三种不同体系结构并针对工业制造设计五类Agent。文中提出用户可通过示范让Agent学习而不必亲自编程，学会后把知识保存供后续使用，并要求Agent在外部环境变化时具备应变能力。文章指出当年机制与今天大模型Agent实现差别很大，但面对的问题有相通之处。",
+      "link": "https://www.qbitai.com/2026/12/515519.html",
+      "source_file": "sources/2026-12-05_上世纪国产Agent论文火了！满篇当今AI热词，武汉理工出品_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了",
+      "source": "量子位",
+      "digest": "名为EwokOS的开源项目近期在开发者社区曝出，一次性开源英伟达、高通、博通三家GPU驱动并原生兼容，配套CUDA兼容框架KUDA。项目作者称干了8年、近8000次提交、约60万行自研代码，实测在英伟达自家GPU上跑大模型推理速度最高比官方TensorRT Edge-LLM快近50%。仓库含英伟达GA10B、高通Adreno 690、博通VideoCore VII三套GPU驱动源码，KUDA在驱动之上提供CUDA Driver API源码级兼容，让开发者沿用熟悉的CUDA编程方式，底层换GPU后代码仍有机会照常运行，目前已在英伟达与高通GPU上跑通。量子位称项目疑似来自中国开发者、可能在杭州，其意义在于松动英伟达靠CUDA与TensorRT建立的软硬件生态绑定。",
+      "link": "https://www.qbitai.com/2026/12/515097.html",
+      "source_file": "sources/2026-12-05_屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了_量子位_8af123.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "连评判 AI 的 AI 都不可靠！如何将“天生不确定”的大模型装进金融级生产系统？",
+      "source": "InfoQ",
+      "digest": "文章讨论如何把天生不确定的大模型装进金融级生产系统。核心要点是当缺少必要证据时，报告起草Agent应拒绝生成报告，明确提示上下文不足并停止生成，比围绕信息缺口编造一份看似流畅的报告更安全；同时LLM评判器本身也具有非确定性，用AI评判AI还需处理评判器的不稳定。文章围绕金融级生产对确定性与可审计的要求，提出在证据不足时让Agent主动拒答、对评判器非确定性加以约束的工程思路，强调在报告起草等场景中把证据充分性作为生成前置条件，以避免模型幻觉或凭空补全带来的合规风险。",
+      "link": "https://www.infoq.cn/article/HJAvAfamzoHPhfUBc0sN",
+      "source_file": "sources/2026-12-05_连评判 AI 的 AI 都不可靠！如何将“天生不确定”的大模型装进金融级生产系统？_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "10月银行AI项目动态：业务应用类项目增多，采购更务实",
+      "source": "银行科技研究社",
+      "digest": "《智探AI应用》不完全统计，2026年10月银行AI相关项目中标41个，较9月微增1个，涉及29家银行机构，25个披露金额项目合计约7412万元。城商行16个项目占39.0%居首、金额3804.24万元占51.3%，青岛银行3个项目最多；中原银行第一期AI算力建设1362.88万元为城商行单笔最高。国有大行6个项目占14.6%但金额2287.21万元占30.9%，呈项目少单体大特征，中国银行吉林省分行智慧校园AI决策平台1788.64万元为全月最高。按属性分，业务应用类18个占43.9%最多，覆盖智能外呼、财务智审、客户画像等场景；基础设施类9个占22.0%却拿走3406.05万元占46.0%，算力服务器与机柜租赁最费钱。整体呈现业务应用类项目增多、采购更务实、决策链短的中小银行更活跃的特点。",
+      "link": "https://mp.weixin.qq.com/s/WFbzaTRqmTBY8z4ky8bXQw",
+      "source_file": "sources/2026-12-05_10月银行AI项目动态：业务应用类项目增多，采购更务实_银行科技研究社.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "《金融智算中心算力基础设施建设白皮书》提出“五大能力建设”",
+      "source": "金融电子化",
+      "digest": "12月2日，北京国家金融标准化研究院联合金融机构与科技企业编制的《金融智算中心算力基础设施建设白皮书》在2026金融科技大会发布。白皮书提出金融智算中心不是传统数据中心的简单升级，而是以支撑金融业AI规模化应用为目标，统筹通算与智算资源，围绕算力、模型、Token、业务价值全链路系统重构，并提出以Token为中心的算力基础设施总体架构，帮助机构减少重复建设、保障业务连续性。调研发现当前建设面临预测难、效能低、异构复杂、存增矛盾四大痛点，白皮书以场景、容量、建设为主线提出五大关键能力：算力底座层异构计算体系、算力调度层资源池化与弹性调度、AI服务平台模型与知识服务、智能体自治运维体系及全链路安全防线，面向金融机构业务规划、科技建设及生产管理人员。",
+      "link": "https://mp.weixin.qq.com/s/BHZPkQxYjcowWWOUWGOvEw",
+      "source_file": "sources/2026-12-05_《金融智算中心算力基础设施建设白皮书》提出“五大能力建设”_金融电子化.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "邮储银行把AI治理主体从“科技条线”提升至“董事会、高级管理层”",
+      "source": "银行科技研究社",
+      "digest": "在金融监管要求之下，银行业正加强AI治理。近日消息显示，邮储银行已将AI治理主体从科技条线提升至董事会与高级管理层层面，把AI治理纳入董事会层面的决策视野。该行同时透露最新Token数据，远超此前该行提到的年终预期，反映其AI应用规模与调用量的增长。这一调整意味着AI治理不再仅是科技部门的技术管理事项，而是上升到全行最高决策层统筹，与金融监管对AI风险治理、责任压实的要求相衔接。",
+      "link": "https://mp.weixin.qq.com/s/-u-UevE6ZuSksaP1ajZeOQ",
+      "source_file": "sources/2026-12-05_邮储银行把AI治理主体从“科技条线”提升至“董事会、高级管理层”_银行科技研究社.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-05",
+      "title": "OpenAI向加州公务员开放AI工具",
+      "source": "OpenAI",
+      "digest": "OpenAI for Government宣布与加利福尼亚州达成全州协议，向加州州与地方政府雇员开放其AI工具，帮助公务员减少行政事务时间、改善面向近4000万居民的服务。对居民而言意味着更快的申请处理、更便捷的项目信息获取与更及时的政务响应；对公务员而言可用于审查复杂文档、管理预算与压缩例行行政工作。OpenAI总部位于加州，称此举是支持服务社区的公务员。文章举例其他州实践：明尼苏达语言学家用ChatGPT起草译文再由人工校对，数周工作压缩至48小时内；北卡罗来纳州财政部长团队用ChatGPT排查可能拖欠居民款项的企业。",
+      "link": "https://openai.com/index/expanding-ai-access-california-government",
+      "source_file": "sources/2026-12-05_Expanding AI access for California’s public servan_OpenAI.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-04",
       "title": "Claude Code 被曝其“不再询问”功能会泄露密钥",
