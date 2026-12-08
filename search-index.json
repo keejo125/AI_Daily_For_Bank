@@ -1,7 +1,257 @@
 {
-  "updated_at": "2026-12-08T07:12:01.283959",
-  "total": 4011,
+  "updated_at": "2026-12-09T05:18:41.203624",
+  "total": 4036,
   "articles": [
+    {
+      "date": "2026-12-08",
+      "title": "700万行引擎用AI几周重写5遍、性能暴涨900倍：智能体只改进1%，游戏的灵魂依然靠手写",
+      "source": "InfoQ",
+      "digest": "AI游戏平台Spawn仅10名员工，靠数百个Agent维护约700万行游戏引擎代码，取消了人工代码审查。创始人在a16z访谈中透露，团队几周内连续五次重写引擎，新一代Spawn 7速度达上一代900倍。反复重写并非Agent写不出代码，而是架构决策不理想：AI像缺乏方向感的“局部优化机器”，每天攒1%到2%提升，却不会判断问题是否值得解决，最终仍需人类勾勒整体架构、Agent负责实现。团队把代码和产品作为Agent的共享环境，给每个Agent起不同名字促其互相质疑，回滚比例不到1%；面对日均700项审批，把历史决策提炼成原则交给裁决Agent。创始人判断AI一次性生成真正“好玩”的游戏可能永远做不到，但预测2027年将出现第一批“超人类游戏”。",
+      "link": "https://www.infoq.cn/article/SmCqbOdFjDCoRGBVKeFJ",
+      "source_file": "sources/2026-12-08_700万行引擎用AI几周重写5遍、性能暴涨900倍：智能体只改进1%，游戏的灵魂依然靠手写_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Codex新插件上线，写代码、录屏、剪辑、提交PR一条龙",
+      "source": "AI应用风向标",
+      "digest": "12月8日OpenAI为Codex推出Capture插件，可一句话录制应用运行过程并剪辑成演示视频，目的是完善代码审查工作流：开发者提交界面变化的PR后，审核者无需拉取代码本地运行即可通过截图或对比视频了解改动。智东西拆解其安装文件发现，插件含8个Skill、4个宿主工具、基于Rust的原生录制剪辑工具Cirro及可选Chromium录制脚本，支持三大操作系统。录制分窗口屏幕采集与基于Playwright和CDP的网页录制，默认30帧每秒；剪辑通过编写screenplay.json脚本指定裁剪、缩放、字幕与敏感信息遮挡，再由Cirro校验渲染并提取关键帧验收。实测一句提示词8分钟交付29秒游戏通关视频。Capture延续此前Demo Videos插件能力，新增截图、演示规划、PR演示提议等Skill。",
+      "link": "https://mp.weixin.qq.com/s/jl9QBae1c0h3FEQr-7TM8Q",
+      "source_file": "sources/2026-12-08_Codex新插件上线，写代码、录屏、剪辑、提交PR一条龙_AI应用风向标.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Hugging Face 推出 Harness 适配器，用于将开源模型优化为适用于代理运行时的专用模型",
+      "source": "InfoQ",
+      "digest": "Hugging Face发布可复现的Harness适配器训练方案：在特定agent harness内用强化学习训练小型LoRA适配器，基础模型冻结，含适配Pi、OpenCode、Hermes Agent的Qwen3.8-27B适配器、合并超级适配器与safeagents插件。通用模型在特定编码代理中准确率与token效率下降：Qwen3.8-27B在Pi下Terminal-Bench 2.1的pass@1为39%、每任务约2.9K token，LoRA模型仅用1.5K token达55%通过率，SWE-bench Pro最难51题从39.2%升至64.7%。方案运行实际发布的harness，基于harness与vLLM间记录的token训练，每个适配器在两块B200上训练。三个rank-32 LoRA拼接成rank-96超级适配器，权重缩减至半强度以保性能。研究警告不应跨harness比较，并观察到工具调用前的“推理泄漏”现象。",
+      "link": "https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA",
+      "source_file": "sources/2026-12-08_Hugging Face 推出 Harness 适配器，用于将开源模型优化为适用于代理运行时的专用模_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Perplexity 用 Codex 与 Daybreak 构建并加固 AI 搜索",
+      "source": "OpenAI",
+      "digest": "OpenAI客户案例：Perplexity的Agent平台Computer协调GPT-6 Astra与GPT-6 Sol等模型，帮助用户完成从写软件到做文档的长周期任务，并按任务需求匹配模型智能水平。工程副总裁Nate Kupp表示团队把端到端软件工程生命周期越来越多地交给coding agents，用Codex与GPT-6完成写代码、测试、审查代码及检查PR安全影响；工程师主要在远程开发实例集群上运行Codex，甚至从手机或Slack触发工作、由Codex产出PR。安全方面用Cyber模型与Daybreak平台做广泛的安全评审，Daybreak帮助安全团队把多个系统的点连起来、发现跨系统风险。Nate称Ultrafast模式在金融、法律等工作流中尤其重要，并强调持续推进性能与成本前沿。",
+      "link": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "source_file": "sources/2026-12-08_Perplexity builds and secures AI search with Codex_OpenAI.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "亚马逊云科技 Strands 团队开源 Factory 智能体，用于自主化工程作业",
+      "source": "InfoQ",
+      "digest": "亚马逊云科技Strands团队开源Strands Factory，一个基于Strands Harness与Harness SDK构建的软件工厂参考架构，可处理问题分诊、复现漏洞、编写修复代码、审查PR及定期维护代码库等日常工程工作。Factory部署在客户自己的AWS账户，运行在Bedrock AgentCore Runtime上，可通过GitHub、Slack、CLI及支持ACP和MCP协议的编辑器使用，团队与个人记忆存于AgentCore Memory。安全上智能体运行时与沙箱隔离，凭证与记忆保存在无Shell的运行时，模型生成的命令在带Shell和40GiB持久化工作区的沙箱中运行，没有沙箱智能体拒绝启动。在GitHub上行为类似外部贡献者：fork提交PR、合并前需人工批准、写入受白名单限制。系统无固定工作流图，评审者最多退回三次，项目仍处实验阶段。",
+      "link": "https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB",
+      "source_file": "sources/2026-12-08_亚马逊云科技 Strands 团队开源 Factory 智能体，用于自主化工程作业_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "刚刚，OpenAI、英伟达等联名发公开信！Agent要共享上下文",
+      "source": "机器之心",
+      "digest": "OpenAI、英伟达、微软与Notion共同支持“上下文互操作”倡议并发布公开信，承诺推动AI Agent上下文跨平台共享：已有标准共同采用扩展，无标准领域联合制定，让不同平台Agent共享知识库、复用技能与指令、接续处理其他Agent的工作成果。公开信把上下文定义为用户习惯偏好、信任的信息来源、日常工作方式及对输出的要求，提出共享知识库、复用Skills或Plugins或指令、跨Agent传递工作成果三类场景。倡议列出四项现有技术标准作为基础：Anthropic发起的MCP、开放项目指令文件格式AGENTS.md、Agent Skills与Agent Plugins。Anthropic未出现在协作方名单中，但其发起的MCP和Agent Skills被列为基础标准。Notion创始人Ivan Zhao透露上月平台由Agent产生的数据量已超人类用户。",
+      "link": "https://mp.weixin.qq.com/s/6Xm-ZGdwqgLrtXy_CIcm3w",
+      "source_file": "sources/2026-12-08_刚刚，OpenAI、英伟达等联名发公开信！Agent要共享上下文_机器之心.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "谷歌 Gemini 4 Neon缓存搬上SSD：免费存储12小时，命中直接打0.5折",
+      "source": "InfoQ",
+      "digest": "谷歌为Gemini 4系列模型引入基于SSD的持久化隐式缓存：此前被逐出内存的缓存前缀可转存至加密SSD，自创建起最长保留12小时、不额外收存储费，命中后仍享95%输入Token折扣，意味着Agent中途暂停后恢复任务可复用此前上下文而不必从头计算。Gemini API团队Patrick Loeber披露近期优化使许多场景命中率提升超10%，11月29日以来全球缓存未命中约减少一半。此前Gemini 4 Neon命中率低饱受诟病，有开发者审计150次调用发现一次约50分钟编程任务出现48次完整缓存未命中、约1666万历史Token被迫重处理。技术细节上，隐式缓存最低输入门槛4096 Token、采用严格前缀匹配，还存在2050 Token尾部重计算机制；采用尽力而为机制不保证缓存保留12小时。",
+      "link": "https://mp.weixin.qq.com/s/N9z9TdZsUMSHms9HED6Hqw",
+      "source_file": "sources/2026-12-08_谷歌 Gemini 4 Neon缓存搬上SSD：免费存储12小时，命中直接打0.5折_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+      "source": "量子位",
+      "digest": "OmAI联汇发布端侧原生多模态决策模型VLX-Decide，补齐VLX矩阵从“感知、定位”到“决策、行动”的闭环。不同于逐字生成文本，它采用“直接打分”机制，单次计算输出最优解，把端侧决策延迟从2000毫秒以上压降至97毫秒；引入MoR混合决策对全局指令与局部细节双重校验，克服相似选项的“顺序干扰”，并依托RSI体系的全自动闭环保障长尾场景进化。在MADI基准中，VLX-Decide-1.0-27B以85.86分登顶，领先Gemini 3.8 Flash的70.4分与Jev 1.14的64.8分；在Decision Index文本公开指数以75.1分超过原榜首karpo-decision-31B的75.0分。VLX矩阵含Flow、Seek、Decide、Go、VR五大子模型，VLX-Decide 1.0-27B与2B已开源，已赋能机器狗、机器人、无人机等端侧设备。",
+      "link": "https://www.qbitai.com/2026/12/515914.html",
+      "source_file": "sources/2026-12-08_OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座_量子位.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-08",
+      "title": "硬刚DeepSeek！蚂蚁560B模型开源，AA评分赶超V4.1 Flash",
+      "source": "智东西",
+      "digest": "12月8日蚂蚁百灵开源原生多模态模型Ling-3.2-flash，总参数560B、每Token激活25B、支持1M原生长上下文。在Artificial Analysis智能指数得33分，较前代30分提升3分，略低于Grok 4.7与Hy4的35分，领先DeepSeek V4.1 Flash 1017。该模型11月6日发布时已落地个人AI助理灵光2.0。DeepSWE任务解决率72.1%，前代59.7%；Terminal-Bench-Science 0.1通过率达前代4倍以上。采用7比1混合注意力，约30K长上下文下单用户解码均速280 tokens/s、每Token耗时约3.54ms。输入价每百万Token 2元、输出6元，缓存命中率约92.31%。已在Hugging Face与魔搭开源，获vLLM、SGLang Day-0适配。",
+      "link": "https://mp.weixin.qq.com/s/hgffRYyN4lPSPfC-wKo4Ag",
+      "source_file": "sources/2026-12-08_硬刚DeepSeek！蚂蚁560B模型开源，AA评分赶超V4.1 Flash_智东西.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-08",
+      "title": "AI时代的《人月神话》",
+      "source": "腾讯技术工程",
+      "digest": "腾讯技术工程作者借《人月神话》三条定律审视AI时代研发。一是“加人搞不定”：把人换成Agent，沟通成本并未消失而是转移到负责人一人身上，串行依赖也未改变，八人团队变成一人加八个智能体后，所有沟通线收敛到一人的注意力，效能可能更慢，形成“注意力月”。二是“没有银弹”：AI作为提效工具只解决偶然复杂度，本质复杂度并未消失；人懂但说不清时AI只能猜，带来返工，人AI都不懂则形成认知负债与大黑盒。解法是领域建模把概念显性化、定期反讲项目。三是“概念完整性”：当代码由多人各带AI快速生成，谁来守护统一设计？作者提出软件本质是概念结构，AI时代研发效率取决于概念结构被显式化的程度，测试、开发、代码评审、发布、维护都应围绕概念结构展开。领域建模短期增加时间但大幅减少返工，在多轮迭代中产生复利。",
+      "link": "https://mp.weixin.qq.com/s/qGJuaLR5L5-GLoMCOwNi7g",
+      "source_file": "sources/2026-12-08_AI时代的《人月神话》_腾讯技术工程.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "AI重塑研发交付！快手技术沙龙年度收官场精彩回顾",
+      "source": "快手技术",
+      "digest": "12月5日快手技术沙龙第7期在北京举办，主题为AI重塑研发交付，快手、蚂蚁、京东专家分享。快手李思指出千万级代码工程中AI首轮代码直出采纳率不到一半，编码耗时降但端到端交付周期未改善，提出“执行—验证—修复”闭环。快手吴潇轩“日不落”交付让AI夜间生成另两端代码并真机逐条对比，对端效率提升41%，63%需求AI交付后半天内提测，AI对比自测最长连续运行80多小时。蚂蚁田原以“Code is everything”重构仓库结构，截至9月80%到90%需求用三平台方式运转。快手韩增波Ptah Harness按功能全链路组织知识，鸿蒙需求交付时长降55%、人均交付量提升40%。蚂蚁韩熠星把Agent定义为模型、Harness与上下文的组合，强调组织上下文才是缺口，并称如无必要不做多Agent。京东惠立昇分享L1到L3分层知识与“锚点”机制。",
+      "link": "https://mp.weixin.qq.com/s/HeHVpAqaejRYFFPNQ_tBFA",
+      "source_file": "sources/2026-12-08_AI重塑研发交付！快手技术沙龙年度收官场精彩回顾_快手技术.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Manus 2.0血洗AI PPT盲测榜，四项第一吊打Claude Opus",
+      "source": "量子位",
+      "digest": "Manus 2.0在DesignArena幻灯片盲测榜以1315 Elo评分登顶综合第一，胜率61.8%，超过Claude Code配Opus 5.5的1311分与Gamma 5的1248分；较上一代Manus 1.6的1199分暴涨116分，并包揽企业、教育、通用、社交媒体四项第一。榜单由全球超550万真实用户双盲投票、超2400次对决产生。Manus 2.0支持原生输出.pptx，图表背后带可编辑Excel数据表，双击即可联动更新；在缺失外部表格时按6比4画出预算框架并标注“此处缺少表格数据”。其Cascade框架与Manus Studio工作空间把调研、数据清洗、排版整合进同一流程。榜单前四名代表通用Agent工作空间、极客向生产力工具、垂直PPT平台三种形态。Manus此前经历被Meta收购叫停、业务剥离，9月底重构推出2.0。",
+      "link": "https://mp.weixin.qq.com/s/yXvoakwxctD7-02yrEvcrw",
+      "source_file": "sources/2026-12-08_Manus 2.0血洗AI PPT盲测榜，四项第一吊打Claude Opus_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "QoderWake工作实录09 | 用数字员工把真实开发任务做成评测题",
+      "source": "Qoder",
+      "digest": "Qoder团队负责评测的弗止分享用QoderWake的WakerFlow把“Agent评测集合成”串成工作流：把真实开发任务整理成可反复跑分的评测题。流程拆成整理材料、设计题目、准备环境、验证复核等环节，并划清边界：准备环境的Waker可提反馈但不得改评分标准，复核角色必须独立挑刺、不能自改自评。三件关键动作：配齐专门的Waker并写清什么不能干；把高频方法攒成对应Skill；用WakerFlow定死顺序、交接材料与返工条件。收益是流程可视化、批量并发、为每个Agent提供干净上下文，以及保住局外人视角。硬规矩由流程程序兜底而非靠提示词赌模型听话：材料没备好不准出题、题目必须过运行检查、自动重试达上限即停并保留现场。多模型跑测后还接入复盘，检查题目是否误杀正确答案或放水。",
+      "link": "https://mp.weixin.qq.com/s/IA06dinYxBw6AIgwpGYZcw",
+      "source_file": "sources/2026-12-08_QoderWake工作实录09 _ 用数字员工把真实开发任务做成评测题_Qoder.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "从人工推进到 Agent 持续交付，绝味食品基于 AgentCore 打造 AI 研发产线",
+      "source": "阿里云云原生",
+      "digest": "绝味食品基于阿里云AgentCore构建由TL Agent统筹、7乘24小时在线的AI研发团队，把架构设计、代码开发、部署运行与测试验证组织为生产级AI自动化研发产线，贯通需求提交到交付验收闭环。此前个人编程提效后，任务接手、跨角色协作与验证验收仍靠人工接力，编码省下的时间被构建部署和验收吃掉。新流程为人提交需求、AI任务拆解、AI代码开发、AI部署运行、AI测试验证、人工验收；TL Agent拆解任务、明确验收标准并调度各角色，任务房间保留协作历史支撑交接。对接CI/CD流水线自动部署测试并生成报告，通过Human-In-The-Loop保留人定义需求与验收的职责。对接AgentLoop统一观测任务进度、工具调用与Token消耗并支持全链路审计。实践中BUG修复周期缩短40%，新项目交付效率提升40%。",
+      "link": "https://mp.weixin.qq.com/s/qun7ldlDj3aBhTVpLucWKA",
+      "source_file": "sources/2026-12-08_从人工推进到 Agent 持续交付，绝味食品基于 AgentCore 打造 AI 研发产线_阿里云云原生.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？",
+      "source": "InfoQ",
+      "digest": "12月5日2026 OpenCloudOS操作系统生态大会在北京举行，主题为开放OS赋能AI基础设施。Temporal《2026年开发者状态报告》显示工程师同时运行的Agent中位数为5个，如何为其提供运行环境、分配资源、管理权限成为OS新课题。中科院软件所郭松柳、腾讯云副总裁郭振宇指出行业焦点已从模型参数转向模型加基础设施。OpenCloudOS装机量突破2000万、伙伴超1500家、完成98000项软硬件适配，从内核优化、智能运维、Agent运行环境三方向推进：引入PerfAgent分析负载瓶颈，开源OCManager、OCAI管家与PkgAgent跟踪上游更新，11月发布面向Agent的云端工作站AgentSpace，兼容主流Harness。TOC主席王佳判断OS永远不会过时、过时的是旧OS，并提出两条演进路径。",
+      "link": "https://mp.weixin.qq.com/s/vg1dw6x9BFVk2tSHXbDkYg",
+      "source_file": "sources/2026-12-08_从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "企业AI研发跨越 “个人提效”到“组织生产力”鸿沟的避坑实战指南",
+      "source": "软件工程3.0时代",
+      "digest": "作者参加深圳第11届AI+研发数字峰会，从近70场分享中观察到Agent正从单点编码走向跨阶段、跨角色、跨会话的长任务，实现从个人提效到组织生产力的跨越，企业真正需要补的是断点、证据和接管权。四大热点：一是长任务的断点与恢复，绿盟科技把线性流水线改造成螺旋收敛，荣耀采用Orchestrator—Worker架构记录任务边界与阶段状态，关键是别把长任务记忆全压在模型上下文里、要让过程落盘形成独立事实源。二是从终态测试到独立证据，腾讯专家提出Trace不等于证据，禁止执行者在同一上下文自证清白，引入独立上下文审查机制。三是目标与接管权，研发入口从Code前移到Goal与Spec，中兴通讯以SDD加DDD结合、四重门禁与知识回流形成闭环。四是知识底座与本体，华为云把本体落到Data、Logic、Action。",
+      "link": "https://mp.weixin.qq.com/s/3VWECPrTaAFfS6RpnEN_3A",
+      "source_file": "sources/2026-12-08_企业AI研发跨越 “个人提效”到“组织生产力”鸿沟的避坑实战指南_软件工程3.0时代.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜",
+      "source": "量子位",
+      "digest": "AI后端网络市场兴起三年，2026年二季度AI加速服务器互联的后端网络交换机销售额首超传统前端网络。来自杭州的AI基础设施服务商超会联2025年成立，团队服务过的集群规模超20万卡，在迪拜GITEX Global 2026完成海外首秀，围绕英伟达生态展示400G、800G交换机、基于开源SONiC的自研网络操作系统与智算网络全流程方案。会上展示基于ConnectX-8的全栈推理集群方案，四颗CX8接入八张GPU，机间通过2乘400Gb/s的RoCE链路接入Spectrum-4交换网络。两款CE11交换机基于Spectrum-4芯片、交换容量51.2Tb/s，可支持千卡乃至万卡集群。超会联的核心是端网协同，其AI原生运管平台Suprasophis OM由多个Agent协同完成监测、告警归并、故障研判与处置。",
+      "link": "https://www.qbitai.com/2026/12/516051.html",
+      "source_file": "sources/2026-12-08_全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "离真正的 RSI 还有多远？",
+      "source": "CSDN",
+      "digest": "2026奇点智能技术大会上，新浪微博首席科学家张俊林以《AI自我迭代改进：方法、实践及其局限》为题，把国内外头部团队做法放在一起看。核心观点：一是区分有人值守与无人值守RSI，当下多数实践离后者仍很远；二是很多所谓模型的RSI实际迭代的是数据，中期训练自动生成工具调用数据、后训练自动构建任务筛选轨迹；三是Auto Harness的价值在于不换大模型也能改进应用，微博广告图实验中工程师仍参与迭代，三天是跑出方案的时间而非替换线上系统的工期；四是RSI有两道现实门槛：每次试验的成本与结果能否验准。实践中，OpenAI让模型诊断研究失败、优化训练系统，MidTool生成工具调用数据，RSI-Dojo从论文筛选可验证任务，BigBang以生成与批评互相反馈，CodeMidas构建5545个任务覆盖3185个代码库。张俊林用早期Vibe Coding类比今天的RSI，认为短期说法走在能力前面。",
+      "link": "https://mp.weixin.qq.com/s/le0CoOFbkOnYT4yR_Vq2uA",
+      "source_file": "sources/2026-12-08_离真正的 RSI 还有多远？_CSDN.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "算得快不如不要算 - SonicBoom-0.1.0 发布",
+      "source": "Solidot",
+      "digest": "HardenedLinux社区Nala Ginrut开源SonicBoom 0.1.0，定位为基于AI编译器的PyTorch平替，目标是完全去除PyTorch以减轻部署痛苦和冗长的SBOM攻击链，同时提供更好的AI训练和推理性能。更重要的是它提供可复现输出：相同release版本、相同系统、相同prompt、相同随机种子下结果永远不变，便于安全审计。0.1.0在RTX3050 8G下让gemma4 Q5与Qwen 7B在最常见的code edit场景跑出600 tok/s和512 tok/s，多项性能超越llama.cpp。技术上采用运行时动态融合算子技术与多层间综合优化CLO，利用MLIR在运行时进行双流分析实现计算图动态剪枝。算子融合让能算的算得更快，CLO让能不算的别算，目前CLO才刚开始。",
+      "link": "https://www.solidot.org/story?sid=86106",
+      "source_file": "sources/2026-12-08_算得快不如不要算 - SonicBoom-0.1.0 发布_Solidot.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "民生银行：一边全员拥抱智能体，一边筑牢治理防线",
+      "source": "银行科技研究社",
+      "digest": "民生银行在智能体应用上采取一攻一守。攻的一面：生态金融部贾凤军提出银行全员拥抱智能体是赢得未来的唯一途径；2026年5月白皮书显示该行落地iAgent一站式智能体平台，截至2025年末在零售、对公、人力等领域落地32个智能体，平台用户1500余人、自主搭建智能体1600余个，2026半年报称建成支持Skill、MCP协议的企业级Agent平台。守的一面：2025年11月发布大模型及智能体安全评测服务采购，2026年8月完成源代码与大模型安全检测采购，11月发布智能体身份和权限管理建设项目，目标是让智能体有身份、受管控、可认证、可监控、可审计。文章指出网关管入口拦截、独立系统管全生命周期身份治理，并呼应金融监管总局对身份越权、工具滥用等风险的防范要求。",
+      "link": "https://mp.weixin.qq.com/s/xv7qtUf-T0pZHa_YcrUnVg",
+      "source_file": "sources/2026-12-08_民生银行：一边全员拥抱智能体，一边筑牢治理防线_银行科技研究社.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "汇丰暂停今年所有非强制性技术开发，全员投入网络安全以应对AI攻击",
+      "source": "银行科技研究社",
+      "digest": "据外媒获取的内部员工备忘录，汇丰控股要求今年剩余时间暂停集团所有非强制性技术开发与系统变更，全体技术人员集中投入提升网络安全韧性，应对快速增加的AI驱动网络攻击与加密体系漏洞风险。集团CIO斯图尔特·莱利说明此次资源重配并非由已发生的安全事故触发，而是前瞻性防御。调整落地之际全球金融业正迎来密码体系安全集中预警：美国多家监管机构联合科技企业警示AI新进展对现有加密技术构成潜在威胁；欧洲央行计划致函欧元区大型银行督促升级新一代加密基础设施，预计带来数十亿欧元投入；英国审慎监管局首席执行官与劳埃德银行高管均提示AI正成为加密安全的新威胁。文章列举加纳多家银行遭网络攻击被迫调整取款支付限额、日本监管要求本土银行复核网络策略等案例，认为汇丰此举代表国际大型金融机构风险策略转向。",
+      "link": "https://mp.weixin.qq.com/s/h70QJEeiGxL497f8QtGNxw",
+      "source_file": "sources/2026-12-08_汇丰暂停今年所有非强制性技术开发，全员投入网络安全以应对AI攻击_银行科技研究社.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "面向金融信创环境的智能运维大脑平台架构设计与应用",
+      "source": "中国金融电脑+",
+      "digest": "兰州银行信息科技部与四川欧润特软件联合撰文，介绍面向金融信创环境的智能运维大脑平台。针对IT架构复杂度激增、局部事件风险快速蔓延，平台聚焦突发且未自动修复的异常，采用分层解耦架构：数据获取层非侵入式采集指标、日志与链路追踪数据；处理与存储层去重脱敏过滤聚合并构建数据湖；计算与分析层由流处理引擎、AI算法引擎与智能调度组件构成，把图计算嵌入流处理、动态更新拓扑邻接矩阵；展示与操作层依托全域3D动态可视化做数字孪生映射。核心是轻量化无监督算法矩阵，围绕异常发现、分析、根因定位、模型优化闭环：双周期时序检测识别真正有破坏力的异常、动态时间规整做时序关联、孤立森林做异常特征识别、多维时序关联支撑根因定位，并设计模型自适应更新机制应对概念漂移。平台基于白盒数理逻辑，确保无黑盒风险、每一步输出可解释。",
+      "link": "https://mp.weixin.qq.com/s/4dIxgKPsnoPvH2qHGqi3rA",
+      "source_file": "sources/2026-12-08_面向金融信创环境的智能运维大脑平台架构设计与应用_中国金融电脑+.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "投资机构Millennium扩大使用OpenAI模型与专家资源",
+      "source": "OpenAI",
+      "digest": "全球另类投资机构Millennium与OpenAI达成多年协议，扩大对ChatGPT、Codex及OpenAI专业资源的访问。协议达成之际，GPT-6 Astra、GPT-6.2 Sol等模型在金融机构、银行与对冲基金中的采用正在加速。Millennium早期即采用OpenAI模型，其投资、技术与运营团队已把相关能力用于研究和分析等复杂工作流。根据扩展协议，OpenAI应用AI工程师将继续与Millennium技术及业务负责人合作，识别哪些产品与模型能在现有基础上带来更大影响。此次合作是OpenAI金融客户版图的扩展，此前其已与摩根大通、Synchrony Bank、摩根士丹利、Evercore、Customers Bank等金融机构开展合作。",
+      "link": "https://openai.com/index/millennium-expands-openai-access",
+      "source_file": "sources/2026-12-08_Millennium expands access to OpenAI models and exp_OpenAI.md",
+      "category": "其他",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "独家 | 蚂蚁整合灵光阿宝，加码个人智能体",
+      "source": "财联社AI daily",
+      "digest": "《科创板日报》独家获悉，蚂蚁集团进一步聚焦个人智能体领域的产品探索，近日整合灵光、阿宝产研团队成立新的灵光团队，由灵光负责人蔡伟负责。此次调整并非简单团队整合，而是蚂蚁基于AI技术演进和用户需求变化对消费者端AI产品布局的梳理升级。作为个人智能体赛道核心产品，灵光2.0定位于能管事的个人AI助理，上线两周事务托管量超300万项、任务执行量超1100万次，用户规模突破2000万，正向复杂事务管理延伸。阿宝是支付宝端内的AI助手，优势是深度嵌入支付宝生态。整合后灵光与支付宝的融合成为最大看点，借助支付宝生活服务场景与生态能力，探索个人智能体的差异化路径。蚂蚁由此形成更清晰的消费者端布局：健康管理以阿福为核心，生活服务及个人智能体以灵光为核心。",
+      "link": "https://mp.weixin.qq.com/s/QsLk7JNcJaoV1nDCmVGzHg",
+      "source_file": "sources/2026-12-08_独家 _ 蚂蚁整合灵光阿宝，加码个人智能体_财联社AI daily.md",
+      "category": "其他",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-08",
+      "title": "调查显示八成科技从业者认为 AI 增加了工作量和工作压力",
+      "source": "Solidot",
+      "digest": "非营利组织TechEquity调查显示，近八成科技从业者认为AI增加了工作量和工作压力。调查覆盖373名科技行业从业者，半数在职、三分之一经历过裁员；64%受访者称AI显著改变了所在职场的工作方式。在职受访者中逾半数即54%表示雇主会追踪其对AI工具的使用，59%称AI增加了工作负担，其中17%称大幅增加，71%称AI缩短了项目周期，78%称AI增加了工作压力。一位受访者表示AI没用在真正该用的地方、而是在取代自己，艺术家和程序员都在因AI丧失专业技能。约半数即48%受访者认为自己的工作成果正被用于训练接替者，或认为AI正取代人类员工，部分人因此考虑离开科技行业；在职者中76%担忧AI威胁工作稳定性。",
+      "link": "https://www.solidot.org/story?sid=86112",
+      "source_file": "sources/2026-12-08_调查显示八成科技从业者认为 AI 增加了工作量和工作压力_Solidot.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-07",
       "title": "GPT-6.3和Sonnet 5.6双双偷跑！基模狂卷停不下来了",
