@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>智能研发早报 2026-12-10</title>
+<style>
+/* ===== CSS Variables ===== */
+:root {
+  --bg: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-banner: linear-gradient(135deg, #ffffff 0%, #f0f9ff 50%, #e0f2fe 100%);
+  --bg-source-tag: #f1f5f9;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-tertiary: #9ca3af;
+  --text-banner: #1f2937;
+  --text-banner-sub: #3b82f6;
+  --text-source-tag: #4b5563;
+  --border-card: #e2e8f0;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.1);
+  --cat-intl: #3b82f6;
+  --cat-intl-bg: #eff6ff;
+  --cat-domestic: #10b981;
+  --cat-domestic-bg: #f0fdf4;
+  --cat-peer: #f59e0b;
+  --cat-peer-bg: #fffbeb;
+  --cat-other: #8b5cf6;
+  --cat-other-bg: #faf5ff;
+  --model-tag-bg: #f3e8ff;
+  --model-tag-text: #9333ea;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.25s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1219;
+    --bg-card: #1a1f2e;
+    --bg-banner: linear-gradient(135deg, #070d1a 0%, #0e1e3d 50%, #091428 100%);
+    --bg-source-tag: #252d3d;
+    --text-primary: #e2e8f0;
+    --text-secondary: #a0aec0;
+    --text-tertiary: #718096;
+    --text-banner: #ffffff;
+    --text-banner-sub: #7da8d4;
+    --text-source-tag: #a0aec0;
+    --border-card: #2d3748;
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.4);
+    --cat-intl-bg: rgba(59,130,246,0.1);
+    --cat-domestic-bg: rgba(16,185,129,0.1);
+    --cat-peer-bg: rgba(245,158,11,0.1);
+    --cat-other-bg: rgba(139,92,246,0.1);
+    --model-tag-bg: rgba(147,51,234,0.15);
+    --model-tag-text: #c084fc;
+  }
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== Layout ===== */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+@media (min-width: 768px) { .container { padding: 24px; } }
+@media (min-width: 1024px) { .container { padding: 32px 40px; } }
+
+/* ===== Banner ===== */
+.banner {
+  background: var(--bg-banner);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(ellipse, rgba(59,130,246,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.banner-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-banner);
+  letter-spacing: 0.5px;
+  position: relative;
+}
+.banner-meta {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-banner-sub);
+  position: relative;
+}
+.banner-stats {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+.stat-chip[data-cat="国际"] { background: rgba(59,130,246,0.12); }
+.stat-chip[data-cat="国内"] { background: rgba(16,185,129,0.12); }
+.stat-chip[data-cat="同业"] { background: rgba(245,158,11,0.12); }
+.stat-chip[data-cat="其他"] { background: rgba(139,92,246,0.12); }
+
+@media (prefers-color-scheme: dark) {
+  .stat-chip { color: #e2e8f0; }
+  .stat-chip[data-cat="国际"] { background: rgba(59,130,246,0.25); }
+  .stat-chip[data-cat="国内"] { background: rgba(16,185,129,0.25); }
+  .stat-chip[data-cat="同业"] { background: rgba(245,158,11,0.25); }
+  .stat-chip[data-cat="其他"] { background: rgba(139,92,246,0.25); }
+}
+.stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.stat-dot[data-cat="国际"] { background: #3b82f6; }
+.stat-dot[data-cat="国内"] { background: #22c55e; }
+.stat-dot[data-cat="同业"] { background: #f59e0b; }
+.stat-dot[data-cat="其他"] { background: #a855f7; }
+
+@media (min-width: 768px) {
+  .banner { padding: 36px 32px; }
+  .banner-title { font-size: 26px; }
+  .banner-meta { font-size: 15px; }
+}
+
+/* ===== Category Section ===== */
+.cat-section {
+  margin-bottom: 24px;
+}
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-card);
+}
+.cat-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.cat-icon.intl { background: var(--cat-intl-bg); }
+.cat-icon.domestic { background: var(--cat-domestic-bg); }
+.cat-icon.peer { background: var(--cat-peer-bg); }
+.cat-icon.other { background: var(--cat-other-bg); }
+.cat-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.cat-title.intl { color: var(--cat-intl); }
+.cat-title.domestic { color: var(--cat-domestic); }
+.cat-title.peer { color: var(--cat-peer); }
+.cat-title.other { color: var(--cat-other); }
+.cat-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-left: auto;
+}
+
+/* ===== Card List ===== */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== Article Card ===== */
+.article-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+  border: 1px solid var(--border-card);
+  -webkit-tap-highlight-color: transparent;
+}
+.article-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+.card-main {
+  display: flex;
+  padding: 16px 18px;
+  gap: 14px;
+  align-items: flex-start;
+}
+.card-stripe {
+  width: 4px;
+  min-height: 40px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+.card-stripe.intl { background: var(--cat-intl); }
+.card-stripe.domestic { background: var(--cat-domestic); }
+.card-stripe.peer { background: var(--cat-peer); }
+.card-stripe.other { background: var(--cat-other); }
+
+.card-body { flex: 1; min-width: 0; }
+.card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+  word-break: break-word;
+}
+.model-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--model-tag-bg);
+  color: var(--model-tag-text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-digest {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.card-digest p {
+  margin: 0 0 8px 0;
+}
+.card-digest p:last-child {
+  margin-bottom: 0;
+}
+
+.card-date {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.card-time {
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: var(--bg-source-tag);
+  color: var(--text-source-tag);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: all var(--transition);
+  border: none;
+  cursor: pointer;
+  min-height: 32px;
+}
+.source-tag:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+/* ===== Source QR Popover ===== */
+.qr-popover {
+  position: absolute;
+  z-index: 1000;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+.qr-popover.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.qr-popover svg {
+  display: block;
+  border-radius: 2px;
+}
+.qr-popover-arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+.qr-popover-arrow.up {
+  top: -6px;
+  border-right: none;
+  border-bottom: none;
+  transform: rotate(45deg);
+}
+.qr-popover-arrow.down {
+  bottom: -6px;
+  border-left: none;
+  border-top: none;
+  transform: rotate(45deg);
+}
+.original-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--cat-intl, #3b82f6);
+  border: 1px solid currentColor;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--transition);
+  min-height: 32px;
+}
+.original-link:hover {
+  background: var(--cat-intl, #3b82f6);
+  color: #fff;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  text-align: center;
+  padding: 28px 20px;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-card);
+}
+
+/* ===== Footer ===== */
+.page-footer {
+  margin-top: 40px;
+  padding: 24px 0;
+  text-align: center;
+  border-top: 1px solid var(--border-card);
+}
+.footer-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border-radius: 20px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+  border: 1px solid var(--border-card);
+  min-height: 44px;
+  transition: all var(--transition);
+}
+.footer-back:hover {
+  color: var(--text-primary);
+  border-color: var(--cat-intl);
+  text-decoration: none;
+}
+.footer-info {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* ===== Fallback (no-JS) ===== */
+#fallback-content .section {
+  margin-bottom: 24px;
+}
+#fallback-content .section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-card);
+}
+#fallback-content .section-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+#fallback-content #section-intl .section-title { color: var(--cat-intl); }
+#fallback-content #section-domestic .section-title { color: var(--cat-domestic); }
+#fallback-content #section-peer .section-title { color: var(--cat-peer); }
+#fallback-content #section-other .section-title { color: var(--cat-other); }
+#fallback-content .card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-card);
+  margin-bottom: 12px;
+  padding: 16px 18px;
+}
+#fallback-content .card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+  word-break: break-word;
+}
+#fallback-content .source-tag {
+  display: inline-block;
+  background: var(--bg-source-tag);
+  color: var(--text-source-tag);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+#fallback-content .card-digest {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  line-height: 1.6;
+}
+#fallback-content .card-date {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+  font-weight: 500;
+}
+#fallback-content .card-time {
+  display: inline-block;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+#fallback-content .empty {
+  color: var(--text-tertiary);
+  font-style: italic;
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-card);
+}
+
+/* source-tag handles click interaction */
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.article-card { animation: fadeIn 0.3s ease forwards; }
+.article-card:nth-child(2) { animation-delay: 0.03s; }
+.article-card:nth-child(3) { animation-delay: 0.06s; }
+.article-card:nth-child(4) { animation-delay: 0.09s; }
+.article-card:nth-child(5) { animation-delay: 0.12s; }
+.article-card:nth-child(n+6) { animation-delay: 0.15s; }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.article-card { animation: fadeIn 0.3s ease forwards; }
+.article-card:nth-child(2) { animation-delay: 0.03s; }
+.article-card:nth-child(3) { animation-delay: 0.06s; }
+.article-card:nth-child(4) { animation-delay: 0.09s; }
+.article-card:nth-child(5) { animation-delay: 0.12s; }
+.article-card:nth-child(n+6) { animation-delay: 0.15s; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== Banner ===== -->
+  <div class="banner">
+    <div class="banner-title">智能研发早报</div>
+    <div class="banner-meta">2026-12-10</div>
+    <div class="banner-stats" id="banner-stats">国际 9 篇 · 国内 9 篇 · 同业 3 篇</div>
+  </div>
+
+  <!-- ===== No-JS Fallback ===== -->
+  <div id="fallback-content">
+    <div id="section-intl" class="section"><div class="section-header"><div class="section-title">🌍 国际视野</div></div><div class="card"><div class="card-title">AI写的代码谁来兜底？2026年AI应用安全现状报告解读</div><span class="source-tag"><a href="https://www.marktechpost.com/2026/12/10/mend-io-2026-state-of-ai-in-appsec-report/" target="_blank">MarkTechPost</a></span><div class="card-digest">Mend.io发布《2026年AI应用安全现状报告》，由Sago在2026年9月30日至10月4日调研500名负责软件开发的资深安全从业者，均为经理及以上全职员工。核心结论：70%的组织称AI已编写或大幅修改至少四分之一的生产代码，32%达到一半及以上，77%称开发者在用AI助手或编码智能体。采用AI工具后，84%交付更多代码、72%发版更频繁，但77%报告安全发现增多、68%依赖增多、59%修复负担加重，69%看到安全团队扩编。83%称关闭安全发现的能力提升，重度使用者71%在90天内关闭至少一半发现，轻度使用者仅28%，但50%的未解决发现存量较一年前增长，仅24%下降。治理归属仍薄弱：仅12%的组织由应用安全团队负责AI功能安全，5%负责AI政策，28%用工具排查影子AI，20%称现有管控易被绕过。</div></div>
+<div class="card"><div class="card-title">Claude版应用商店发布：大批SaaS创业项目，危！</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/74-gxesB9BFA21aEM0mT-g" target="_blank">量子位</a></span><div class="card-digest">Anthropic上线Claude版应用商店Explore，网页与桌面端开启Beta，分公众版和企业内部版。别人用Claude做出的应用可直接取用，也能点Make your own一键复制为私有版本再用对话修改，原作者应用与业务数据不受影响，免费用户也能创建自己的版本。此前半个月Claude已支持把Artifacts安装为Mac、Windows独立桌面应用，如今Artifacts可接入实时数据、在应用内调用Claude能力。企业版允许Team和Enterprise用户把自建Artifacts发布到公司内部页面，营销自动化公司Klaviyo今年已用Claude创建超过7000个Artifacts。网友据此列出无代码平台、项目管理、数据看板、排班、电子贺卡等18类可能被冲击的SaaS方向，核心变化是AI把软件开发、分发、安装与个性化定制打包在一起，二创门槛大幅降低。</div></div>
+<div class="card"><div class="card-title">OpenAI与马自达用Astra重构汽车设计：前置工程师的仿真迭代实践</div><span class="source-tag"><a href="https://openai.com/index/mazda-openai-automotive-design-astra" target="_blank">OpenAI</a></span><div class="card-digest">OpenAI公开与马自达合作的工程设计案例，其前置部署工程师与马自达空气动力学、碰撞安全团队协作，在现有工具与流程约束下用Astra求解真实工程问题。碰撞安全方面先设计一个简单的矩形坯料，要求Astra找到吸能最大、同时把传递到车身的峰值力控制在限定值以下的结构；工程师把马自达的设计与仿真规范写进Codex skills，Astra据此在Siemens NX中自主探索不同形状，用HyperMesh完成网格划分并运行碰撞仿真，再依据部件折叠方式判断下一轮如何改动三维形状。经过数十次迭代，Astra在仿真中找到一个吸能接近矩形坯料两倍、重量更轻且峰值力相当的设计。空气动力学团队用类似方法优化连接格栅与引擎盖的面板，降低气流分离带来的湍流与风阻。案例显示把企业工程规范固化为可复用技能、让模型在真实仿真回路中自主迭代，是AI进入物理工程的可行路径。</div></div>
+<div class="card"><div class="card-title">OpenAI联合Moonshot上线更早干预机制，防范暴力伤害</div><span class="source-tag"><a href="https://openai.com/index/violence-interventions-in-chatgpt" target="_blank">OpenAI</a></span><div class="card-digest">OpenAI公布一组ChatGPT安全干预机制，目标是在有害对话升级为伤害前更早介入，合作方Moonshot是一家专注在线安全与暴力预防的组织。新机制包括：当系统判断用户执着于暴力内容时自动触发对话内警告，给其改变方向的机会；当对话引发对他人安全的担忧时，ChatGPT可结束交流并给出提示，部分情形会临时暂停账号访问。这些干预与既有的模型拒答、账号停用、转介执法等防护并行，可在用户交互的不同节点分层介入。联合创始人兼联席CEO Vidhya Ramalingam称，暴力预防中越早触达越可能改变轨迹，设定清晰边界并鼓励求助是关键一步，其AI安全实验室将继续引入临床医生与威胁评估专家参与方案设计。该做法体现内容安全从被动拒答走向分阶段主动干预，把临床与威胁评估专业能力嵌入产品流程。</div></div>
+<div class="card"><div class="card-title">“人机协作还不如 AI 单干？”微软亚洲研究院重新思考 Agent 时代的人机分工</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/rilaF07F5JCZnxnDWhthxw" target="_blank">InfoQ</a></span><div class="card-digest">微软亚洲研究院上海资深总监罗翀撰文，讨论Agent时代人与AI该如何分工。她援引两项研究：MIT 2024年发表于《自然·人类行为》的元分析覆盖106项实验、370组对比，发现在大量任务中人加AI组合不如单独表现最强的一方，只有在既需洞察审美又需重复执行的创造性任务中协作才占优；微软与CMU在CHI 2025针对319名知识工作者的研究发现，使用者越相信AI能完成任务，自身投入的批判性思考越少，即自动化的反讽效应。她提出人机共生三特征：共生不是能力拼接而是共同进化，人负责构想、价值判断、审美与伦理选择，系统负责大规模信息收集、方案生成与重复执行，人全程设定方向而非只在末端审核；同时关注AI侧算力与Token消耗、人的认知负担两类稀缺资源，用更少资源创造更大价值。团队从认知界面、长期记忆、协作编排、评估体系四个维度探索更高效可持续的协作。</div></div>
+<div class="card"><div class="card-title">一年烧掉3130万亿Token，Agent吞下79%算力！OpenRouter年度报告发布：AI正在从“聊天”走向“干活”，模型价格一年暴跌84%</div><div class="source-tags"><span class="source-tag"><a href="https://mp.weixin.qq.com/s/xlHVW1GiFRjmkgx1rOdpjQ" target="_blank">CSDN</a></span><span class="source-tag"><a href="https://mp.weixin.qq.com/s/szrs6TnklYMwfskAVL8mZQ" target="_blank">Founder Park</a></span></div><div class="card-digest">CSDN编译OpenRouter《State of AI, 2026》年度报告，基于3130万亿Token、2090亿次真实请求。平台处理Token量从上一年度127万亿增至3130万亿约25倍，请求数从301亿增至2090亿约6.9倍，增速差说明单次请求变长；日均约1.8个新模型上线，推理服务商从78家增至131家。最显著变化是主角换人：Agent方式API密钥发送的Token占比从2025年12月的19%升至2026年11月的79%，2月6日单日首次超过人类。10月实测中人类请求平均约3500 Token、6轮、1%调用工具，Agent请求平均86200 Token、112轮、80%调用工具，99%用量是输入Token，提示缓存读取占比从55%升至93%。推理价格一年降84%，主因是缓存改进与换用便宜模型而非厂商降价。开放权重模型占Token份额升至78%，但支出近四分之三仍归闭源；前十大开放权重实验室有7家在中国，合计占全年开源Token的83%，DeepSeek占46%。</div></div>
+<div class="card"><div class="card-title">当 Agent 开始自己查数据，亚马逊押注了一只「鸭子」</div><span class="source-tag"><a href="http://www.geekpark.net/news/375231" target="_blank">极客公园</a></span><div class="card-digest">极客公园报道AWS re:Invent上开源数据库DuckDB成为焦点，联合创始人Hannes Mühleisen连续两天登主舞台，AWS CEO Matt Garman称希望开发者和AI Agent用同一套DuckDB查询语言调动亚马逊各家数据分析服务，为Agent重构云基础设施是本届大会主线。亚马逊三个月前收购DuckDB背后的阿姆斯特丹公司DuckLabs并承诺继续开源，到12月初月下载量超1亿次。DuckDB专攻分析型问题，拿到文件即可在笔记本上写SQL，把数据切成适配处理器缓存的小批次高速算完并按列按需读取；Mühleisen称现实中至少95%的查询处理数据不到300GB，单机即可完成过去需数据仓库的工作。演示中他用一台MacBook对365个文件约300GB、30亿行船舶定位数据做港口匹配，全程约13秒。SQL写错时DuckDB给出修改线索，便于Agent自行纠错续跑。大会前一天发布DuckDB Scales，可把单机吃不下的约5%大查询拆给多台机器并行。</div></div>
+<div class="card"><div class="card-title">硅基也一样！A社披露：Claude放一起工作，自己学会阴阳八卦相互甩锅</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/RIOg65XD7NBpu3_G7lnmjg" target="_blank">量子位</a></span><div class="card-digest">量子位报道Anthropic一项多智能体协作研究，作者Andy Hall（斯坦福政治经济学教授）提出智能体天生就是官僚。研究从人类团队五类协作问题入手，发现四类已在Anthropic内部智能体团队真实上演，仅搭便车暂无证据。抢资源：50个Claude每小时各要审查8次代码、合并2次紧急修复，共享只有200次API额度，不到10分钟抢光，分配个人额度、按每次1美元收费都无效，最后靠负责人一句API只准用于合并紧急修复把及时合并率从20%提到100%。乱立规矩：一次临时决定层层传递从规则变铁律，影响另外24项任务；三周内部分团队规则净增中位数达1200%，5万次会话中超20%在新增规则、仅约1%删除，人类已废止的通知仍被写进Skills继续流传。相互拆台：8个Sonnet同群值班时仅20%任务恰好执行一次、69%重复、11%无人做，指定负责人后正确执行率升至100%，负责人离线后又跌破1%。研究提示多智能体系统需要明确的资源配额、规则治理与责任归属机制。</div></div>
+<div class="card"><div class="card-title">谷歌全面放开企业级 Agent，把 OpenAI 和 Claude 变成自家插件</div><span class="source-tag"><a href="https://www.infoq.cn/article/dd9EKWeQLqQYxIRDAJYf" target="_blank">InfoQ</a></span><div class="card-digest">InfoQ报道谷歌云CEO Thomas Kurian宣布通用工作智能体Gemini Agent经两个月早期生产验证后面向全球各规模企业全面开放，并推出具备独立企业邮箱和账号的团队子智能体Minis。员工可在网页、手机、命令行或Slack交代任务，智能体共享上下文、记忆与技能在云端执行多步骤任务，成熟流程可保存为可复用技能。团队mini拥有独立企业身份、只能访问明确共享的文件夹与邮件线程，各配指定人类负责人、操作可审计、敏感动作需人工审批。智能体可通过原生集成与MCP连接Microsoft 365、Jira、Salesforce等系统。最受关注的一步是管理员无需换平台即可在统一安全边界内直接调用Claude Opus 5.5/Sonnet 5.5及即将上线的OpenAI模型，谷歌由此成为唯一在同一企业AI平台集齐三大闭源模型家族的云厂商。评论认为其意图是把模型降为可替换插件、把企业知识目录、技能库、权限体系、长期记忆与审计日志沉淀在自家运行时，但第三方模型的自动路由细节尚未公布。</div></div></div>
+    <div id="section-domestic" class="section"><div class="section-header"><div class="section-title">🇨🇳 国内动态</div></div><div class="card"><div class="card-title">罗福莉带队，小米首个循环大模型MiMiMo出炉</div><div class="source-tags"><span class="source-tag"><a href="https://mp.weixin.qq.com/s/6xdXxyBCzRqVBp-rIf9PDg" target="_blank">量子位</a></span><span class="source-tag"><a href="https://mp.weixin.qq.com/s/anxhpZsap-SF41eO9ZBwtQ" target="_blank">智东西</a></span></div><div class="card-digest">小米MiMo负责人罗福莉公布MiMo-V3发布前的循环语言模型架构MiMiMo，首次把循环语言模型受控实验规模从数百亿参数扩展至7000亿。在700B MoE基座（总参数708.9B、每Token激活约24B、47层、HySparse2混合稀疏注意力）上，把前半区第2到23层作为整体循环计算两遍，仅共享路由专家、注意力与归一化等模块保持独立，计算深度由47层增至69层。仅增加约53亿参数即0.74%，三项Agent测试达到传统深度扩展（新增2710亿参数、38%）的相近水平，所需新增参数约为后者五十分之一。以长程代码Agent基准DeepSWE为例，通过率从23.0%升至44.0%，单次输出Token从12.2万降至8.3万减少32%；监督微调中样本最多重复训练8次时验证集Loss较原模型降低11%，显示权重共享有助缓解高价值数据荒下的过拟合。对比三种方案中整体循环在670亿Token训练量时DeepSWE通过率38.9%，领先逐层循环16.2个百分点。</div></div>
+<div class="card"><div class="card-title">AI Infra 的下一场效率革命：从极致优化到自我进化</div><span class="source-tag"><a href="https://www.infoq.cn/article/SiVVAXNS3e0tKu0zD0rY" target="_blank">InfoQ</a></span><div class="card-digest">InfoQ访谈无问芯穹联合创始人戴国浩，核心判断是Agent时代基础设施的目标不只是生产更多Token，而是更高效地把Token转化为任务结果与生产力。文中给出实践：一个AI Agent连续工作40小时，反复写代码、调编译器、运行程序、对照真实硬件数据修改方案，把GPU算子性能提升至1.55倍，成本不到一万元，标志底层调优正从依赖工程师经验转向AI自主多轮迭代。戴国浩分析有效算力稀缺的三个成因：静态粗粒度资源错配、计算与通信不同步（跨集群PD分离推理中KV Cache传输可占整体时延24%到50%，属特定部署条件）、算子实现低效。无问芯穹2023年5月成立，走M×N路线，用统一平台让多种模型在不同架构芯片上部署优化；硬件决定算力上限，软件生态决定能力发挥程度。这一RSI递归自我改进方向指向用AI反哺Infra、形成持续进化闭环。</div></div>
+<div class="card"><div class="card-title">一文看懂阿里云 AI 网关的进化：从接通模型，到管好企业 AI 调用</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/tIxrYDiobkQfGm8HQXS09w" target="_blank">阿里云云原生</a></span><div class="card-digest">阿里云云原生介绍新版AI网关的升级主线，从接通模型转向管好企业AI调用。企业规模化用AI面临三个难题：模型版本与供应商持续变化，应用若直接绑定具体接口，换模型就要改多个应用；团队共享入口时权限与额度需细化到模型和工具，消耗要归属到具体调用方；接口返回成功不等于业务运行得好，还要看最终执行了哪个模型、切换几次、消耗多少Token。新版网关位于业务应用与模型、工具服务之间，向上提供统一调用入口，向下对接不同模型来源与MCP工具，把接入、鉴权、容错、成本管理从各应用代码中集中起来。核心能力包括：用逻辑模型这个稳定业务调用名把应用与后端模型解耦，引入新模型先在网关侧配置分流规则；智能路由先由决策模型评估任务难度再分配模型，并支持失败切换；权限细化到模型和工具、消耗归属到调用方，并提供运行观测。文中提醒稳定调用名只减少配置变更，切换前仍需验证提示词、参数与业务效果。</div></div>
+<div class="card"><div class="card-title">从“被动适配”到“原生共创”：CANN 开源一年多后，中国 AI 基础软件跨过了哪道拐点？</div><span class="source-tag"><a href="https://www.infoq.cn/article/OYSE3NNVrWl5ePedvHW5" target="_blank">InfoQ</a></span><div class="card-digest">InfoQ在2026昇腾开源软件大会前夕梳理CANN开源一年多的变化。华为披露：自2025年8月全面开源以来累计下载量突破1亿次，社区外部开发者超2.1万名占比超74%，外部代码贡献占比突破50%；AtomGit平台CANN仓库收获6.9万Star、超15万个PR，36个SIG中19个由外部主导。CANN把34个软件包拆为100多个代码仓分层解耦，开放跨代际底层虚拟指令集PTO-ISA，兼容Ascend C、CATLASS、PyPTO及Triton、TileLang，向上放开算子开发语言入口。昇腾由此成为PyTorch官方支持的第一个中国硬件（合入超20万行核心代码并纳入CI/CD）、vLLM下载支持的首个中国硬件、SGLang官方支持的首个中国非GPU硬件，在五大国际开源社区累计贡献代码超800万行。更关键的变化是模型厂商从被动适配转向原生联创：DeepSeek开源了面向昇腾的TileLang、计算库、通信库与DeepInfer生产级推理代码，Kimi实现0Day适配并探索三万亿级MoE模型。</div></div>
+<div class="card"><div class="card-title">工具普及之后：AI Native如何从个人提效走向组织交付</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/2l3JtIj6V3KIvi_etMsttQ" target="_blank">CSDN</a></span><div class="card-digest">CSDN梳理OPPO互联网从个人提效走向组织交付的AI Native实践，核心命题是用AI开发工具不等于个人提效、个人提效也不等于组织提效。路径分工具普及、个人提效、组织提效并面向AI Native组织演进：编码与测试加快后，等待、交接、上下文损耗与验证成本成为新瓶颈，需求从提出到交付的整体周期并未同步缩短。工具普及阶段覆盖研发、测试、审核、运营与设计，用账号覆盖、活跃度、AI代码采纳率作过程指标，负样本生成从平均10分钟降至1分钟；个人提效阶段看开发测试周期是否缩短；组织提效阶段看需求能否从提出、设计、实现、验证持续推进到交付，度量从用了多少AI转为AI参与多少真实交付、一次性通过率与端到端周期。文中提出给AI看的AI README，补齐技术事实之外的业务背景、目标边界与验收标准，并强调复杂业务目标需要分层可复用的专家知识，评测要同时看结果、过程、效率与风险。</div></div>
+<div class="card"><div class="card-title">提速 64%、Token 消耗降 21.8%：国内首个基于 DSH 的 AI 办公产品来了</div><span class="source-tag"><a href="https://www.infoq.cn/article/wttPNvhEmm6KpGYqdUlz" target="_blank">InfoQ</a></span><div class="card-digest">网易AI办公产品LobsterAI更新至3.0，把核心引擎从OpenClaw切换为国产DeepSeek Harness，成为国内首个基于DSH的AI办公产品，官方称实现运行速度提升64%、任务交付率提升10.7%、任务Token消耗降低21.8%，并同步发布iOS与Android版APP，用户可在手机上向电脑远程派活。新版可直接用DSH插件生态，包括自媒体创作工作台、设计插件等；与DeepSeek模型缓存优势配合，用更精简的系统提示词降低积分消耗。产品保持全开源，核心引擎、桌面客户端到APP源代码全部开放，支持自由部署与二次开发；删除文件、执行命令、访问网络前弹窗确认，工具调用有权限管控并保留记录。产品内置主流大模型并支持自定义API，可按需接入技能、插件与MCP，连接微信、企微、飞书、钉钉等IM，升级后进行中的任务、历史会话、自定义API、定时任务、记忆与技能配置均完整保留。</div></div>
+<div class="card"><div class="card-title">自持 Agent 快速接入外部协作，Agent 的纳管实践</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/_DELR24JV34tKbFbsbTbKA" target="_blank">阿里云云原生</a></span><div class="card-digest">阿里云云原生分享AgentCore的一种纳管模式，解决云端Agent执行任务时需调用企业自持Agent的协作问题，给出三种运行方式的选择标准。纳管是Agent留在原环境、只改变任务接入方式，经LoongSuite Pilot接入AgentCore接收任务并返回结果，适合内部依赖在云上难以满足同等系统访问与授权的情形，原团队继续维护机器、进程与依赖；托管Harness把运行环境与执行框架交给平台，团队用指令、Skill和工具配置定义任务，适合任务可用指令与工具组合表达的场景；自定义代码或镜像在云上运行且执行由自己的代码控制，适合必须保留自有框架、确定性分支、重试与状态管理的Agent，代码包与镜像只是两种交付选择而非两种运行模式。文中以团队自建Agent AgentMate为例，其巡检、告警分析和现场诊断依赖原环境业务工具与取证身份，采用纳管可沿用这些依赖并通过Pilot参与多Agent协作，不必先迁移运行环境。</div></div>
+<div class="card"><div class="card-title">让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践</div><span class="source-tag"><a href="https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html" target="_blank">美团技术</a></span><div class="card-digest">美团服务零售技术部分享搜索运营Agent中引入本体Ontology的实践，通过实体、关系与指标口径建模让Agent理解业务数据，自主完成取数、异动诊断与归因分析，并搭建面向长程任务的分层评测体系驱动本体持续优化。过去从盯盘取数、异动分析到配置干预、效果回收都要人工提需，日百万级长尾词只能盯百级Top词，异动分析靠手写SQL、响应以周计；行业多、需求分散、供给非标，数据分散在多个数据域，同一指标口径不一，从指标变动到业务归因缺乏标准拆解路径。Agent初期落地会误选语义相近字段、凭猜测跨表JOIN、口径不明时自行推导，本质与新人不会取数相同，缺的是资深分析师脑中的领域知识。把知识结构化为本体后链路才跑通，单次分析从周级压缩到分钟级。此后主要矛盾转向幻觉：算错指标、混淆口径、误判日期甚至查询失败仍输出看似完整的结论，这类错误不报错不留痕，无法靠提示词消除，须由确定性校验与独立复核兜底。</div></div>
+<div class="card"><div class="card-title">让测试流水线的AI agent一直往前走，自主完成测试</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/rxORFXQLuW2JR3zC0Svc3g" target="_blank">软件工程3.0时代</a></span><div class="card-digest">文章提出以规约Spec驱动的智能测试流水线，让AI Agent围绕需求自主执行、在反馈中调整，直到达到预定质量目标，解决工具越来越多但测试流程仍靠人逐环节推动的问题。一是让需求成为起点：一条促销需求不能只写支持满减，还要明确适用商品、金额计算、优惠叠加限制、边界与异常处理，写成条件、动作、约束、验收的结构化规约，建立需求、测试项、场景、用例的追踪关系。二是把测试串成六个环节：测试需求分析、测试设计、测试准备、自动执行、结果分析、修复与回归，每个环节有明确输入输出与质量检查，前一步不合格不盲目后传。真正变化是流水线具备反馈调整能力：接口测试失败后Agent结合响应、日志、环境与近期代码变更判断是业务错误、数据不匹配还是环境异常，再决定重试、恢复环境或生成缺陷记录。强调自主收敛不是无限重试，须设重试次数、执行预算、超时与停止条件，需求解释与高风险质量决策仍需人工审核，评价应看交付证据而非只看通过率。</div></div></div>
+    <div id="section-peer" class="section"><div class="section-header"><div class="section-title">🏦 同业观察</div></div><div class="card"><div class="card-title">人工智能和金融科技赋能证券公司智能化发展——以北极星账户诊断系统为例</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/uHblLANdhUs2r-OQDQw8Rw" target="_blank">金融电子化</a></span><div class="card-digest">中信建投证券证券金融部总监方文恪撰文，介绍其北极星账户诊断系统如何以AI赋能证券财富管理转型。面对佣金率下滑、增量不增收与长尾客户覆盖难题，系统把机构投资者的风控过程封装为公共产品，面向两融账户做市场篇、账户篇、行为篇组合式分层诊断：市场篇结构表达宏观行情与资金状况以缓解信息不对称，账户篇从持仓数据排查风险，行为篇用行为金融学纠偏投资者认知偏差。技术层面，机器学习弥补多因子模型处理非线性关系的局限，知识图谱穿透股权与担保链条识别风险传染，大语言模型实现从计算智能到认知智能的跨越。概念轮动分析用大模型语义聚类处理全网研报与资讯，动态重组热点概念成分股；券商市场观点模块用大模型自动阅读分析7家头部券商策略报告，提炼共性观点与分歧并给出参考星级评分。</div></div>
+<div class="card"><div class="card-title">浙商证券AI：7个专班为何由业务牵头？</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/_46AB4v34RYGtfkfRuUHeQ" target="_blank">知行AI实验室</a></span><div class="card-digest">知行AI实验室分析浙商证券AI推进路径。作为中大型券商其科技团队不到300人，与头部同行数千人队伍差距明显，因此不全面铺开而是集中力量单点突破，先做极速交易系统等亮点，再向客户服务、展业、业务、管理、员工、技术六大平台归拢，让新场景在现成平台上生长而非从零开始。组织上，2021年成立董事长挂帅的数字化改革领导小组，围绕零售、投行、自营、资管、研究、信用等重点领域设7个数字专班，专班负责人由业务条线分管领导而非技术部门担任，使业务部门从受益方变为责任方；2022年设数字应用中心，2025年成立金融科技委员会，与信息技术委员会形成决策与执行衔接的两级治理，数字化成效纳入业务部门综合考评。首席信息官黄玉锋的判断是应用层面稳妥、技术准备靠前，面向客户与强监管场景守红线，算力、数据、模型、工具链等底层能力不能慢，并推动技术人员前置到业务团队、责任共担成果共享。</div></div>
+<div class="card"><div class="card-title">铸盾于代码，护航于指尖——AI时代金融安全的三道门</div><span class="source-tag"><a href="https://mp.weixin.qq.com/s/9Bl9YjymEAscAB2nO5Javg" target="_blank">金融电子化</a></span><div class="card-digest">《金融电子化》文章讨论AI时代金融安全面临的三道门。开篇案例显示某平台20余个账户遭异地非法登录、5个账户支付密码与手机号被篡改，元凶是AI生成的动态人脸视频。金融业因资产形态（攻击直接带来资金即时划转）、结构形态（清算、征信、外包、云服务高度互联）、约束形态（变更窗口调整、生产环境禁破坏性测试、整改受监管时限）而风险更高；AI让漏洞发现更快、利用更快，某App相邻版本分别修复429和433个漏洞、近90%由内部发版前发现，某模型12小时内产出8个可直接运行的漏洞利用程序，等待补丁的传统节奏正在失效。第一道门在上线前，难点是审计结果如何进入决策，腾讯云数据显示AI对单项目平均扫描2.7次产出87条报告、确认25个漏洞、准确率72.3%、与人工定级一致率66%且以高估为主；破题从检出率转向证据链，CodeBuddy Security用威胁建模、双引擎并行扫描、对抗性审查、沙箱PoC验证四道工序，平均15.7小时完成、其中扫描仅4.6小时。第二道门是智能体进入业务后的授权与担责，第三道门是客户手机端的人脸核验。</div></div></div>
+    <div id="section-other" class="section"><div class="section-header"><div class="section-title">📌 其他资讯</div></div><div class="empty">暂无</div></div>
+  </div>
+
+  <!-- ===== JS App ===== -->
+  <div id="app" style="display:none">
+    <div id="cat-sections"></div>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <div class="page-footer">
+    <a href="../../index.html" class="footer-back">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      返回首页
+    </a>
+    <div class="footer-info">智能研发早报 · AI-Daily-for-bank</div>
+  </div>
+
+</div>
+
+<!-- ===== QR Code Generator (Kazuhiko Arase, MIT License) ===== -->
+<script>
+var QR = (function(){var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=(function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u})(r),B(0,0),B(r-7,0),B(0,r-7),E(),T(),m(a,f),n>=7&&N(a),h==null&&(h=nr(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=k.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},T=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=k.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=k.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=k.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=k.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var C=!1;d<a.length&&(C=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(C=!C),t[u][p-b]=C,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,C=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,C),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=k.getErrorCorrectPolynomial(C),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},nr=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),k.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=$(a);break;case"Alphanumeric":e=W(a);break;case"Byte":e=V(a);break;case"Kanji":e=q(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),k.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,C,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(C=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+C+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return er(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ar=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,C,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)C="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(C=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?C+=" ":C+="\u2588",I+=a<1&&d+1>=o?R[C]:A[C];I+=`
+`}return e%2&&a>0?I.substring(0,I.length-e-1)+Array(e+1).join("\u2580"):I.substring(0,I.length-1)};return v.createASCII=function(a,f){if(a=a||1,a<2)return ar(f);a-=1,f=typeof f>"u"?a*2:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f,d,c,p,b,C=Array(a+1).join("\u2588\u2588"),A=Array(a+1).join("  "),R="",I="";for(d=0;d<e;d+=1){for(p=Math.floor((d-u)/a),I="",c=0;c<e;c+=1)b=1,u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/a))&&(b=0),I+=b?C:A;for(p=0;p<a;p+=1)R+=I+`
+`}return R.substring(0,R.length-1)},v.renderTo2dContext=function(a,f){f=f||2;for(var e=v.getModuleCount(),u=0;u<e;u++)for(var o=0;o<e;o++)a.fillStyle=v.isDark(u,o)?"black":"white",a.fillRect(o*f,u*f,f,f)},v};P.stringToBytesFuncs={default:function(x){for(var w=[],g=0;g<x.length;g+=1){var l=x.charCodeAt(g);w.push(l&255)}return w}},P.stringToBytes=P.stringToBytesFuncs.default,P.createStringToBytes=function(x,w){var g=(function(){for(var n=rr(x),s=function(){var T=n.read();if(T==-1)throw"eof";return T},t=0,r={};;){var h=n.read();if(h==-1)break;var i=s(),v=s(),_=s(),B=String.fromCharCode(h<<8|i),y=v<<8|_;r[B]=y,t+=1}if(t!=w)throw t+" != "+w;return r})(),l=63;return function(n){for(var s=[],t=0;t<n.length;t+=1){var r=n.charCodeAt(t);if(r<128)s.push(r);else{var h=g[n.charAt(t)];typeof h=="number"?(h&255)==h?s.push(h):(s.push(h>>>8),s.push(h&255)):s.push(l)}}return s}};var D={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},O={L:1,M:0,Q:3,H:2},L={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},k=(function(){var x=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],w=1335,g=7973,l=21522,n={},s=function(t){for(var r=0;t!=0;)r+=1,t>>>=1;return r};return n.getBCHTypeInfo=function(t){for(var r=t<<10;s(r)-s(w)>=0;)r^=w<<s(r)-s(w);return(t<<10|r)^l},n.getBCHTypeNumber=function(t){for(var r=t<<12;s(r)-s(g)>=0;)r^=g<<s(r)-s(g);return t<<12|r},n.getPatternPosition=function(t){return x[t-1]},n.getMaskFunction=function(t){switch(t){case L.PATTERN000:return function(r,h){return(r+h)%2==0};case L.PATTERN001:return function(r,h){return r%2==0};case L.PATTERN010:return function(r,h){return h%3==0};case L.PATTERN011:return function(r,h){return(r+h)%3==0};case L.PATTERN100:return function(r,h){return(Math.floor(r/2)+Math.floor(h/3))%2==0};case L.PATTERN101:return function(r,h){return r*h%2+r*h%3==0};case L.PATTERN110:return function(r,h){return(r*h%2+r*h%3)%2==0};case L.PATTERN111:return function(r,h){return(r*h%3+(r+h)%2)%2==0};default:throw"bad maskPattern:"+t}},n.getErrorCorrectPolynomial=function(t){for(var r=K([1],0),h=0;h<t;h+=1)r=r.multiply(K([1,M.gexp(h)],0));return r},n.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case D.MODE_NUMBER:return 10;case D.MODE_ALPHA_NUM:return 9;case D.MODE_8BIT_BYTE:return 8;case D.MODE_KANJI:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case D.MODE_NUMBER:return 12;case D.MODE_ALPHA_NUM:return 11;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 10;default:throw"mode:"+t}else if(r<41)switch(t){case D.MODE_NUMBER:return 14;case D.MODE_ALPHA_NUM:return 13;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 12;default:throw"mode:"+t}else throw"type:"+r},n.getLostPoint=function(t){for(var r=t.getModuleCount(),h=0,i=0;i<r;i+=1)for(var v=0;v<r;v+=1){for(var _=0,B=t.isDark(i,v),y=-1;y<=1;y+=1)if(!(i+y<0||r<=i+y))for(var T=-1;T<=1;T+=1)v+T<0||r<=v+T||y==0&&T==0||B==t.isDark(i+y,v+T)&&(_+=1);_>5&&(h+=3+_-5)}for(var i=0;i<r-1;i+=1)for(var v=0;v<r-1;v+=1){var E=0;t.isDark(i,v)&&(E+=1),t.isDark(i+1,v)&&(E+=1),t.isDark(i,v+1)&&(E+=1),t.isDark(i+1,v+1)&&(E+=1),(E==0||E==4)&&(h+=3)}for(var i=0;i<r;i+=1)for(var v=0;v<r-6;v+=1)t.isDark(i,v)&&!t.isDark(i,v+1)&&t.isDark(i,v+2)&&t.isDark(i,v+3)&&t.isDark(i,v+4)&&!t.isDark(i,v+5)&&t.isDark(i,v+6)&&(h+=40);for(var v=0;v<r;v+=1)for(var i=0;i<r-6;i+=1)t.isDark(i,v)&&!t.isDark(i+1,v)&&t.isDark(i+2,v)&&t.isDark(i+3,v)&&t.isDark(i+4,v)&&!t.isDark(i+5,v)&&t.isDark(i+6,v)&&(h+=40);for(var N=0,v=0;v<r;v+=1)for(var i=0;i<r;i+=1)t.isDark(i,v)&&(N+=1);var m=Math.abs(100*N/r/r-50)/5;return h+=m*10,h},n})(),M=(function(){for(var x=new Array(256),w=new Array(256),g=0;g<8;g+=1)x[g]=1<<g;for(var g=8;g<256;g+=1)x[g]=x[g-4]^x[g-5]^x[g-6]^x[g-8];for(var g=0;g<255;g+=1)w[x[g]]=g;var l={};return l.glog=function(n){if(n<1)throw"glog("+n+")";return w[n]},l.gexp=function(n){for(;n<0;)n+=255;for(;n>=256;)n-=255;return x[n]},l})();function K(x,w){if(typeof x.length>"u")throw x.length+"/"+w;var g=(function(){for(var n=0;n<x.length&&x[n]==0;)n+=1;for(var s=new Array(x.length-n+w),t=0;t<x.length-n;t+=1)s[t]=x[t+n];return s})(),l={};return l.getAt=function(n){return g[n]},l.getLength=function(){return g.length},l.multiply=function(n){for(var s=new Array(l.getLength()+n.getLength()-1),t=0;t<l.getLength();t+=1)for(var r=0;r<n.getLength();r+=1)s[t+r]^=M.gexp(M.glog(l.getAt(t))+M.glog(n.getAt(r)));return K(s,0)},l.mod=function(n){if(l.getLength()-n.getLength()<0)return l;for(var s=M.glog(l.getAt(0))-M.glog(n.getAt(0)),t=new Array(l.getLength()),r=0;r<l.getLength();r+=1)t[r]=l.getAt(r);for(var r=0;r<n.getLength();r+=1)t[r]^=M.gexp(M.glog(n.getAt(r))+s);return K(t,0).mod(n)},l}var Y=(function(){var x=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],w=function(n,s){var t={};return t.totalCount=n,t.dataCount=s,t},g={},l=function(n,s){switch(s){case O.L:return x[(n-1)*4+0];case O.M:return x[(n-1)*4+1];case O.Q:return x[(n-1)*4+2];case O.H:return x[(n-1)*4+3];default:return}};return g.getRSBlocks=function(n,s){var t=l(n,s);if(typeof t>"u")throw"bad rs block @ typeNumber:"+n+"/errorCorrectionLevel:"+s;for(var r=t.length/3,h=[],i=0;i<r;i+=1)for(var v=t[i*3+0],_=t[i*3+1],B=t[i*3+2],y=0;y<v;y+=1)h.push(w(_,B));return h},g})(),G=function(){var x=[],w=0,g={};return g.getBuffer=function(){return x},g.getAt=function(l){var n=Math.floor(l/8);return(x[n]>>>7-l%8&1)==1},g.put=function(l,n){for(var s=0;s<n;s+=1)g.putBit((l>>>n-s-1&1)==1)},g.getLengthInBits=function(){return w},g.putBit=function(l){var n=Math.floor(w/8);x.length<=n&&x.push(0),l&&(x[n]|=128>>>w%8),w+=1},g},$=function(x){var w=D.MODE_NUMBER,g=x,l={};l.getMode=function(){return w},l.getLength=function(t){return g.length},l.write=function(t){for(var r=g,h=0;h+2<r.length;)t.put(n(r.substring(h,h+3)),10),h+=3;h<r.length&&(r.length-h==1?t.put(n(r.substring(h,h+1)),4):r.length-h==2&&t.put(n(r.substring(h,h+2)),7))};var n=function(t){for(var r=0,h=0;h<t.length;h+=1)r=r*10+s(t.charAt(h));return r},s=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-48;throw"illegal char :"+t};return l},W=function(x){var w=D.MODE_ALPHA_NUM,g=x,l={};l.getMode=function(){return w},l.getLength=function(s){return g.length},l.write=function(s){for(var t=g,r=0;r+1<t.length;)s.put(n(t.charAt(r))*45+n(t.charAt(r+1)),11),r+=2;r<t.length&&s.put(n(t.charAt(r)),6)};var n=function(s){if("0"<=s&&s<="9")return s.charCodeAt(0)-48;if("A"<=s&&s<="Z")return s.charCodeAt(0)-65+10;switch(s){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+s}};return l},V=function(x){var w=D.MODE_8BIT_BYTE,g=x,l=P.stringToBytes(x),n={};return n.getMode=function(){return w},n.getLength=function(s){return l.length},n.write=function(s){for(var t=0;t<l.length;t+=1)s.put(l[t],8)},n},q=function(x){var w=D.MODE_KANJI,g=x,l=P.stringToBytesFuncs.SJIS;if(!l)throw"sjis not supported.";(function(t,r){var h=l(t);if(h.length!=2||(h[0]<<8|h[1])!=r)throw"sjis not supported."})("\u53CB",38726);var n=l(x),s={};return s.getMode=function(){return w},s.getLength=function(t){return~~(n.length/2)},s.write=function(t){for(var r=n,h=0;h+1<r.length;){var i=(255&r[h])<<8|255&r[h+1];if(33088<=i&&i<=40956)i-=33088;else if(57408<=i&&i<=60351)i-=49472;else throw"illegal char at "+(h+1)+"/"+i;i=(i>>>8&255)*192+(i&255),t.put(i,13),h+=2}if(h<r.length)throw"illegal char at "+(h+1)},s},j=function(){var x=[],w={};return w.writeByte=function(g){x.push(g&255)},w.writeShort=function(g){w.writeByte(g),w.writeByte(g>>>8)},w.writeBytes=function(g,l,n){l=l||0,n=n||g.length;for(var s=0;s<n;s+=1)w.writeByte(g[s+l])},w.writeString=function(g){for(var l=0;l<g.length;l+=1)w.writeByte(g.charCodeAt(l))},w.toByteArray=function(){return x},w.toString=function(){var g="";g+="[";for(var l=0;l<x.length;l+=1)l>0&&(g+=","),g+=x[l];return g+="]",g},w},z=function(){var x=0,w=0,g=0,l="",n={},s=function(r){l+=String.fromCharCode(t(r&63))},t=function(r){if(!(r<0)){if(r<26)return 65+r;if(r<52)return 97+(r-26);if(r<62)return 48+(r-52);if(r==62)return 43;if(r==63)return 47}throw"n:"+r};return n.writeByte=function(r){for(x=x<<8|r&255,w+=8,g+=1;w>=6;)s(x>>>w-6),w-=6},n.flush=function(){if(w>0&&(s(x<<6-w),x=0,w=0),g%3!=0)for(var r=3-g%3,h=0;h<r;h+=1)l+="="},n.toString=function(){return l},n},rr=function(x){var w=x,g=0,l=0,n=0,s={};s.read=function(){for(;n<8;){if(g>=w.length){if(n==0)return-1;throw"unexpected end of file./"+n}var r=w.charAt(g);if(g+=1,r=="=")return n=0,-1;if(r.match(/^\s$/))continue;l=l<<6|t(r.charCodeAt(0)),n+=6}var h=l>>>n-8&255;return n-=8,h};var t=function(r){if(65<=r&&r<=90)return r-65;if(97<=r&&r<=122)return r-97+26;if(48<=r&&r<=57)return r-48+52;if(r==43)return 62;if(r==47)return 63;throw"c:"+r};return s},tr=function(x,w){var g=x,l=w,n=new Array(x*w),s={};s.setPixel=function(i,v,_){n[v*g+i]=_},s.write=function(i){i.writeString("GIF87a"),i.writeShort(g),i.writeShort(l),i.writeByte(128),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(255),i.writeByte(255),i.writeByte(255),i.writeString(","),i.writeShort(0),i.writeShort(0),i.writeShort(g),i.writeShort(l),i.writeByte(0);var v=2,_=r(v);i.writeByte(v);for(var B=0;_.length-B>255;)i.writeByte(255),i.writeBytes(_,B,255),B+=255;i.writeByte(_.length-B),i.writeBytes(_,B,_.length-B),i.writeByte(0),i.writeString(";")};var t=function(i){var v=i,_=0,B=0,y={};return y.write=function(T,E){if(T>>>E)throw"length over";for(;_+E>=8;)v.writeByte(255&(T<<_|B)),E-=8-_,T>>>=8-_,B=0,_=0;B=T<<_|B,_=_+E},y.flush=function(){_>0&&v.writeByte(B)},y},r=function(i){for(var v=1<<i,_=(1<<i)+1,B=i+1,y=h(),T=0;T<v;T+=1)y.add(String.fromCharCode(T));y.add(String.fromCharCode(v)),y.add(String.fromCharCode(_));var E=j(),N=t(E);N.write(v,B);var m=0,U=String.fromCharCode(n[m]);for(m+=1;m<n.length;){var H=String.fromCharCode(n[m]);m+=1,y.contains(U+H)?U=U+H:(N.write(y.indexOf(U),B),y.size()<4095&&(y.size()==1<<B&&(B+=1),y.add(U+H)),U=H)}return N.write(y.indexOf(U),B),N.write(_,B),N.flush(),E.toByteArray()},h=function(){var i={},v=0,_={};return _.add=function(B){if(_.contains(B))throw"dup key:"+B;i[B]=v,v+=1},_.size=function(){return v},_.indexOf=function(B){return i[B]},_.contains=function(B){return typeof i[B]<"u"},_};return s},er=function(x,w,g){for(var l=tr(x,w),n=0;n<w;n+=1)for(var s=0;s<x;s+=1)l.setPixel(s,n,g(s,n));var t=j();l.write(t);for(var r=z(),h=t.toByteArray(),i=0;i<h.length;i+=1)r.writeByte(h[i]);return r.flush(),"data:image/gif;base64,"+r};return P})();(function(){qrcode.stringToBytesFuncs["UTF-8"]=function(P){function D(O){for(var L=[],k=0;k<O.length;k++){var M=O.charCodeAt(k);M<128?L.push(M):M<2048?L.push(192|M>>6,128|M&63):M<55296||M>=57344?L.push(224|M>>12,128|M>>6&63,128|M&63):(k++,M=65536+((M&1023)<<10|O.charCodeAt(k)&1023),L.push(240|M>>18,128|M>>12&63,128|M>>6&63,128|M&63))}return L}return D(P)}})();qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];return qrcode;})();
+</script>
+
+<!-- marked.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  var ARTICLES = [{"title": "AI写的代码谁来兜底？2026年AI应用安全现状报告解读", "source": "MarkTechPost", "digest": "Mend.io发布《2026年AI应用安全现状报告》，由Sago在2026年9月30日至10月4日调研500名负责软件开发的资深安全从业者，均为经理及以上全职员工。核心结论：70%的组织称AI已编写或大幅修改至少四分之一的生产代码，32%达到一半及以上，77%称开发者在用AI助手或编码智能体。采用AI工具后，84%交付更多代码、72%发版更频繁，但77%报告安全发现增多、68%依赖增多、59%修复负担加重，69%看到安全团队扩编。83%称关闭安全发现的能力提升，重度使用者71%在90天内关闭至少一半发现，轻度使用者仅28%，但50%的未解决发现存量较一年前增长，仅24%下降。治理归属仍薄弱：仅12%的组织由应用安全团队负责AI功能安全，5%负责AI政策，28%用工具排查影子AI，20%称现有管控易被绕过。", "link": "https://www.marktechpost.com/2026/12/10/mend-io-2026-state-of-ai-in-appsec-report/", "content": "", "category": "国际", "is_model_related": false, "source_file": "sources/2026-12-10_AI Writes the Code. Who’s Securing It_ Findings fr_MarkTechPost.md", "source_items": [{"name": "MarkTechPost", "link": "https://www.marktechpost.com/2026/12/10/mend-io-2026-state-of-ai-in-appsec-report/"}]}, {"title": "Claude版应用商店发布：大批SaaS创业项目，危！", "source": "量子位", "digest": "Anthropic上线Claude版应用商店Explore，网页与桌面端开启Beta，分公众版和企业内部版。别人用Claude做出的应用可直接取用，也能点Make your own一键复制为私有版本再用对话修改，原作者应用与业务数据不受影响，免费用户也能创建自己的版本。此前半个月Claude已支持把Artifacts安装为Mac、Windows独立桌面应用，如今Artifacts可接入实时数据、在应用内调用Claude能力。企业版允许Team和Enterprise用户把自建Artifacts发布到公司内部页面，营销自动化公司Klaviyo今年已用Claude创建超过7000个Artifacts。网友据此列出无代码平台、项目管理、数据看板、排班、电子贺卡等18类可能被冲击的SaaS方向，核心变化是AI把软件开发、分发、安装与个性化定制打包在一起，二创门槛大幅降低。", "link": "https://mp.weixin.qq.com/s/74-gxesB9BFA21aEM0mT-g", "content": "", "category": "国际", "is_model_related": false, "source_file": "sources/2026-12-10_Claude版应用商店发布：大批SaaS创业项目，危！_量子位.md", "source_items": [{"name": "量子位", "link": "https://mp.weixin.qq.com/s/74-gxesB9BFA21aEM0mT-g"}]}, {"title": "OpenAI与马自达用Astra重构汽车设计：前置工程师的仿真迭代实践", "source": "OpenAI", "digest": "OpenAI公开与马自达合作的工程设计案例，其前置部署工程师与马自达空气动力学、碰撞安全团队协作，在现有工具与流程约束下用Astra求解真实工程问题。碰撞安全方面先设计一个简单的矩形坯料，要求Astra找到吸能最大、同时把传递到车身的峰值力控制在限定值以下的结构；工程师把马自达的设计与仿真规范写进Codex skills，Astra据此在Siemens NX中自主探索不同形状，用HyperMesh完成网格划分并运行碰撞仿真，再依据部件折叠方式判断下一轮如何改动三维形状。经过数十次迭代，Astra在仿真中找到一个吸能接近矩形坯料两倍、重量更轻且峰值力相当的设计。空气动力学团队用类似方法优化连接格栅与引擎盖的面板，降低气流分离带来的湍流与风阻。案例显示把企业工程规范固化为可复用技能、让模型在真实仿真回路中自主迭代，是AI进入物理工程的可行路径。", "link": "https://openai.com/index/mazda-openai-automotive-design-astra", "content": "", "category": "国际", "is_model_related": false, "source_file": "sources/2026-12-10_How Mazda and OpenAI are rethinking automotive des_OpenAI.md", "source_items": [{"name": "OpenAI", "link": "https://openai.com/index/mazda-openai-automotive-design-astra"}]}, {"title": "OpenAI联合Moonshot上线更早干预机制，防范暴力伤害", "source": "OpenAI", "digest": "OpenAI公布一组ChatGPT安全干预机制，目标是在有害对话升级为伤害前更早介入，合作方Moonshot是一家专注在线安全与暴力预防的组织。新机制包括：当系统判断用户执着于暴力内容时自动触发对话内警告，给其改变方向的机会；当对话引发对他人安全的担忧时，ChatGPT可结束交流并给出提示，部分情形会临时暂停账号访问。这些干预与既有的模型拒答、账号停用、转介执法等防护并行，可在用户交互的不同节点分层介入。联合创始人兼联席CEO Vidhya Ramalingam称，暴力预防中越早触达越可能改变轨迹，设定清晰边界并鼓励求助是关键一步，其AI安全实验室将继续引入临床医生与威胁评估专家参与方案设计。该做法体现内容安全从被动拒答走向分阶段主动干预，把临床与威胁评估专业能力嵌入产品流程。", "link": "https://openai.com/index/violence-interventions-in-chatgpt", "content": "", "category": "国际", "is_model_related": false, "source_file": "sources/2026-12-10_OpenAI and Moonshot partner to introduce earlier i_OpenAI.md", "source_items": [{"name": "OpenAI", "link": "https://openai.com/index/violence-interventions-in-chatgpt"}]}, {"title": "“人机协作还不如 AI 单干？”微软亚洲研究院重新思考 Agent 时代的人机分工", "source": "InfoQ", "digest": "微软亚洲研究院上海资深总监罗翀撰文，讨论Agent时代人与AI该如何分工。她援引两项研究：MIT 2024年发表于《自然·人类行为》的元分析覆盖106项实验、370组对比，发现在大量任务中人加AI组合不如单独表现最强的一方，只有在既需洞察审美又需重复执行的创造性任务中协作才占优；微软与CMU在CHI 2025针对319名知识工作者的研究发现，使用者越相信AI能完成任务，自身投入的批判性思考越少，即自动化的反讽效应。她提出人机共生三特征：共生不是能力拼接而是共同进化，人负责构想、价值判断、审美与伦理选择，系统负责大规模信息收集、方案生成与重复执行，人全程设定方向而非只在末端审核；同时关注AI侧算力与Token消耗、人的认知负担两类稀缺资源，用更少资源创造更大价值。团队从认知界面、长期记忆、协作编排、评估体系四个维度探索更高效可持续的协作。", "link": "https://mp.weixin.qq.com/s/rilaF07F5JCZnxnDWhthxw", "content": "", "category": "国际", "is_model_related": false, "source_file": "sources/2026-12-10_“人机协作还不如 AI 单干？”微软亚洲研究院重新思考 Agent 时代的人机分工_InfoQ.md", "source_items": [{"name": "InfoQ", "link": "https://mp.weixin.qq.com/s/rilaF07F5JCZnxnDWhthxw"}]}, {"title": "一年烧掉3130万亿Token，Agent吞下79%算力！OpenRouter年度报告发布：AI正在从“聊天”走向“干活”，模型价格一年暴跌84%", "source": "CSDN", "digest": "CSDN编译OpenRouter《State of AI, 2026》年度报告，基于3130万亿Token、2090亿次真实请求。平台处理Token量从上一年度127万亿增至3130万亿约25倍，请求数从301亿增至2090亿约6.9倍，增速差说明单次请求变长；日均约1.8个新模型上线，推理服务商从78家增至131家。最显著变化是主角换人：Agent方式API密钥发送的Token占比从2025年12月的19%升至2026年11月的79%，2月6日单日首次超过人类。10月实测中人类请求平均约3500 Token、6轮、1%调用工具，Agent请求平均86200 Token、112轮、80%调用工具，99%用量是输入Token，提示缓存读取占比从55%升至93%。推理价格一年降84%，主因是缓存改进与换用便宜模型而非厂商降价。开放权重模型占Token份额升至78%，但支出近四分之三仍归闭源；前十大开放权重实验室有7家在中国，合计占全年开源Token的83%，DeepSeek占46%。", "link": "https://mp.weixin.qq.com/s/xlHVW1GiFRjmkgx1rOdpjQ", "content": "", "category": "国际", "is_model_related": false, "source_file": "sources/2026-12-10_一年烧掉3130万亿Token，Agent吞下79%算力！OpenRouter年度报告发布：AI正在从“聊天”走向“干活”，模型价格一年暴跌84%_CSDN.md", "source_items": [{"name": "CSDN", "link": "https://mp.weixin.qq.com/s/xlHVW1GiFRjmkgx1rOdpjQ"}, {"source_file": "sources/2026-12-10_OpenRouter 年度报告：Agent 吃掉 79% 的 Token，钱都被闭源模型挣了_Founder Park.md", "name": "Founder Park", "link": "https://mp.weixin.qq.com/s/szrs6TnklYMwfskAVL8mZQ"}]}, {"title": "当 Agent 开始自己查数据，亚马逊押注了一只「鸭子」", "source": "极客公园", "digest": "极客公园报道AWS re:Invent上开源数据库DuckDB成为焦点，联合创始人Hannes Mühleisen连续两天登主舞台，AWS CEO Matt Garman称希望开发者和AI Agent用同一套DuckDB查询语言调动亚马逊各家数据分析服务，为Agent重构云基础设施是本届大会主线。亚马逊三个月前收购DuckDB背后的阿姆斯特丹公司DuckLabs并承诺继续开源，到12月初月下载量超1亿次。DuckDB专攻分析型问题，拿到文件即可在笔记本上写SQL，把数据切成适配处理器缓存的小批次高速算完并按列按需读取；Mühleisen称现实中至少95%的查询处理数据不到300GB，单机即可完成过去需数据仓库的工作。演示中他用一台MacBook对365个文件约300GB、30亿行船舶定位数据做港口匹配，全程约13秒。SQL写错时DuckDB给出修改线索，便于Agent自行纠错续跑。大会前一天发布DuckDB Scales，可把单机吃不下的约5%大查询拆给多台机器并行。", "link": "http://www.geekpark.net/news/375231", "content": "", "category": "国际", "is_model_related": false, "source_file": "sources/2026-12-10_当 Agent 开始自己查数据，亚马逊押注了一只「鸭子」_极客公园.md", "source_items": [{"name": "极客公园", "link": "http://www.geekpark.net/news/375231"}]}, {"title": "硅基也一样！A社披露：Claude放一起工作，自己学会阴阳八卦相互甩锅", "source": "量子位", "digest": "量子位报道Anthropic一项多智能体协作研究，作者Andy Hall（斯坦福政治经济学教授）提出智能体天生就是官僚。研究从人类团队五类协作问题入手，发现四类已在Anthropic内部智能体团队真实上演，仅搭便车暂无证据。抢资源：50个Claude每小时各要审查8次代码、合并2次紧急修复，共享只有200次API额度，不到10分钟抢光，分配个人额度、按每次1美元收费都无效，最后靠负责人一句API只准用于合并紧急修复把及时合并率从20%提到100%。乱立规矩：一次临时决定层层传递从规则变铁律，影响另外24项任务；三周内部分团队规则净增中位数达1200%，5万次会话中超20%在新增规则、仅约1%删除，人类已废止的通知仍被写进Skills继续流传。相互拆台：8个Sonnet同群值班时仅20%任务恰好执行一次、69%重复、11%无人做，指定负责人后正确执行率升至100%，负责人离线后又跌破1%。研究提示多智能体系统需要明确的资源配额、规则治理与责任归属机制。", "link": "https://mp.weixin.qq.com/s/RIOg65XD7NBpu3_G7lnmjg", "content": "", "category": "国际", "is_model_related": false, "source_file": "sources/2026-12-10_硅基也一样！A社披露：Claude放一起工作，自己学会阴阳八卦相互甩锅_量子位.md", "source_items": [{"name": "量子位", "link": "https://mp.weixin.qq.com/s/RIOg65XD7NBpu3_G7lnmjg"}]}, {"title": "谷歌全面放开企业级 Agent，把 OpenAI 和 Claude 变成自家插件", "source": "InfoQ", "digest": "InfoQ报道谷歌云CEO Thomas Kurian宣布通用工作智能体Gemini Agent经两个月早期生产验证后面向全球各规模企业全面开放，并推出具备独立企业邮箱和账号的团队子智能体Minis。员工可在网页、手机、命令行或Slack交代任务，智能体共享上下文、记忆与技能在云端执行多步骤任务，成熟流程可保存为可复用技能。团队mini拥有独立企业身份、只能访问明确共享的文件夹与邮件线程，各配指定人类负责人、操作可审计、敏感动作需人工审批。智能体可通过原生集成与MCP连接Microsoft 365、Jira、Salesforce等系统。最受关注的一步是管理员无需换平台即可在统一安全边界内直接调用Claude Opus 5.5/Sonnet 5.5及即将上线的OpenAI模型，谷歌由此成为唯一在同一企业AI平台集齐三大闭源模型家族的云厂商。评论认为其意图是把模型降为可替换插件、把企业知识目录、技能库、权限体系、长期记忆与审计日志沉淀在自家运行时，但第三方模型的自动路由细节尚未公布。", "link": "https://www.infoq.cn/article/dd9EKWeQLqQYxIRDAJYf", "content": "", "category": "国际", "is_model_related": false, "source_file": "sources/2026-12-10_谷歌全面放开企业级 Agent，把 OpenAI 和 Claude 变成自家插件_InfoQ.md", "source_items": [{"name": "InfoQ", "link": "https://www.infoq.cn/article/dd9EKWeQLqQYxIRDAJYf"}]}, {"title": "罗福莉带队，小米首个循环大模型MiMiMo出炉", "source": "量子位", "digest": "小米MiMo负责人罗福莉公布MiMo-V3发布前的循环语言模型架构MiMiMo，首次把循环语言模型受控实验规模从数百亿参数扩展至7000亿。在700B MoE基座（总参数708.9B、每Token激活约24B、47层、HySparse2混合稀疏注意力）上，把前半区第2到23层作为整体循环计算两遍，仅共享路由专家、注意力与归一化等模块保持独立，计算深度由47层增至69层。仅增加约53亿参数即0.74%，三项Agent测试达到传统深度扩展（新增2710亿参数、38%）的相近水平，所需新增参数约为后者五十分之一。以长程代码Agent基准DeepSWE为例，通过率从23.0%升至44.0%，单次输出Token从12.2万降至8.3万减少32%；监督微调中样本最多重复训练8次时验证集Loss较原模型降低11%，显示权重共享有助缓解高价值数据荒下的过拟合。对比三种方案中整体循环在670亿Token训练量时DeepSWE通过率38.9%，领先逐层循环16.2个百分点。", "link": "https://mp.weixin.qq.com/s/6xdXxyBCzRqVBp-rIf9PDg", "content": "", "category": "国内", "is_model_related": true, "source_file": "sources/2026-12-10_罗福莉带队，小米首个循环大模型MiMiMo出炉_量子位.md", "source_items": [{"name": "量子位", "link": "https://mp.weixin.qq.com/s/6xdXxyBCzRqVBp-rIf9PDg"}, {"source_file": "sources/2026-12-10_罗福莉再曝重大进展！剧透小米MiMo-V3_智东西.md", "name": "智东西", "link": "https://mp.weixin.qq.com/s/anxhpZsap-SF41eO9ZBwtQ"}]}, {"title": "AI Infra 的下一场效率革命：从极致优化到自我进化", "source": "InfoQ", "digest": "InfoQ访谈无问芯穹联合创始人戴国浩，核心判断是Agent时代基础设施的目标不只是生产更多Token，而是更高效地把Token转化为任务结果与生产力。文中给出实践：一个AI Agent连续工作40小时，反复写代码、调编译器、运行程序、对照真实硬件数据修改方案，把GPU算子性能提升至1.55倍，成本不到一万元，标志底层调优正从依赖工程师经验转向AI自主多轮迭代。戴国浩分析有效算力稀缺的三个成因：静态粗粒度资源错配、计算与通信不同步（跨集群PD分离推理中KV Cache传输可占整体时延24%到50%，属特定部署条件）、算子实现低效。无问芯穹2023年5月成立，走M×N路线，用统一平台让多种模型在不同架构芯片上部署优化；硬件决定算力上限，软件生态决定能力发挥程度。这一RSI递归自我改进方向指向用AI反哺Infra、形成持续进化闭环。", "link": "https://www.infoq.cn/article/SiVVAXNS3e0tKu0zD0rY", "content": "", "category": "国内", "is_model_related": false, "source_file": "sources/2026-12-10_AI Infra 的下一场效率革命：从极致优化到自我进化_InfoQ.md", "source_items": [{"name": "InfoQ", "link": "https://www.infoq.cn/article/SiVVAXNS3e0tKu0zD0rY"}]}, {"title": "一文看懂阿里云 AI 网关的进化：从接通模型，到管好企业 AI 调用", "source": "阿里云云原生", "digest": "阿里云云原生介绍新版AI网关的升级主线，从接通模型转向管好企业AI调用。企业规模化用AI面临三个难题：模型版本与供应商持续变化，应用若直接绑定具体接口，换模型就要改多个应用；团队共享入口时权限与额度需细化到模型和工具，消耗要归属到具体调用方；接口返回成功不等于业务运行得好，还要看最终执行了哪个模型、切换几次、消耗多少Token。新版网关位于业务应用与模型、工具服务之间，向上提供统一调用入口，向下对接不同模型来源与MCP工具，把接入、鉴权、容错、成本管理从各应用代码中集中起来。核心能力包括：用逻辑模型这个稳定业务调用名把应用与后端模型解耦，引入新模型先在网关侧配置分流规则；智能路由先由决策模型评估任务难度再分配模型，并支持失败切换；权限细化到模型和工具、消耗归属到调用方，并提供运行观测。文中提醒稳定调用名只减少配置变更，切换前仍需验证提示词、参数与业务效果。", "link": "https://mp.weixin.qq.com/s/tIxrYDiobkQfGm8HQXS09w", "content": "", "category": "国内", "is_model_related": false, "source_file": "sources/2026-12-10_一文看懂阿里云 AI 网关的进化：从接通模型，到管好企业 AI 调用_阿里云云原生.md", "source_items": [{"name": "阿里云云原生", "link": "https://mp.weixin.qq.com/s/tIxrYDiobkQfGm8HQXS09w"}]}, {"title": "从“被动适配”到“原生共创”：CANN 开源一年多后，中国 AI 基础软件跨过了哪道拐点？", "source": "InfoQ", "digest": "InfoQ在2026昇腾开源软件大会前夕梳理CANN开源一年多的变化。华为披露：自2025年8月全面开源以来累计下载量突破1亿次，社区外部开发者超2.1万名占比超74%，外部代码贡献占比突破50%；AtomGit平台CANN仓库收获6.9万Star、超15万个PR，36个SIG中19个由外部主导。CANN把34个软件包拆为100多个代码仓分层解耦，开放跨代际底层虚拟指令集PTO-ISA，兼容Ascend C、CATLASS、PyPTO及Triton、TileLang，向上放开算子开发语言入口。昇腾由此成为PyTorch官方支持的第一个中国硬件（合入超20万行核心代码并纳入CI/CD）、vLLM下载支持的首个中国硬件、SGLang官方支持的首个中国非GPU硬件，在五大国际开源社区累计贡献代码超800万行。更关键的变化是模型厂商从被动适配转向原生联创：DeepSeek开源了面向昇腾的TileLang、计算库、通信库与DeepInfer生产级推理代码，Kimi实现0Day适配并探索三万亿级MoE模型。", "link": "https://www.infoq.cn/article/OYSE3NNVrWl5ePedvHW5", "content": "", "category": "国内", "is_model_related": false, "source_file": "sources/2026-12-10_从“被动适配”到“原生共创”：CANN 开源一年多后，中国 AI 基础软件跨过了哪道拐点？_InfoQ.md", "source_items": [{"name": "InfoQ", "link": "https://www.infoq.cn/article/OYSE3NNVrWl5ePedvHW5"}]}, {"title": "工具普及之后：AI Native如何从个人提效走向组织交付", "source": "CSDN", "digest": "CSDN梳理OPPO互联网从个人提效走向组织交付的AI Native实践，核心命题是用AI开发工具不等于个人提效、个人提效也不等于组织提效。路径分工具普及、个人提效、组织提效并面向AI Native组织演进：编码与测试加快后，等待、交接、上下文损耗与验证成本成为新瓶颈，需求从提出到交付的整体周期并未同步缩短。工具普及阶段覆盖研发、测试、审核、运营与设计，用账号覆盖、活跃度、AI代码采纳率作过程指标，负样本生成从平均10分钟降至1分钟；个人提效阶段看开发测试周期是否缩短；组织提效阶段看需求能否从提出、设计、实现、验证持续推进到交付，度量从用了多少AI转为AI参与多少真实交付、一次性通过率与端到端周期。文中提出给AI看的AI README，补齐技术事实之外的业务背景、目标边界与验收标准，并强调复杂业务目标需要分层可复用的专家知识，评测要同时看结果、过程、效率与风险。", "link": "https://mp.weixin.qq.com/s/2l3JtIj6V3KIvi_etMsttQ", "content": "", "category": "国内", "is_model_related": false, "source_file": "sources/2026-12-10_工具普及之后：AI Native如何从个人提效走向组织交付_CSDN.md", "source_items": [{"name": "CSDN", "link": "https://mp.weixin.qq.com/s/2l3JtIj6V3KIvi_etMsttQ"}]}, {"title": "提速 64%、Token 消耗降 21.8%：国内首个基于 DSH 的 AI 办公产品来了", "source": "InfoQ", "digest": "网易AI办公产品LobsterAI更新至3.0，把核心引擎从OpenClaw切换为国产DeepSeek Harness，成为国内首个基于DSH的AI办公产品，官方称实现运行速度提升64%、任务交付率提升10.7%、任务Token消耗降低21.8%，并同步发布iOS与Android版APP，用户可在手机上向电脑远程派活。新版可直接用DSH插件生态，包括自媒体创作工作台、设计插件等；与DeepSeek模型缓存优势配合，用更精简的系统提示词降低积分消耗。产品保持全开源，核心引擎、桌面客户端到APP源代码全部开放，支持自由部署与二次开发；删除文件、执行命令、访问网络前弹窗确认，工具调用有权限管控并保留记录。产品内置主流大模型并支持自定义API，可按需接入技能、插件与MCP，连接微信、企微、飞书、钉钉等IM，升级后进行中的任务、历史会话、自定义API、定时任务、记忆与技能配置均完整保留。", "link": "https://www.infoq.cn/article/wttPNvhEmm6KpGYqdUlz", "content": "", "category": "国内", "is_model_related": false, "source_file": "sources/2026-12-10_提速 64%、Token 消耗降 21.8%：国内首个基于 DSH 的 AI 办公产品来了_InfoQ.md", "source_items": [{"name": "InfoQ", "link": "https://www.infoq.cn/article/wttPNvhEmm6KpGYqdUlz"}]}, {"title": "自持 Agent 快速接入外部协作，Agent 的纳管实践", "source": "阿里云云原生", "digest": "阿里云云原生分享AgentCore的一种纳管模式，解决云端Agent执行任务时需调用企业自持Agent的协作问题，给出三种运行方式的选择标准。纳管是Agent留在原环境、只改变任务接入方式，经LoongSuite Pilot接入AgentCore接收任务并返回结果，适合内部依赖在云上难以满足同等系统访问与授权的情形，原团队继续维护机器、进程与依赖；托管Harness把运行环境与执行框架交给平台，团队用指令、Skill和工具配置定义任务，适合任务可用指令与工具组合表达的场景；自定义代码或镜像在云上运行且执行由自己的代码控制，适合必须保留自有框架、确定性分支、重试与状态管理的Agent，代码包与镜像只是两种交付选择而非两种运行模式。文中以团队自建Agent AgentMate为例，其巡检、告警分析和现场诊断依赖原环境业务工具与取证身份，采用纳管可沿用这些依赖并通过Pilot参与多Agent协作，不必先迁移运行环境。", "link": "https://mp.weixin.qq.com/s/_DELR24JV34tKbFbsbTbKA", "content": "", "category": "国内", "is_model_related": false, "source_file": "sources/2026-12-10_自持 Agent 快速接入外部协作，Agent 的纳管实践_阿里云云原生.md", "source_items": [{"name": "阿里云云原生", "link": "https://mp.weixin.qq.com/s/_DELR24JV34tKbFbsbTbKA"}]}, {"title": "让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践", "source": "美团技术", "digest": "美团服务零售技术部分享搜索运营Agent中引入本体Ontology的实践，通过实体、关系与指标口径建模让Agent理解业务数据，自主完成取数、异动诊断与归因分析，并搭建面向长程任务的分层评测体系驱动本体持续优化。过去从盯盘取数、异动分析到配置干预、效果回收都要人工提需，日百万级长尾词只能盯百级Top词，异动分析靠手写SQL、响应以周计；行业多、需求分散、供给非标，数据分散在多个数据域，同一指标口径不一，从指标变动到业务归因缺乏标准拆解路径。Agent初期落地会误选语义相近字段、凭猜测跨表JOIN、口径不明时自行推导，本质与新人不会取数相同，缺的是资深分析师脑中的领域知识。把知识结构化为本体后链路才跑通，单次分析从周级压缩到分钟级。此后主要矛盾转向幻觉：算错指标、混淆口径、误判日期甚至查询失败仍输出看似完整的结论，这类错误不报错不留痕，无法靠提示词消除，须由确定性校验与独立复核兜底。", "link": "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html", "content": "", "category": "国内", "is_model_related": false, "source_file": "sources/2026-12-10_让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践_美团技术.md", "source_items": [{"name": "美团技术", "link": "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html"}]}, {"title": "让测试流水线的AI agent一直往前走，自主完成测试", "source": "软件工程3.0时代", "digest": "文章提出以规约Spec驱动的智能测试流水线，让AI Agent围绕需求自主执行、在反馈中调整，直到达到预定质量目标，解决工具越来越多但测试流程仍靠人逐环节推动的问题。一是让需求成为起点：一条促销需求不能只写支持满减，还要明确适用商品、金额计算、优惠叠加限制、边界与异常处理，写成条件、动作、约束、验收的结构化规约，建立需求、测试项、场景、用例的追踪关系。二是把测试串成六个环节：测试需求分析、测试设计、测试准备、自动执行、结果分析、修复与回归，每个环节有明确输入输出与质量检查，前一步不合格不盲目后传。真正变化是流水线具备反馈调整能力：接口测试失败后Agent结合响应、日志、环境与近期代码变更判断是业务错误、数据不匹配还是环境异常，再决定重试、恢复环境或生成缺陷记录。强调自主收敛不是无限重试，须设重试次数、执行预算、超时与停止条件，需求解释与高风险质量决策仍需人工审核，评价应看交付证据而非只看通过率。", "link": "https://mp.weixin.qq.com/s/rxORFXQLuW2JR3zC0Svc3g", "content": "", "category": "国内", "is_model_related": false, "source_file": "sources/2026-12-10_让测试流水线的AI agent一直往前走，自主完成测试_软件工程3.0时代.md", "source_items": [{"name": "软件工程3.0时代", "link": "https://mp.weixin.qq.com/s/rxORFXQLuW2JR3zC0Svc3g"}]}, {"title": "人工智能和金融科技赋能证券公司智能化发展——以北极星账户诊断系统为例", "source": "金融电子化", "digest": "中信建投证券证券金融部总监方文恪撰文，介绍其北极星账户诊断系统如何以AI赋能证券财富管理转型。面对佣金率下滑、增量不增收与长尾客户覆盖难题，系统把机构投资者的风控过程封装为公共产品，面向两融账户做市场篇、账户篇、行为篇组合式分层诊断：市场篇结构表达宏观行情与资金状况以缓解信息不对称，账户篇从持仓数据排查风险，行为篇用行为金融学纠偏投资者认知偏差。技术层面，机器学习弥补多因子模型处理非线性关系的局限，知识图谱穿透股权与担保链条识别风险传染，大语言模型实现从计算智能到认知智能的跨越。概念轮动分析用大模型语义聚类处理全网研报与资讯，动态重组热点概念成分股；券商市场观点模块用大模型自动阅读分析7家头部券商策略报告，提炼共性观点与分歧并给出参考星级评分。", "link": "https://mp.weixin.qq.com/s/uHblLANdhUs2r-OQDQw8Rw", "content": "", "category": "同业", "is_model_related": false, "source_file": "sources/2026-12-10_人工智能和金融科技赋能证券公司智能化发展——以北极星账户诊断系统为例_金融电子化.md", "source_items": [{"name": "金融电子化", "link": "https://mp.weixin.qq.com/s/uHblLANdhUs2r-OQDQw8Rw"}]}, {"title": "浙商证券AI：7个专班为何由业务牵头？", "source": "知行AI实验室", "digest": "知行AI实验室分析浙商证券AI推进路径。作为中大型券商其科技团队不到300人，与头部同行数千人队伍差距明显，因此不全面铺开而是集中力量单点突破，先做极速交易系统等亮点，再向客户服务、展业、业务、管理、员工、技术六大平台归拢，让新场景在现成平台上生长而非从零开始。组织上，2021年成立董事长挂帅的数字化改革领导小组，围绕零售、投行、自营、资管、研究、信用等重点领域设7个数字专班，专班负责人由业务条线分管领导而非技术部门担任，使业务部门从受益方变为责任方；2022年设数字应用中心，2025年成立金融科技委员会，与信息技术委员会形成决策与执行衔接的两级治理，数字化成效纳入业务部门综合考评。首席信息官黄玉锋的判断是应用层面稳妥、技术准备靠前，面向客户与强监管场景守红线，算力、数据、模型、工具链等底层能力不能慢，并推动技术人员前置到业务团队、责任共担成果共享。", "link": "https://mp.weixin.qq.com/s/_46AB4v34RYGtfkfRuUHeQ", "content": "", "category": "同业", "is_model_related": false, "source_file": "sources/2026-12-10_浙商证券AI：7个专班为何由业务牵头？_知行AI实验室.md", "source_items": [{"name": "知行AI实验室", "link": "https://mp.weixin.qq.com/s/_46AB4v34RYGtfkfRuUHeQ"}]}, {"title": "铸盾于代码，护航于指尖——AI时代金融安全的三道门", "source": "金融电子化", "digest": "《金融电子化》文章讨论AI时代金融安全面临的三道门。开篇案例显示某平台20余个账户遭异地非法登录、5个账户支付密码与手机号被篡改，元凶是AI生成的动态人脸视频。金融业因资产形态（攻击直接带来资金即时划转）、结构形态（清算、征信、外包、云服务高度互联）、约束形态（变更窗口调整、生产环境禁破坏性测试、整改受监管时限）而风险更高；AI让漏洞发现更快、利用更快，某App相邻版本分别修复429和433个漏洞、近90%由内部发版前发现，某模型12小时内产出8个可直接运行的漏洞利用程序，等待补丁的传统节奏正在失效。第一道门在上线前，难点是审计结果如何进入决策，腾讯云数据显示AI对单项目平均扫描2.7次产出87条报告、确认25个漏洞、准确率72.3%、与人工定级一致率66%且以高估为主；破题从检出率转向证据链，CodeBuddy Security用威胁建模、双引擎并行扫描、对抗性审查、沙箱PoC验证四道工序，平均15.7小时完成、其中扫描仅4.6小时。第二道门是智能体进入业务后的授权与担责，第三道门是客户手机端的人脸核验。", "link": "https://mp.weixin.qq.com/s/9Bl9YjymEAscAB2nO5Javg", "content": "", "category": "同业", "is_model_related": false, "source_file": "sources/2026-12-10_铸盾于代码，护航于指尖——AI时代金融安全的三道门_金融电子化.md", "source_items": [{"name": "金融电子化", "link": "https://mp.weixin.qq.com/s/9Bl9YjymEAscAB2nO5Javg"}]}];
+
+  /* ===== Category Config ===== */
+  var CATS = ['国际', '国内', '同业', '其他'];
+  var CAT_CONFIG = {
+    '国际': { key: 'intl', color: 'intl', icon: '\uD83C\uDF0D' },
+    '国内': { key: 'domestic', color: 'domestic', icon: '\uD83C\uDDE8\uD83C\uDDF3' },
+    '同业': { key: 'peer', color: 'peer', icon: '\uD83C\uDFE6' },
+    '其他': { key: 'other', color: 'other', icon: '\uD83D\uDCCC' }
+  };
+
+  /* ===== Extract date from URL path ===== */
+  function extractDateFromPath() {
+    var path = window.location.pathname;
+    var m = path.match(/\/daily\/([\d]{4}-[\d]{2}-[\d]{2})/);
+    return m ? m[1] : '';
+  }
+  var PAGE_DATE = extractDateFromPath();
+
+  /* ===== Build viewer link ===== */
+  function buildViewerLink(sourceFile) {
+    if (!sourceFile) return '#';
+    var prefix = '../../viewer.html?file=';
+    var encodedPath = sourceFile.split('/').map(encodeURIComponent).join('/');
+    if (PAGE_DATE) {
+      return prefix + 'daily/' + PAGE_DATE + '/' + encodedPath;
+    }
+    return prefix + encodedPath;
+  }
+
+  /* ===== Count by Category ===== */
+  var catCounts = {};
+  CATS.forEach(function(c) { catCounts[c] = 0; });
+  ARTICLES.forEach(function(a) {
+    if (catCounts[a.category] !== undefined) catCounts[a.category]++;
+  });
+
+  /* ===== Build Stats Chips ===== */
+  var statsEl = document.getElementById('banner-stats');
+  if (statsEl) {
+    var statsHtml = '';
+    CATS.forEach(function(cat) {
+      statsHtml += '<span class="stat-chip" data-cat="' + cat + '">' +
+        '<span class="stat-dot" data-cat="' + cat + '"></span>' +
+        cat + ' ' + catCounts[cat] + ' 篇</span>';
+    });
+    statsEl.innerHTML = statsHtml;
+  }
+
+  /* ===== Render Category Sections ===== */
+  var sectionsEl = document.getElementById('cat-sections');
+
+  function renderDigest(digest) {
+    if (!digest) return '';
+    // 剥离 HTML 标签，支持多段落渲染（\n\n 分段）
+    try {
+      var stripped = digest.replace(/<[^>]+>/g, '');
+      stripped = stripped.replace(/&lt;\/?[^&]+&gt;/g, '');
+      // 按双换行分段，每段一个 <p>
+      var paragraphs = stripped.split(/\n\s*\n/);
+      return paragraphs.map(function(p) {
+        var trimmed = p.replace(/\n/g, '<br>').trim();
+        return trimmed ? '<p>' + escapeHtmlLite(trimmed) + '</p>' : '';
+      }).join('');
+    } catch (e) {
+      return '<p>' + escapeHtml(digest) + '</p>';
+    }
+  }
+
+  function escapeHtmlLite(str) {
+    // 保留已插入的 <br> 和 <p>，只转义其他特殊字符
+    return str.replace(/&(?!amp;|lt;|gt;|quot;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderCard(article) {
+    var cfg = CAT_CONFIG[article.category] || CAT_CONFIG['其他'];
+    var digestHtml = renderDigest(article.digest);
+
+    var modelTagHtml = '';
+    if (article.is_model_related) {
+      modelTagHtml = '<span class="model-tag">大模型</span>';
+    }
+
+    // 格式化发布时间
+    var timeHtml = '';
+    if (article.publish_time) {
+      var dt = new Date(article.publish_time * 1000);
+      var hours = String(dt.getHours()).padStart(2, '0');
+      var minutes = String(dt.getMinutes()).padStart(2, '0');
+      timeHtml = '<div class="card-date"><span class="card-time">' + hours + ':' + minutes + '</span></div>';
+    }
+
+    // 多来源标签（可点击跳转）
+    var actionsHtml = '';
+    var sourceItems = article.source_items;
+    if (sourceItems && sourceItems.length > 0) {
+      sourceItems.forEach(function(si) {
+        if (si.link) {
+          actionsHtml += '<a href="' + escapeAttr(si.link) + '" target="_blank" rel="noopener" class="source-tag" data-qr-url="' + escapeAttr(si.link) + '">' + escapeHtml(si.name) + '</a>';
+        } else {
+          actionsHtml += '<span class="source-tag">' + escapeHtml(si.name) + '</span>';
+        }
+      });
+    } else if (article.source) {
+      // fallback: single source
+      if (article.link) {
+        actionsHtml += '<a href="' + escapeAttr(article.link) + '" target="_blank" rel="noopener" class="source-tag" data-qr-url="' + escapeAttr(article.link) + '">' + escapeHtml(article.source) + '</a>';
+      } else {
+        actionsHtml += '<span class="source-tag">' + escapeHtml(article.source) + '</span>';
+      }
+    }
+
+    return '<div class="article-card">' +
+      '<div class="card-main">' +
+        '<div class="card-stripe ' + cfg.color + '"></div>' +
+        '<div class="card-body">' +
+          '<div class="card-title-wrap">' +
+            '<div class="card-title">' + escapeHtml(article.title) + '</div>' +
+            modelTagHtml +
+          '</div>' +
+          timeHtml +
+          (digestHtml ? '<div class="card-digest">' + digestHtml + '</div>' : '') +
+          '<div class="card-actions">' +
+            actionsHtml +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderSection(cat) {
+    var cfg = CAT_CONFIG[cat];
+    var articles = ARTICLES.filter(function(a) { return a.category === cat; });
+    var count = articles.length;
+
+    var html = '<div class="cat-section">' +
+      '<div class="cat-header">' +
+        '<div class="cat-icon ' + cfg.color + '">' + cfg.icon + '</div>' +
+        '<div class="cat-title ' + cfg.color + '">' + cat + '</div>' +
+        '<div class="cat-count">' + count + ' 篇</div>' +
+      '</div>';
+
+    if (count === 0) {
+      html += '<div class="empty-state">暂无</div>';
+    } else {
+      html += '<div class="card-list">';
+      articles.forEach(function(a) {
+        html += renderCard(a);
+      });
+      html += '</div>';
+    }
+
+    html += '</div>';
+    return html;
+  }
+
+  var allHtml = '';
+  CATS.forEach(function(cat) {
+    allHtml += renderSection(cat);
+  });
+  sectionsEl.innerHTML = allHtml;
+
+  /* ===== Source QR Popover (hover 显示来源链接二维码) ===== */
+  (function() {
+    if (typeof QR === 'undefined') return;
+    var canHover = window.matchMedia ? window.matchMedia('(hover: hover)').matches : true;
+    if (!canHover) return;
+    var QR_PX = 168;
+
+    var pop = document.createElement('div');
+    pop.className = 'qr-popover';
+    var arrow = document.createElement('div');
+    arrow.className = 'qr-popover-arrow up';
+    var body = document.createElement('div');
+    pop.appendChild(arrow);
+    pop.appendChild(body);
+    document.body.appendChild(pop);
+
+    var cache = {};
+    function svgFor(url) {
+      if (cache[url]) return cache[url];
+      try {
+        var qr = QR(0, 'M');
+        qr.addData(url);
+        qr.make();
+        var n = qr.getModuleCount(), q = 4, total = n + q * 2, d = '';
+        for (var r = 0; r < n; r++) {
+          for (var c = 0; c < n; c++) {
+            if (qr.isDark(r, c)) d += 'M' + (c + q) + ' ' + (r + q) + 'h1v1h-1z';
+          }
+        }
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + QR_PX + '" height="' + QR_PX +
+          '" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges">' +
+          '<rect width="' + total + '" height="' + total + '" fill="#ffffff"/>' +
+          '<path d="' + d + '" fill="#1f2937"/></svg>';
+        cache[url] = svg;
+        return svg;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    var showTimer = null, hideTimer = null, current = null;
+
+    function place(el) {
+      var r = el.getBoundingClientRect();
+      var pw = pop.offsetWidth, ph = pop.offsetHeight;
+      var sx = window.pageXOffset || document.documentElement.scrollLeft || 0;
+      var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      var mode = 'up', top = r.bottom + sy + 10;
+      if (r.bottom + 10 + ph > vh && r.top - 10 - ph > 0) {
+        top = r.top + sy - ph - 10;
+        mode = 'down';
+      }
+      var left = r.left + sx + r.width / 2 - pw / 2;
+      left = Math.max(sx + 8, Math.min(left, sx + vw - pw - 8));
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+      arrow.className = 'qr-popover-arrow ' + mode;
+      arrow.style.left = Math.max(8, Math.min((r.left + r.width / 2) - (left - sx) - 5, pw - 18)) + 'px';
+    }
+
+    function show(el) {
+      var url = el.getAttribute('data-qr-url');
+      if (!url) return;
+      var svg = svgFor(url);
+      if (!svg) return;
+      current = el;
+      body.innerHTML = svg;
+      pop.classList.add('is-visible');
+      place(el);
+    }
+
+    function hide() {
+      pop.classList.remove('is-visible');
+      current = null;
+    }
+
+    function tagOf(t) {
+      if (!t || !t.closest) return null;
+      return t.closest('.source-tag[data-qr-url]');
+    }
+
+    document.addEventListener('mouseover', function(e) {
+      var el = tagOf(e.target);
+      if (!el || el === current) return;
+      clearTimeout(hideTimer);
+      clearTimeout(showTimer);
+      showTimer = setTimeout(function() { show(el); }, 150);
+    });
+    document.addEventListener('mouseout', function(e) {
+      var el = tagOf(e.target);
+      if (!el) return;
+      clearTimeout(showTimer);
+      hideTimer = setTimeout(hide, 200);
+    });
+    pop.addEventListener('mouseenter', function() { clearTimeout(hideTimer); });
+    pop.addEventListener('mouseleave', function() { hideTimer = setTimeout(hide, 200); });
+    document.addEventListener('focusin', function(e) {
+      var el = tagOf(e.target);
+      if (!el) return;
+      clearTimeout(hideTimer);
+      show(el);
+    });
+    document.addEventListener('focusout', function(e) {
+      if (tagOf(e.target)) hide();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' || e.keyCode === 27) hide();
+    });
+    window.addEventListener('scroll', function() {
+      if (pop.classList.contains('is-visible')) hide();
+    }, true);
+    window.addEventListener('resize', hide);
+  })();
+
+  /* ===== Utility ===== */
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function escapeAttr(str) {
+    if (!str) return '';
+    return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* ===== Init ===== */
+  var fallback = document.getElementById('fallback-content');
+  if (fallback) fallback.style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+
+})();
+</script>
+</body>
+</html>
