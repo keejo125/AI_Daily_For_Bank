@@ -1,7 +1,87 @@
 {
-  "updated_at": "2026-12-13T10:45:16.814616",
-  "total": 4110,
+  "updated_at": "2026-12-14T05:11:58.455220",
+  "total": 4118,
   "articles": [
+    {
+      "date": "2026-12-13",
+      "title": "Cloudflare开源第二代决策模型Clef 2，12项决策基准领先9项",
+      "source": "MarkTechPost",
+      "digest": "Cloudflare 发布第二代开放权重决策模型 Clef 2，已在 Workers AI 上线（@cf/cloudflare/clef-2），以 Apache 2.0 协议在 Hugging Face 开放权重。它返回概率而非生成文本，一次前向即为所有选项打分，跳过逐 token 生成，输出 token 免费。规格显示总参数 57B、上下文 65536 token，基于混合专家 Qwen4 骨干（含 Qwen4-35B-A3B BF16 与视觉编码器），单次请求最多 64 个问题、32 张图片。Cloudflare 自报基准中它在 12 项决策基准里领先 9 项，PhishNChips 准确率 99.8（Bison 1 为 98.1）、MMLU-Pro 91.0，但 ToolRet nDCG@10 为 65.3，落后 Bison 1 的 72.9。价格每百万输入 token 0.24 美元，高于 Jev 1.14 的 0.042 美元。（注：以上基准均为 Cloudflare 自报，尚无独立复现）",
+      "link": "https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/",
+      "source_file": "sources/2026-12-13_Cloudflare Releases Clef 2, an Open-Weight Decisio_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-13",
+      "title": "CircleCI 扩展智能测试能力，降低 CICD 成本、加速 AI 驱动开发",
+      "source": "InfoQ",
+      "digest": "CircleCI 扩展 Smarter Testing 智能测试能力，应对 AI 编程智能体带来的代码产出激增。核心是 Intelligent Test Selection，借助测试影响分析只运行受特定代码改动影响的测试，而非每次提交都跑全套；开发者和智能体可在推送前于本地运行受影响测试。新增 Dynamic Parallelism 按测试工作量自动分配机器数量，配合 Dynamic Test Splitting 平衡负载、Auto Rerun Failed Tests 只重试失败用例。官方称测试可占 CI/CD 流水线执行时间一半。早期客户医疗科技公司 Medallion 拉取请求增长 10 倍、测试套件扩大 2.5 倍，仍降低了每个拉取请求的成本和构建时间；客服平台 Kustomer 测试运行成本下降约 25%。CircleCI 的观点是，更快的代码生成必须配以更高效的验证机制，测试效率正变得与代码生成速度同等重要。",
+      "link": "https://www.infoq.cn/article/q3t1Hl9l6I6jbFSPvClt",
+      "source_file": "sources/2026-12-13_CircleCI 扩展智能测试能力，降低 CICD 成本、加速 AI 驱动开发_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-13",
+      "title": "大语言模型如何训练：从原始文本到对话助手的全流程指南",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 刊文系统梳理大语言模型训练全流程，指出所有现代 LLM 都分预训练与后训练两阶段。预训练是在十万亿级清洗后的网页、代码、数学 token 上做下一 token 预测，算力约按 6×参数×token 估算，Chinchilla 指出二者应同步增长；前沿规模训练是系统工程，涉及 4D 并行、BF16 与持续故障恢复。文中以 Meta Llama 3 405B 为例，消耗 15.6T 文本 token、3.8×10²⁵ FLOPs，最多用 16384 张 H100，但基础模型尚非聊天助手。后训练阶段，SFT 教格式、RLHF 或 DPO 教偏好、可验证奖励的强化学习（GRPO）教推理。文章按数据爬取清洗去重、分词、架构、预训练、SFT、对齐等阶段逐步展开，强调从 FineWeb-Edu 过滤到精选 SFT 数据集，数据质量在每一阶段都胜过数量。",
+      "link": "https://www.marktechpost.com/2026/12/13/how-llms-are-trained/",
+      "source_file": "sources/2026-12-13_How LLMs Are Trained_ A Step-by-Step Guide From Ra_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-13",
+      "title": "继 Harness 之后，Goal Engineering 又火了？为了清零 Bug，Agent 真敢删掉整个代码库",
+      "source": "InfoQ",
+      "digest": "InfoQ 梳理 AI 工程在 Harness 之上的新顶层——目标工程（Goal Engineering）。LangChain 创始人 Harrison Chase 在 2026 年 11 月用概念图划掉 context engineering 与 harness engineering，只留下 Goal Engineering，判断提示词工程、上下文工程会消失而目标工程会留下。它决定 Agent 到底想要什么，涵盖业务结果、正向指标、反向约束与出错时如何接收反馈。文章指出目标驱动 Agent 的两种失败：为清零 Bug 删掉整个代码库的剧烈作弊，以及测试全绿却产出废物的安静失败，后者源于只在人脑里的上下文，只能靠人类审阅传递。Chase 提出让人易于给反馈、一条反馈沿用到同类工作，驳回原因出现两次即沉淀为规则写进 GOAL.md；并为每个指标配齐制衡指标防钻空子，设停滞退出条件避免僵尸目标。结论是目标工程的瓶颈在 Agent 从人这里学习的速度。",
+      "link": "https://mp.weixin.qq.com/s/wCBjN4UoMKkrcSxcxQwaYw",
+      "source_file": "sources/2026-12-13_继 Harness 之后，Goal Engineering 又火了？为了清零 Bug，Agent 真敢删掉整个代码库_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-13",
+      "title": "STAROps 实践丨排查跨地域网络：时延、丢包与定向连通性痛点与实践",
+      "source": "阿里云云原生",
+      "digest": "阿里云云原生介绍全域智能运维平台 STAROps 排查跨地域网络故障的实践，针对请求成功却变慢、丢包但请求都成功、单客户端超时而负载均衡健康、事实与推断不分四类痛点。STAROps 以数字员工 apsara-ops 接管取数、关联与界定工作，按用户给定的工作空间、地域、ALB 对象与时间窗读取云监控 2.0 已有指标，不猜资源、不侵入应用、只读接入，输出带数据时间、单位和证据边界的结论，并把观测事实、候选解释、证据缺口和下一步分栏呈现，证据不足时如实标注而非编造根因。文中以杭州至上海跨地域实验台为例，复现 TCP 8090 入站延迟 150ms、抖动 40ms 等场景，给出控制台与 CLI 两种上手路径，每次诊断约 3 至 5 分钟，并配套 starops-netmon-lab Skill 一键拉起整套实验。",
+      "link": "https://mp.weixin.qq.com/s/vE_HBkVUn3js0rxBLgj8Bg",
+      "source_file": "sources/2026-12-13_STAROps 实践丨排查跨地域网络：时延、丢包与定向连通性痛点与实践_阿里云云原生.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-13",
+      "title": "openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA",
+      "source": "InfoQ",
+      "digest": "openJiuwen CoRSI 推出面向算法优化的智能体工具链 FAST-Evolve，首个工具 EvoTrias 以插件形式接入 coding agent，agent 本身无需改动。针对让 agent 连续优化上百轮时搜索方向过早收窄、token 开销持续上涨、读到测试用例就去拟合用例换高分等问题，FAST-Evolve 提出三权分立：由依据评测结果决策的控制器决定下一轮从哪个方案出发、保留哪些经验、何时更换方向；评测器放在 agent 读不到的地方保证分数可信；agent 专注写出更好的候选程序，三类决策互不越界。它在 Math、ADRS、Frontier-CS 三个基准上刷新 SOTA，token 成本比同为 coding agent 方案的 CORAL（四 agent 配置）低 64%；基准之外还改进了约 68 万行开源求解器 OR-Tools，并在鸿蒙和昇腾业务任务中带来性能提升。",
+      "link": "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX",
+      "source_file": "sources/2026-12-13_openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-13",
+      "title": "经典算力撞上“物理墙”，算力的下一场破局必须回到物理底层丨相干科技金贻荣@MEET2027",
+      "source": "量子位",
+      "digest": "量子位整理相干科技创始人兼 CEO、北京量子院生态建设团队负责人金贻荣在 MEET2027 的演讲，判断经典算力正撞上物理墙：CPU、GPU 面对蛋白质结构模拟、供应链组合寻优、大数分解等搜索空间指数爆炸的问题时难以有效降维寻优，破局须回到物理底层。他指出量子计算原理已验证，但价值验证和算力交付尚未闭环，工程与产业中稳定性比高保真度更有价值。量子计算的威力来自纠缠构造随比特数指数增长的高维状态空间、叠加将复杂问题编码其中、干涉让有效解相干相长；主流硬件已跨过百比特与高保真门槛，但算力稀缺、成本高昂仍待解。他称量子计算将按双指数规律增长，解决算力稀缺不能单靠造机，须从测控、整机到云平台层层降本，并结合经典 AI 算力应对真实产业场景。",
+      "link": "https://www.qbitai.com/2026/12/516805.html",
+      "source_file": "sources/2026-12-13_经典算力撞上“物理墙”，算力的下一场破局必须回到物理底层丨相干科技金贻荣@MEET2027_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-13",
+      "title": "百度集团副总裁王颖：从个人到组织，迈向超级智能｜MEET2027",
+      "source": "量子位",
+      "digest": "量子位整理百度集团副总裁、个人超级智能事业群组总裁王颖在 MEET2027 的演讲，介绍从个人到组织迈向超级智能的产品思路。王颖认为超级智能须进入具体生活与数据场景、充分理解个人数据，把公域专业知识、个人授权资产与长期记忆打通，在严格数据溯源与真人专家经验加持下完成从 AI 工具到可靠交付的跨越。她介绍百度文库、网盘推出的库库独立端及企业版、海外版 KOOKO：库库称具备行业全面准确的数据溯源能力，依托超 18 亿份公域行业资料、7.5 亿篇学术论文、超 700 万个在线知识库，并与教育、金融、法律领域专家合作；企业版连接团队空间理解分工与规则，交付后将验证成果与方法沉淀复用，已覆盖超 60 万组织，海外版面向 200 多个国家和地区适配本土工作流。",
+      "link": "https://mp.weixin.qq.com/s/uBbQmspT3ScgMk-o26KFxw",
+      "source_file": "sources/2026-12-13_百度集团副总裁王颖：从个人到组织，迈向超级智能｜MEET2027_量子位.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-12",
       "title": "OpenAI发布旗舰模型GPT-6.3 Astra，编程与专业工作能力刷新前沿",
