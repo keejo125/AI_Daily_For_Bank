@@ -1,7 +1,107 @@
 {
-  "updated_at": "2026-12-12T05:18:47.535400",
-  "total": 4101,
+  "updated_at": "2026-12-13T10:40:46.263451",
+  "total": 4111,
   "articles": [
+    {
+      "date": "2026-12-12",
+      "title": "OpenAI发布旗舰模型GPT-6.3 Astra，编程与专业工作能力刷新前沿",
+      "source": "OpenAI",
+      "digest": "OpenAI发布新旗舰模型GPT-6.3 Astra，称其更聪明、更快、更善于协作，面向最困难的工作任务。官方基准显示，在Terminal-Bench 4.1智能体编程测试中，GPT-6.3 Astra得分67.3%、单任务成本4.40美元，高于Gemini 4 Neon和Claude Fable 5.2，而成本约为Fable的十分之一；在Vals Index v2.3专业工作维度得71.7%、成本15.94美元，高于Claude Opus 5.5的68.6%和Gemini 4 Neon的69.8%；在AA Intelligence Index v5.0.2通用能力维度得64.0分、成本6.13美元。官方称这些进展共同解锁了端到端构建此前模型无法完成的应用的能力。（注：以上基准与成本均为OpenAI官方口径）",
+      "link": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source_file": "sources/2026-12-12_Introducing GPT‑6.3 Astra_OpenAI.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Thinking Machines开源Inkling 2 Mini Base，26.4B循环MoE基础模型",
+      "source": "MarkTechPost",
+      "digest": "Thinking Machines Lab发布并开源Inkling 2 Mini Base，是其Inkling 2 Mini模型背后的预训练检查点，26.4B参数、循环混合专家（MoE）架构，以Apache 2.0协议开放权重，已在Hugging Face和Tinker上提供采样与LoRA微调。规格显示：单次循环激活3.4B参数、每token三次通过共5.4B，训练窗口512K token；在单张NVIDIA DGX Spark上测试通过，建议32GB以上显存，检查点约20GB（NVFP4与MXFP8混合）。模型为24层decoder-only transformer，每层128个专家中激活8个，中间12层共享权重运行三次。团队在预训练后剪枝三分之二专家，再以更大的内部基础模型蒸馏“修复”回能力。基于它后训练的Inkling 2 Mini在SWE-bench Verified（bash only）上报79.2%。发布基础模型旨在支持自定义角色、后训练研究与基础模型探索，避开后训练助手的人格与回答格式束缚。",
+      "link": "https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/",
+      "source_file": "sources/2026-12-12_Thinking Machines Releases Inkling 2 Mini Base, a _MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Qwen-SVG离大谱，连声音都能Coding了",
+      "source": "量子位",
+      "digest": "阿里Qwen推出Qwen-SVG，以纯代码表征统一生成视觉、语言与音频，一口气打通CodeImage（图像）、CodeVideo（视频）、CodeLanguage（文字）与CodeAudio（声音）四种能力，不调用外部音视频生成模型、不嵌入现成素材。其核心是一种面向代码的音频表征方案C-DCT：借贝塞尔曲线与声波在“基函数加权组合”上的数学共通性，把声波切分为重叠短时窗口（16kHz采样率下每窗64毫秒、每32毫秒开窗），再以改进离散余弦变换分解为余弦分量，用<cosine>记录主要成分、<band>描述11个固定频带背景能量，无需神经网络解码器、纯JavaScript即可重建波形——一段4.57秒语音仅用107行代码重建73168个采样点。目前已被跑通文生文字、文生图/视频、文生音频、有声视频等9种生成任务。相比把模态转成专用编码器Token，代码表征让Token自带明确渲染含义，结构属性可读可改。（注：以代码统一表征是其主要方法创新）",
+      "link": "https://www.qbitai.com/2026/12/516721.html",
+      "source_file": "sources/2026-12-12_Qwen-SVG离大谱，连声音都能Coding了_量子位.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-12",
+      "title": "2026年度AI十大趋势发布｜量子位智库",
+      "source": "量子位",
+      "digest": "量子位智库在MEET2027智能未来大会发布《2026年度AI十大趋势报告》，认为AI正从单一模型的能力突破走向技术与产业体系的协同进化，核心命题从“如何获得智能”延伸到“如何组织智能、持续交付价值”。报告提炼十项方向：国产算力规模化、AI自我进化缩短研发试错周期、评测基准饱和使真实任务成新标尺、世界模型拓展训练边界、通用AI进军原创科研、物理AI走出实验室、Harness开放重塑Agent开发分工、Agent重塑软件入口、智能硬件全面转向Agent、AI商业化重在协同。其中引Anthropic内部测算，截至2026年8月Claude在人类监督下已能主导26%的AI研发工作，而同年2月该比例还不到1%，指向递归自我改进（RSI）正反馈。报告面向企业管理者、投资机构和从业者提供战略参考。",
+      "link": "https://mp.weixin.qq.com/s/JOAsksvwxw6FRyHsMGOTqw",
+      "source_file": "sources/2026-12-12_2026年度AI十大趋势发布｜量子位智库_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Kimi与华为昇腾完成K3.1Pro超节点训推适配",
+      "source": "财联社AI daily",
+      "digest": "据《科创板日报》从2026昇腾开源软件大会获悉，Kimi已与华为昇腾合作，完成K3.1Pro大模型的超节点训推适配与协同优化，包括0 Day推理适配，以及128卡昇腾Atlas 950 SuperPOD上的LORA训练微调验证，基于昇腾打通了训练、推理与系统优化的完整链路。（注：原文为简讯，篇幅较短，无更多技术细节）",
+      "link": "https://mp.weixin.qq.com/s/tD7SyK2pN_cNzpYzufFvrQ",
+      "source_file": "sources/2026-12-12_Kimi与华为昇腾完成K3.1Pro超节点训推适配_财联社AI daily.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-12",
+      "title": "京东这个Personal Agent，已经进化到替我尽孝了",
+      "source": "量子位",
+      "digest": "量子位体验京东新开启公测的Personal Agent产品JoyAI App：记者把订车票、订酒店、抢景区门票等一摊事务外包给Agent，交通、酒店、景点全部安排到位，连12306往返车票也一并订好，全程无需切换App；它还化身数字分身打电话订餐厅并整理通话纪要，另顺手买了一次性床上用品。文章称JoyAI一头打通京东零售、物流、外卖、健康、酒旅、家政等生态服务，一头连接飞书、微信、邮件、滴滴、途牛等外部平台，可跨平台办事、打电话沟通、推进长线程复杂任务，并在交互中理解偏好。文中将其对标Meta Muse、OpenAI Dots、Google Gemini Spark及阿里千问Go、字节豆包小豆，判断随着模型推理与工具调用机制成熟，Agent核心价值正从信息交付转向现实世界的“个体事务交付”，但概念火热、落地仍骨感。",
+      "link": "https://www.qbitai.com/2026/12/516677.html",
+      "source_file": "sources/2026-12-12_京东这个Personal Agent，已经进化到替我尽孝了_量子位_59e473.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-12",
+      "title": "听懂，正在成为端侧智能的“第一瓶颈”",
+      "source": "量子位",
+      "digest": "量子位文章提出，端侧智能的第一瓶颈不是算力而是“语义对齐”，即从“听清”到“听懂”的距离。据国家数据局数据，2024至2026年中国日均Token调用量两年增长1400倍，推理取代训练成为主战场，在Agentic推理中解码环节占全部工作量的75%至97%。作者指出，产业注意力集中于超节点、集群、互联等Token“生产端”，而Token抵达用户还要穿过极贵且不确定的“最后一米”，其成本由时延、功耗、隐私、带宽四项构成。家庭场景由此拉开三把“剪刀差”：能力剪刀差（主流国产家庭终端SoC的NPU算力普遍低于6TOPS）、语义剪刀差（语音、视觉、行为与环境四类信号未映射进同一语义空间）、时延功耗剪刀差（主动服务容忍窗口约1秒，设备须7×24小时待机）。结论是端侧须重新设计“端侧可用的智能”，谁的语义对齐先压缩到可商用，谁就拿到下一代家庭智能入口。",
+      "link": "https://www.qbitai.com/2026/12/516705.html",
+      "source_file": "sources/2026-12-12_听懂，正在成为端侧智能的“第一瓶颈”_量子位_c0da52.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-12",
+      "title": "银行AI风控的双向命题，从以AI“驭险”到为AI“设防”",
+      "source": "银行科技研究社",
+      "digest": "银行科技研究社文章提出银行业AI风控的“双向命题”：既要以AI驭险，也要为AI设防。以AI驭险方面，AI风控已从单点试点进入规模化推广，覆盖信贷审批、反欺诈、反洗钱：工行建新一代融资全流程智能体矩阵“智贷通”，建行采用“AI辅助+专家决策”模式使2025年信贷审批平均处理时长降幅超30%，农行智能化调查审查报告模板数据自动生成占比超70%，邮储银行2026年1至7月累计拦截新型AI攻击1000余万笔、规避损失超49亿元，中信银行打造“AI天盾”体系，兴业银行部署500余个智能助手。为AI设防方面，文章指出模型黑箱、算法同质化诱发跨机构共同暴露、模型幻觉与自动化依赖弱化人工复核等风险，并提出技术分级适配、数据全链路可追溯、组织做实复核、生态守住自主可控底线的四维协同路径，强调考核须同时计入效率、风险结果与纠偏质量。",
+      "link": "https://mp.weixin.qq.com/s/I7EqvcuNzh6qVXO5NZunVg",
+      "source_file": "sources/2026-12-12_银行AI风控的双向命题，从以AI“驭险”到为AI“设防”_银行科技研究社.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-12",
+      "title": "我看着没问题：评判 AI 输出，需要你自身具备知识基础",
+      "source": "InfoQ",
+      "digest": "InfoQ报道认知科学家Barbara Oakley在哥本哈根GOTO大会的演讲《吃透大脑：AI揭示了你真正的学习方式》。核心观点是：对AI输出的批判性思考依赖长期记忆中牢固的神经联结，把事情甩给生成式AI建立不起任何联结。她以护士按计算器把10×10误按成1000却觉得“看起来没问题”为例，说明缺乏知识联结就无法核验结果。她把“吃透”（Grokking）——神经网络在超越单纯记忆后继续训练、把数据压缩成简单模式以分析未见数据——类比为人脑海马体为基底神经节提炼“直觉”的机制，并用资深程序员看代码即知问题所在说明这套基底神经节系统。她建议把角色反过来，让大语言模型向你提问以确认你真懂自己在做什么，从而深化专业能力；并强调教育对内化重视不足，“死记硬背”仍有重要价值。",
+      "link": "https://www.infoq.cn/article/H5K2ZsqZHIyT2mKm2E8C",
+      "source_file": "sources/2026-12-12_我看着没问题：评判 AI 输出，需要你自身具备知识基础_InfoQ.md",
+      "category": "其他",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-12",
+      "title": "爆款沉淀一年半后，小米眼镜想帮 AI 看清你",
+      "source": "极客公园",
+      "digest": "极客公园评测小米AI眼镜Pro。初代小米AI眼镜去年6月上市后成为爆款，按三个月准备的货20多天售完；IDC今年3月数据显示小米在不带屏音频和拍摄眼镜中占主要份额。但市场已降温，IDC今年9月数据显示第二季度中国智能眼镜出货量同比下滑8.0%，首次负增长。Pro版外观基本延续初代，新增半圆形小框与钢琴黑配色，重41.5至42克，仍用镜腿直充；主摄换成与Xiaomi 18 Fold长焦同款5000万像素传感器，四合一成像使进光量比初代多69%，视频最高4K、单段最长3分钟，加入AI自适应防抖。新增一颗100万像素低功耗小摄像头，只在城市伴游、会议随拍、小爱陪伴三个模式里持续观察（小爱陪伴约每2秒看一次），超级小爱加入记忆功能如记停车位，城市伴游覆盖8万个点位，还支持虹膜在支付宝付款。文章认为，市场降温正倒逼行业回答“智能眼镜除拍照外还能解决什么实际问题”。",
+      "link": "http://www.geekpark.net/news/375290",
+      "source_file": "sources/2026-12-12_爆款沉淀一年半后，小米眼镜想帮 AI 看清你_极客公园.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-11",
       "title": "Zyphra 开源 ZAYA1.5-8B-Diffusion：自推测式 MoE 扩散语言模型，解码最高快 2.1 倍",
