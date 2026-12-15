@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T05:27:11.821266",
-  "total": 4165,
+  "updated_at": "2026-12-16T07:13:50.558152",
+  "total": 4164,
   "articles": [
     {
       "date": "2026-12-15",
@@ -19,16 +19,6 @@
       "digest": "OpenAI于12月15日发布报告称2026年企业AI使用快速增长，典型企业用量一年翻倍以上，但典型企业与前沿企业（前10%）的差距从5月的4.9倍扩大到11月的8.1倍。前沿企业常规使用Agent浏览网页、操作软件的比例是典型企业的7倍。截至11月，来自Agent产品（ChatGPT Work、Codex、Dots）的Token占企业输出Token的76%，半年前为38%，一年前仅3%。所研究行业中Agent产品产出Token均过半，金融保险62%、制造业82%。Asana用最多4个Codex并行Agent替换老旧测试系统，原预计五年完成的迁移约两周完成。OpenAI首次允许企业客户登录ChatGPT查看本组织与前沿企业多项基准的对比。",
       "link": "https://openai.com/index/enterprise-ai-in-2027",
       "source_file": "sources/2026-12-15_AI use is accelerating. So is the gap between comp_OpenAI.md",
-      "category": "国际",
-      "is_model_related": false
-    },
-    {
-      "date": "2026-12-15",
-      "title": "Kimi K3.1 Pro 与 DeepSeek V4.1 Flash 最佳推理平台对比（2026年12月）",
-      "source": "MarkTechPost",
-      "digest": "MarkTechPost发布12月推理平台选型指南，对比Moonshot AI的Kimi K3.1 Pro与DeepSeek的V4.1 Flash两大开放权重旗舰在数十个推理平台上的表现。二者标价相近但实测差异显著：Kimi K3.1 Pro最快与最慢托管平台差距约9倍，Agent任务错误率差距更大。指南基于OpenRouter平台12月14日实时价格、延迟、吞吐与在线率，Artificial Analysis的12月五日均值单任务成本、耗时、首Token与完整Agent任务错误率，以及官方定价页与部署方案。架构上Kimi K3.1 Pro为MoE、896专家16激活、2.8T总参数104B激活、1M上下文；DeepSeek V4.1 Flash为552B骨干加196B Engram记忆、约8B输入16B输出激活、1M上下文。作者强调这是精选而非穷尽列表，数据为每周变化的快照。",
-      "link": "https://www.marktechpost.com/2026/12/14/best-inference-platforms-kimi-k3-1-pro-deepseek-v4-1-flash/",
-      "source_file": "sources/2026-12-15_Best Inference Platforms for Kimi K3.1 Pro and Dee_MarkTechPost.md",
       "category": "国际",
       "is_model_related": false
     },
@@ -164,6 +154,16 @@
     },
     {
       "date": "2026-12-15",
+      "title": "Kimi K3.1 Pro 与 DeepSeek V4.1 Flash 最佳推理平台对比（2026年12月）",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost发布12月推理平台选型指南，对比Moonshot AI的Kimi K3.1 Pro与DeepSeek的V4.1 Flash两大开放权重旗舰在数十个推理平台上的表现。二者标价相近但实测差异显著：Kimi K3.1 Pro最快与最慢托管平台差距约9倍，Agent任务错误率差距更大。指南基于OpenRouter平台12月14日实时价格、延迟、吞吐与在线率，Artificial Analysis的12月五日均值单任务成本、耗时、首Token与完整Agent任务错误率，以及官方定价页与部署方案。架构上Kimi K3.1 Pro为MoE、896专家16激活、2.8T总参数104B激活、1M上下文；DeepSeek V4.1 Flash为552B骨干加196B Engram记忆、约8B输入16B输出激活、1M上下文。作者强调这是精选而非穷尽列表，数据为每周变化的快照。",
+      "link": "https://www.marktechpost.com/2026/12/14/best-inference-platforms-kimi-k3-1-pro-deepseek-v4-1-flash/",
+      "source_file": "sources/2026-12-15_Best Inference Platforms for Kimi K3.1 Pro and Dee_MarkTechPost.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-15",
       "title": "别再死磕参数规模了！FaceMind钱金阳：大模型Scaling正转向计算深度 | MEET2027",
       "source": "量子位",
       "digest": "量子位整理FaceMind开发者生态负责人钱金阳在MEET2027的演讲。核心判断是大模型Scaling正把算力重心转向计算深度，通过权重复用与隐空间迭代，智能增长第一次有机会与参数规模解绑。他指出2026年OpenAI在GPT-6 Astra引入循环深度，智谱11月23日发布的GLM-5.4把LoopTransformer放进750B模型，循环计算成为影响LLM智能的重要变量。Loop只保留一组中间循环块权重并反复计算N次，把深度从堆了多少层改写为算了多少遍，推理从显式思维链转向隐状态内部计算；智谱在750B基座中挑出28层共享权重循环两轮，参数量不变前提下等效深度翻倍且思维链变短。他称世界模型、视频生成可统一到底层权重复用与隐空间迭代，特定评测中换得最高100倍参数效率，但训练稳定性、并行效率与推理延迟仍有代价。",
@@ -259,16 +259,6 @@
       "digest": "InfoQ报道Anthropic首席执行官Dario Amodei在《60 Minutes》片段中称黄仁勋、扎克伯格等芯片与普通软件从业者不理解AI系统本质，倾向把安全当工程问题，发现漏洞修好即可，但他认为不存在单一漏洞，而是更复杂、更难预测的技术，引发a16z合伙人Justine Moore、Tim Sweeney等批评。12月10日Amodei当选《TIME》2026年度人物，在访谈中就英伟达董事会风波、外界对他自大的评价、是否推迟前沿模型训练等回应：Anthropic坚持独立决策并划定底线，不用AI发动网络攻击或制造生物武器；自称不知道技术未来走向，反复警告风险正因不确定，声称一切都安排好了才是真正的傲慢；承认保护Claude模型权重有路可走但很难。文章对比黄仁勋认为安全是工程问题、扎克伯格相信企业自主治理与市场竞争的不同立场。",
       "link": "https://www.infoq.cn/article/RPMz84PtrU38XctDIx0E",
       "source_file": "sources/2026-12-15_“黄仁勋、扎克伯格不懂AI”，Amodei把硅谷仇恨值拉满了，但他不在乎_InfoQ.md",
-      "category": "其他",
-      "is_model_related": false
-    },
-    {
-      "date": "2026-12-15",
-      "title": "从云端到终端，Soul、华为云、元汐联合打造AI硬件新方案",
-      "source": "量子位",
-      "digest": "量子位报道12月15日华为云、Soul即上海任意门科技、元汐即上海元汐星频通信联合发布多场景交互AI硬件解决方案，并在现场推出首款终端元力星星。方案整合华为云云端基础设施，包括昇腾算力、智果AgentArts与果办OfficeAce AI工作台，Soul旗下AI品牌Loxinity的实时双工语音交互引擎，以及元汐的终端硬件集成与量产，面向文娱、消费品牌、文旅与汽车行业构建全链路方案。Soul首席运营官范莉称让一个人愿意与AI相处一年，和让AI回答一个问题，是两个完全不同的命题，强调AI不应只被使用而应被喜欢；洛希事业部负责人王新升称AI硬件要做好听懂、接话、落地三个环节，把语音理解、交互决策、自然语音生成与云端硬件适配一起设计。文章认为AI硬件的分水岭不在参数而在交互，主张AI从屏幕走向持续在场的日常生活。",
-      "link": "https://www.qbitai.com/2026/12/517305.html",
-      "source_file": "sources/2026-12-15_从云端到终端，Soul、华为云、元汐联合打造AI硬件新方案_量子位.md",
       "category": "其他",
       "is_model_related": false
     },
