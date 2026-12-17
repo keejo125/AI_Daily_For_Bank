@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T05:23:21.610042",
-  "total": 4218,
+  "updated_at": "2026-12-18T07:13:24.380813",
+  "total": 4216,
   "articles": [
     {
       "date": "2026-12-17",
@@ -104,16 +104,6 @@
     },
     {
       "date": "2026-12-17",
-      "title": "OpenAI 自曝内部也被 AI Slop 困扰：如果人类跟不上 AI，就该放慢研发速度",
-      "source": "InfoQ",
-      "digest": "编译｜林绮蓓\n编辑｜蔡芳芳\n\n近段时间，关于 AI 失控的讨论，似乎大多建立在一个前提上：AI 的行为可能违背人类的意愿。但即使 AI 足够安全、可靠，人类是否也可能在不断依赖 AI 的过程中，逐渐丧失主导自身未来的能力？\n\n12 月 14 日，OpenAI 对齐负责人 Kai Chen 署名发表了",
-      "link": "https://www.infoq.cn/article/scASN6cZexLkNxRUCcyc",
-      "source_file": "sources/2026-12-17_OpenAI 自曝内部也被 AI Slop 困扰：如果人类跟不上 AI，就该放慢研发速度_InfoQ.md",
-      "category": "国际",
-      "is_model_related": false
-    },
-    {
-      "date": "2026-12-17",
       "title": "OpenAI工程师：2027年仍是入行软件开发的好机会，AI时代，工程师的职责不是变少，而是覆盖面变宽",
       "source": "51CTO技术栈",
       "digest": "51CTO 技术栈整理对 OpenAI 开发者体验工程师 Vaibhav Srivastav（VB）的访谈。VB 表示，一年前他还会花大量时间逐行检查 Agent 生成的代码，如今与 Agent 协作更像与团队工程师共同推进持续工作，思考的位置向上移了一层，更多时间用于判断什么值得开发、方向何在、产品走向何处。他强调并非所有代码都可放手，对重要生产系统仍要知道每行代码在做什么，区别在于软件交给谁用、改动影响多大、自己能否判断风险。对没有生产经验的新人，他认为持续围绕真实问题使用模型、积累判断力，比单纯会向 AI 提要求更重要。",
@@ -141,16 +131,6 @@
       "source_file": "sources/2026-12-17_谷歌扩展了 AI Studio，以支持基于 Firebase 的全栈 Android 应用_InfoQ.md",
       "category": "国际",
       "is_model_related": false
-    },
-    {
-      "date": "2026-12-17",
-      "title": "从 2.74 万亿参数到 4 KiB，MiniMax 为什么要重做 Attention？",
-      "source": "InfoQ",
-      "digest": "设计一个拥有 2.74 万亿参数的大模型，需要考虑多小的技术细节？在 MiniMax M4 的架构设计中，答案甚至精确到了 SSD 的 4 KiB 读取粒度。\n\n12 月以来，MiniMax 的技术动作颇为密集。继发布新一代旗舰模型 M4、举办 2026 伙伴日之后，12 月 15 日，MiniMa",
-      "link": "https://www.infoq.cn/article/NTxq8Uv8WvrSYGxUdrCH",
-      "source_file": "sources/2026-12-17_从 2.74 万亿参数到 4 KiB，MiniMax 为什么要重做 Attention？_InfoQ.md",
-      "category": "国内",
-      "is_model_related": true
     },
     {
       "date": "2026-12-17",
