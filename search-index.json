@@ -1,7 +1,297 @@
 {
-  "updated_at": "2026-12-17T07:14:44.580091",
-  "total": 4189,
+  "updated_at": "2026-12-18T05:23:21.610042",
+  "total": 4218,
   "articles": [
+    {
+      "date": "2026-12-17",
+      "title": "谷歌发布前沿网络安全模型 Gemini Titanium 强化网络防御",
+      "source": "Google DeepMind",
+      "digest": "谷歌 DeepMind 12 月 16 日发布前沿网络安全模型 Gemini Titanium，称其在网络防御上达到领先水平。谷歌邀请五名网络安全研究人员试用两天，他们借助该模型在互联网关键系统中发现并报告 100 多个漏洞。Chrome 安全团队将 Titanium 接入自研漏洞发现与修复智能体 CodeMender，对开源浏览器项目 Chromium 检测，验证通过的漏洞数量达到同级别竞品模型的 5 倍，其中包括 140 个此前未知漏洞。谷歌称该模型能跨越模块边界发现单看代码难以察觉的隐患。目前该模型仅面向受邀研究人员开放，付费用户也未必具备使用资格。",
+      "link": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "source_file": "sources/2026-12-17_Advancing frontier cyber defense with Gemini Titan_Google DeepMind.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-17",
+      "title": "谷歌发布 Gemini Decision 2 多模态决策模型",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 报道谷歌发布 Gemini Decision 2 多模态决策模型。该模型不生成文本，而是对固定选项打分，返回可供代码分支判断的概率；原生支持文本、图像、音频、视频和 PDF 输入，上下文 26.2 万 Token，仅通过谷歌托管 API 提供。在 Artificial Analysis 决策指数上得 79 分，高于 68 分的中位数，在 AA-Omniscience-Decision 上领先次名 13 分；弱项是 MMSI-Bench 准确率 42.3%，虽仍居首但偏低。每个基准任务耗时 123 毫秒，每百万任务成本 341 美元，高于 137 美元的中位数。谷歌称该 API 已累计完成超 300 亿次决策，用于 YouTube 内容质量判断与 Google Shopping 选品。开发者可将一份共享输入配以选择题、打分题、判断题等类型问题，模型一次前向传播完成评分、不产生输出 Token，适用于路由、评分与策略检查。",
+      "link": "https://www.marktechpost.com/2026/12/16/google-gemini-decision-2-multimodal-decision-model/",
+      "source_file": "sources/2026-12-17_Google Releases Gemini Decision 2, a Multimodal Mo_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Perplexity 发布 Guardian 1 Decider 安全检测决策模型",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 报道 Perplexity 发布安全检测决策模型 Guardian 1 Decider。该模型读取日志、智能体会话或工具调用，按自然语言安全策略打分并返回概率，不生成文本，面向运行编码智能体的开发者以每百万输入 Token 0.02 美元的成本实现每个会话筛查。模型基于 Qwen4-35B-A3B 骨干（350 亿总参数、30 亿激活），上下文 26.2 万 Token，仅通过 Perplexity API 与 OpenRouter 提供，12 月 16 日未见 Hugging Face 权重。基准由 Perplexity 自报：在 SecDetect 排名第一、得分 0.9229，在 AWS IAM 策略评估上 AUPRC 达 0.9994，在 48 项外部基准上小幅领先 Claude Haiku 5.5；弱项是 HEIAuthRisk 登录场景 AUPRC 仅 0.2042，且在 1% 误报率下只捕获 34.4% 的 SecDetect 违规。",
+      "link": "https://www.marktechpost.com/2026/12/16/perplexity-guardian-1-decider-security-detection-model/",
+      "source_file": "sources/2026-12-17_Perplexity AI Releases Guardian 1 Decider, a Decis_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Perplexity 发布 Hydra 1 Flash 321B 开放权重研究模型",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 报道 Perplexity 发布开放权重网络研究模型 Hydra 1 Flash。该模型总参数 3210 亿，采用混合专家架构、每 Token 激活 288 个专家中的 8 个，上下文 100 万 Token，可在多 GPU 服务器（FP8 约 328GB）或 Perplexity API 上运行。模型基于 Z.ai 的 GLM-5.3-Flash，冻结底座后仅用强化学习训练秩 32 的 LoRA 适配器并合并进发布权重，训练动用 1000 张英伟达 GB300 GPU 约 5 天，覆盖约 2120 亿 Token 和最多 1.2 万个实时网络沙箱。它可单独工作，也可作为共享权重的智能体团队协同，同伴编写程序搜索抓取筛选网页、异步通信分工。Vals AI 测得单笔法律研究任务成本 0.09 美元，Legal Research Bench v2 得分 55.77%，较底座提升 8.17 分；弱项是 Finance Agent v2.1 得 63.52%，在 54 个模型中仅列第 23。",
+      "link": "https://www.marktechpost.com/2026/12/17/perplexity-releases-hydra-1-flash-a-321b-open-weight-research-model/",
+      "source_file": "sources/2026-12-17_Perplexity Releases Hydra 1 Flash, a 321B Open-Wei_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-17",
+      "title": "TypeSafe AI 发布 Jev 1.16 决策模型并提供 24 个月支持",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 报道 TypeSafe AI 发布决策模型 Jev 1.16。该模型返回带概率的类型化答案而非生成文本，是公司首个长期支持版本，承诺 24 个月支持、退役前至少提前 12 个月通知。上下文默认每次请求 6.4 万 Token、可选 26.2 万，通过 TypeSafe 托管 API 提供，无需本地 GPU。Jev 读取状态并回答固定问题，状态可为文本、JSON 及 PNG/JPEG 图像，开发者用选择、打分、判断、框选四类问题定义答案空间，代码将概率与阈值比较后决定执行或升级处理。在 280 个留出支持工单上准确率 96.4%，较 Jev 1.14 的 94.6% 提升；在一项小型独立测试中于 6 个决策模型里准确率排第 4 但速度最快；弱项是在约 17.1 万 Token 的冲突备忘测试中仅 69%。决策模型品类由 TypeSafe 于 9 月 15 日发布 Jev 后兴起。",
+      "link": "https://www.marktechpost.com/2026/12/17/typesafe-ai-jev-1-16-decision-model-long-term-support/",
+      "source_file": "sources/2026-12-17_TypeSafe AI Releases Jev 1.16 Decision Model With _MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-17",
+      "title": "继 OpenAI 之后，Google 也押注决策型 AI 模型",
+      "source": "InfoQ",
+      "digest": "Google DeepMind\" 近日推出了 Gemini Decisions API\" 及其底层模型 Gemini Decision 1（gemini-decision-1）。该模型可以在一次请求中回答多达 1,000 个判断题、选择题和评分题，所有问题均基于同一份输入进行评估，输入内容可以包含文",
+      "link": "https://www.infoq.cn/article/HgbZ8jHOKNUcQp87RYVs",
+      "source_file": "sources/2026-12-17_继 OpenAI 之后，Google 也押注决策型 AI 模型_InfoQ.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-17",
+      "title": "24岁伯克利退学，三年干出50亿美元独角兽！他预言：大模型每发一次，软件就得重写一次",
+      "source": "InfoQ",
+      "digest": "编译｜林绮蓓\n策划｜Tina\n\n重写一套软件，往往是企业在业务需求、技术架构和维护成本之间反复权衡后的决定。对于一套拥有数百万行代码、运行了十几年的大型系统而言，这项工程甚至可能耗费数年时间。\n\n但在 Factory 联合创始人兼 CEO Matan Grinberg 看来，未来，软件重写可能会成为",
+      "link": "https://www.infoq.cn/article/S7QYrA9RNPsuSECMdtU5",
+      "source_file": "sources/2026-12-17_24岁伯克利退学，三年干出50亿美元独角兽！他预言：大模型每发一次，软件就得重写一次_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "762秒出招94次！黑客攻击暴涨800%，「全球第一云」如何反击？",
+      "source": "量子位",
+      "digest": "762秒出招94次！黑客攻击暴涨800%，「全球第一云」如何反击？\n十三\n量子位\n亚马逊云科技提出「纵深信任」\n金磊 发自 凹非寺\n量子位 | 公众号 QbitAI\n12.7分钟，94个操作步骤，0语法错误。\n一个疑似AI黑客，在最近的一次网络入侵尝试中，留下了这样一份记录。\n事实上，亚马逊云科技在",
+      "link": "https://www.qbitai.com/2026/12/517698.html",
+      "source_file": "sources/2026-12-17_762秒出招94次！黑客攻击暴涨800%，「全球第一云」如何反击？_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Adobe 为其应用加入生成式 AI 关闭开关",
+      "source": "Solidot",
+      "digest": "面临摄影师和纽约时报等新闻机构的巨大压力，Adobe 在 Photoshop 和 Lightroom 中新增了一键禁用功能，可选择关闭所有生成式 AI 功能。上个月《纽约时报》因担心摄影师可能不小心使用生成式 AI，要求摄影师不要升级到 Photoshop 2027。生成式 AI 开关已提供给 Ph",
+      "link": "https://www.solidot.org/story?sid=86197",
+      "source_file": "sources/2026-12-17_Adobe 为其应用加入生成式 AI 关闭开关_Solidot.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "2026 年最佳 AI 决策模型：10 款模型排名",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 发布 2026 年 AI 决策模型榜单。决策模型从固定选项列表中打分返回概率、不生成文本，仅对输入 Token 计费；该品类自 TypeSafe 于 2026 年 9 月 15 日发布 Jev 后兴起，三个月后 Artificial Analysis 已收录 34 个。榜单按独立评分排名并对比速度、真实成本与开放度，辅以 GraduallyBench 二次独立测试和 12 个开源模型。综合最佳为 Fastino 的 GLiDE v1.3，在 Artificial Analysis 决策指数 v2.1 得 79.1 分；速度与多模态最佳为 Gemini Decision 2（78.6 分、每任务 123 毫秒）；分数速度成本最均衡的是 SubQ Snap 1.3（76.9 分、138 毫秒、每百万任务 137 美元）；文档核验最佳为 Liquid AI d1.3-ultra，ClaimBench 达 99.85%；最佳开放权重为 Baseten 的 Bison-1（75.9 分），开放权重性价比最佳为 Perplexity Decider v1.3（每百万任务 68 美元），最佳小型开源模型为 Nemotron 3.5 Decision（权重约 7.09GB）。",
+      "link": "https://www.marktechpost.com/2026/12/16/best-ai-decision-models/",
+      "source_file": "sources/2026-12-17_Best AI Decision Models in 2026_ 10 Models Ranked _MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "OpenAI 自曝内部也被 AI Slop 困扰：如果人类跟不上 AI，就该放慢研发速度",
+      "source": "InfoQ",
+      "digest": "编译｜林绮蓓\n编辑｜蔡芳芳\n\n近段时间，关于 AI 失控的讨论，似乎大多建立在一个前提上：AI 的行为可能违背人类的意愿。但即使 AI 足够安全、可靠，人类是否也可能在不断依赖 AI 的过程中，逐渐丧失主导自身未来的能力？\n\n12 月 14 日，OpenAI 对齐负责人 Kai Chen 署名发表了",
+      "link": "https://www.infoq.cn/article/scASN6cZexLkNxRUCcyc",
+      "source_file": "sources/2026-12-17_OpenAI 自曝内部也被 AI Slop 困扰：如果人类跟不上 AI，就该放慢研发速度_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "OpenAI工程师：2027年仍是入行软件开发的好机会，AI时代，工程师的职责不是变少，而是覆盖面变宽",
+      "source": "51CTO技术栈",
+      "digest": "51CTO 技术栈整理对 OpenAI 开发者体验工程师 Vaibhav Srivastav（VB）的访谈。VB 表示，一年前他还会花大量时间逐行检查 Agent 生成的代码，如今与 Agent 协作更像与团队工程师共同推进持续工作，思考的位置向上移了一层，更多时间用于判断什么值得开发、方向何在、产品走向何处。他强调并非所有代码都可放手，对重要生产系统仍要知道每行代码在做什么，区别在于软件交给谁用、改动影响多大、自己能否判断风险。对没有生产经验的新人，他认为持续围绕真实问题使用模型、积累判断力，比单纯会向 AI 提要求更重要。",
+      "link": "https://mp.weixin.qq.com/s/z24Lbl5EJiq4oTrJ8Lilbg",
+      "source_file": "sources/2026-12-17_OpenAI工程师：2027年仍是入行软件开发的好机会，AI时代，工程师的职责不是变少，而是覆盖面变宽_51CTO技术栈.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "让Agent操控物理设备，Anthropic和Arm一起造了个通用“接口”",
+      "source": "智东西",
+      "digest": "智东西报道 Anthropic 与 Arm 合作推进模型硬件标准（Model Hardware Standard，MHS），将该标准从传感器到机器人推广至更广泛设备，支持 AI 智能体安全操控实体设备。Anthropic 曾于 8 月 27 日首次公布 MHS，面向首批科研实验室与先进制造企业开启研究预览，目标是把多台物理设备的集成时间从数周甚至数月缩短到数小时乃至数分钟。此前 Anthropic 推出模型上下文协议 MCP，打通 AI 与软件工具的连接壁垒，此次联合 Arm 把标准化思路引入实体硬件，让智能体通过单一接口控制不同设备，并为每台设备设定各自的安全限制。生命科学、先进制造、机器人、航空航天等领域企业已在使用该标准。",
+      "link": "https://mp.weixin.qq.com/s/K6ImbNtcCZ4RSr8cFRDPhA",
+      "source_file": "sources/2026-12-17_让Agent操控物理设备，Anthropic和Arm一起造了个通用“接口”_智东西.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "谷歌扩展了 AI Studio，以支持基于 Firebase 的全栈 Android 应用",
+      "source": "InfoQ",
+      "digest": "谷歌对其基于浏览器的 Android 开发环境 Google AI Studio 进行了增强\"，使其能够生成具备数据持久化、用户身份验证和 AI 功能、可直接投入生产的 Kotlin Android 应用。根据用户的提示词，Google AI Studio 构建代理会生成简洁、符合语言习惯的 Kot",
+      "link": "https://www.infoq.cn/article/TTdu9ZJfBROHaem233aN",
+      "source_file": "sources/2026-12-17_谷歌扩展了 AI Studio，以支持基于 Firebase 的全栈 Android 应用_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "从 2.74 万亿参数到 4 KiB，MiniMax 为什么要重做 Attention？",
+      "source": "InfoQ",
+      "digest": "设计一个拥有 2.74 万亿参数的大模型，需要考虑多小的技术细节？在 MiniMax M4 的架构设计中，答案甚至精确到了 SSD 的 4 KiB 读取粒度。\n\n12 月以来，MiniMax 的技术动作颇为密集。继发布新一代旗舰模型 M4、举办 2026 伙伴日之后，12 月 15 日，MiniMa",
+      "link": "https://www.infoq.cn/article/NTxq8Uv8WvrSYGxUdrCH",
+      "source_file": "sources/2026-12-17_从 2.74 万亿参数到 4 KiB，MiniMax 为什么要重做 Attention？_InfoQ.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-17",
+      "title": "1200 万日活背后，豆包工作是怎么走进制面车间、门店和牧场的？",
+      "source": "InfoQ",
+      "digest": "12 月 16 日，在上海举行的火山引擎 FORCE 原动力大会上，字节跳动 CEO 梁汝波披露了一组最新数据：上线不到四个月，豆包工作的日活跃用户已突破 1200 万，飞书与豆包工作的企业客户年度经常性收入（ARR）合计超过 65 亿元。放在中国 SaaS 市场的背景下，也几乎是 Top 水平了。",
+      "link": "https://www.infoq.cn/article/4soYkKwRXz5vOjCYZQ5m",
+      "source_file": "sources/2026-12-17_1200 万日活背后，豆包工作是怎么走进制面车间、门店和牧场的？_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "AI 的答案可以变，但业务结果不能失控：生产级 Agent 的六大架构原则",
+      "source": "InfoQ",
+      "digest": "本文由 QCon 在线认证架构师项目 的学员共同撰写，是他们的结业成果，反映了这一期学员对 AI 与现代软件架构交叉领域的共同认识。\n\n欧盟《人工智能法案》第 15 条 要求高风险 AI 系统达到适当的准确性、鲁棒性和网络安全水平，并“在整个生命周期内始终保持这些方面的表现一致”。该条款还要求明确声",
+      "link": "https://www.infoq.cn/article/rp3Kj2wys3tjSHaHCO4S",
+      "source_file": "sources/2026-12-17_AI 的答案可以变，但业务结果不能失控：生产级 Agent 的六大架构原则_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Agent 落地企业，火山引擎给出一揽子开箱即用方案",
+      "source": "InfoQ",
+      "digest": "12 月 17 日，火山引擎在 Force 原动力大会期间举办 Agent 主论坛活动，围绕 Agent 如何为组织提效，介绍多款产品与服务，同时邀请携程商旅、Higgsfield、永辉超市等行业伙伴分享落地经验。\n\n结合内部实践经验与行业观察，火山引擎总裁谭待将“怎样从 AI 个人提效转化为组织提",
+      "link": "https://www.infoq.cn/article/QGgUps2xT411uZzx7NtF",
+      "source_file": "sources/2026-12-17_Agent 落地企业，火山引擎给出一揽子开箱即用方案_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "DeepSeek 开源昇腾推理代码之后，轮到用国产大模型反过来优化国产芯片",
+      "source": "量子位",
+      "digest": "DeepSeek开源昇腾推理代码之后，轮到用国产大模型反过来优化国产芯片\n思邈\n量子位\n国产算力生态迎来新变量\n允中 发自 凹非寺\n量子位 | 公众号QbitAI\n进入12月，国产算力产业接连迎来几个值得关注的信号。\n一边是海外算力供给的不确定性仍在加剧。另一边，国产模型与国产芯片的协同正在不断深入",
+      "link": "https://www.qbitai.com/2026/12/517805.html",
+      "source_file": "sources/2026-12-17_DeepSeek开源昇腾推理代码之后，轮到用国产大模型反过来优化国产芯片_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Serverless Harness：日 2000 万任务的 Qoder 云端托管智能体架构跃迁",
+      "source": "千问AI平台",
+      "digest": "千问 AI 平台披露阿里 Qoder Cloud Agents 的云端托管智能体架构演进。过去几个月其日任务量从十万级增长到 2000 多万，扩大百倍，团队重构了编排与沙箱基础设施。文章剖析常见的 Agent in Sandbox 模式为何撑不住百倍规模：生产任务常由代码提交、定时规则或业务事件触发，需在用户关闭页面后继续运行，并在故障后恢复。新架构将 Harness、会话状态与工具链解耦，经三个月生产验证，会话启动 P99 低于 500 毫秒，单用户可支撑 1 万并发，沙箱综合成本降至常驻模式约 1%，相同底座下端到端有效任务评分比同类托管平台高 15.7 分。",
+      "link": "https://mp.weixin.qq.com/s/M28S9mHBgyF-yQ2E-x_msQ",
+      "source_file": "sources/2026-12-17_Serverless Harness：日 2000 万任务的 Qoder 云端托管智能体架构跃迁_千问AI平台.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "不负期待，Qoder 拿下 AI Coding 领导者",
+      "source": "Qoder",
+      "digest": "Qoder 披露国际研究机构 Forrester 发布的《The Forrester Wave：Agentic Development Platforms，Q4 2026》报告。该报告按产品能力与策略 23 项标准评估全球 11 家主要公司，仅 4 家获评领导者，阿里凭借智能体平台 Qoder 成为唯一进入领导者阵营的中国厂商。报告称 AI 编程正从代码辅助走向自主任务执行，企业要求工具具备理解项目上下文、管理可复用技能、协调智能体并验证执行结果的能力。Qoder 在大型代码库处理、上下文工程、自主任务执行等 11 项指标获最高分，其产品家族覆盖主应用、IDE、CLI，使用统一的 Qoder Harness 和 Agent SDK 内核。",
+      "link": "https://mp.weixin.qq.com/s/sTtsLya680oyIR3jKJquoA",
+      "source_file": "sources/2026-12-17_不负期待，Qoder 拿下 AI Coding 领导者_Qoder.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "从钢厂供氧到航班调配，豆包工作、飞书 AI 先锋大赛展示AI落地新解法",
+      "source": "InfoQ",
+      "digest": "12 月 17 日，由飞书和豆包工作举办的 2026 AI 先锋大赛总决赛在上海世博中心举行。来自 9 个行业赛道和 1 个海外赛道的十支队伍，带来了各自在工作中用 AI 解决的难题。经过十组竞演，南京钢铁获得金奖、丽珠健康元获得银奖，海信集团获得铜奖，珠海万达商管获得最佳人气奖。\n\n火山引擎总裁谭",
+      "link": "https://www.infoq.cn/article/lfRQJuQhHTzZ7oLWVrHf",
+      "source_file": "sources/2026-12-17_从钢厂供氧到航班调配，豆包工作、飞书 AI 先锋大赛展示AI落地新解法_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "实测WorkBuddy“老大哥”焕新版，这才是AI时代程序员想要的工具？",
+      "source": "智东西",
+      "digest": "智东西实测腾讯 CodeBuddy 更名后的 WorkBuddy Code 5.0 版本。文章以修一个 3D 赛车小游戏 Bug 为例（倒车比前进快），指出 Vibe Coding 常见痛点：AI 写完代码仍需人工开网页看效果、截图发回 AI、任务中断要补一句继续，多任务并行时切换对话窗口手忙脚乱。WorkBuddy Code 围绕任务执行、安全授权、效果验证、对话协作等环节升级，主打修 bug、测试一手包办，实测耗时与 Token 消耗双双下降。文中提到 WorkBuddy 最早脱胎于 CodeBuddy 团队，此次先出道的 CodeBuddy 反更名为 WorkBuddy Code 并迎来 5.0 大升级。",
+      "link": "https://mp.weixin.qq.com/s/xCG17y-3PKoiTywGN25mog",
+      "source_file": "sources/2026-12-17_实测WorkBuddy“老大哥”焕新版，这才是AI时代程序员想要的工具？_智东西.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "爆火一整年的智能体，现在闯到哪一关了？八大趋势一文看尽",
+      "source": "智东西",
+      "digest": "智东西报道 12 月 15 至 16 日在北京举行的 2026 中国 AI 智能体大会。文章回顾智能体狂飙一年：OpenClaw 引爆全民尝鲜，Harness 成为大模型厂商必争之地，编程智能体席卷软件工程，自进化 Agent、多 Agent、Agentic Infra 密集涌现，智能体从对话框走进企业工作流，又从数字世界迈向物理世界。大会集结近 70 位嘉宾，来自清华大学、蚂蚁集团、小米集团、联想集团、理想汽车、东风汽车、阿里云、360、商汤等机构，通过开幕式、创新论坛、8 场技术研讨会及展览区，总结智能体一年的演进与下一轮创新方向。",
+      "link": "https://mp.weixin.qq.com/s/T3yP-wTccbKMuDS19rngAw",
+      "source_file": "sources/2026-12-17_爆火一整年的智能体，现在闯到哪一关了？八大趋势一文看尽_智东西.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "给 Qoder 装个省 Token 的插件：Tokenless 上线，即插即用",
+      "source": "Qoder",
+      "digest": "Qoder 介绍阿里云 Agentic OS 中用于降低 Agent 运行成本的组件 Tokenless，其基于开源 ANOLISA 项目。Tokenless 通过精简工具调用的输入输出与接口定义（Schema），减少模型需要处理的信息量，可作为插件接入现有 Agent 框架，无需修改业务提示词或下游工具代码。在 Qoder 中安装启用后，会自动精简测试日志、代码搜索和查询结果中的重复内容，跑测试、查代码、整理数据仍按原方式进行。一次项目检查中，日志与搜索结果从约 1.41 万 Token 减少到约 3900 Token，降幅 72.5%，而测试结果中的关键信息仍被保留。",
+      "link": "https://mp.weixin.qq.com/s/lyL-UguOvqSg2AYvCqLkpw",
+      "source_file": "sources/2026-12-17_给 Qoder 装个省 Token 的插件：Tokenless 上线，即插即用_Qoder.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "覆盖 2.5 亿+真实源码，AnySearch 全面升级代码搜索能力",
+      "source": "量子位",
+      "digest": "覆盖 2.5 亿+真实源码，AnySearch 全面升级代码搜索能力\n量子位的朋友们\n量子位\nAI 搜索产品 AnySearch 宣布代码搜索能力全面升级\n12 月 16 日，AI 搜索产品 AnySearch 宣布代码搜索能力全面升级，进一步扩展技术文档、工程问答及真实源码的搜索覆盖，优化搜索质量",
+      "link": "https://www.qbitai.com/2026/12/517687.html",
+      "source_file": "sources/2026-12-17_覆盖 2.5 亿+真实源码，AnySearch 全面升级代码搜索能力_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "文字类智能体的智能测评方法探析",
+      "source": "中国金融电脑+",
+      "digest": "《中国金融电脑》刊发工商银行软件开发中心珠海产品部文章，探讨大语言模型驱动的文字类智能体的智能测评方法。此类智能体已嵌入客户营销、业务咨询、产品推介等场景，具备意图理解、多轮对话、工具调用、文本生成能力，但输出存在概率波动、事实幻觉、合规风险，冲击传统质量测试体系。文章指出 LLM-as-a-judge、AgentEval 等方案在通用场景较成熟，但用于金融业存在三方面短板：缺乏业务合规性约束、缺乏闭环防退化机制、与金融风险场景结合不够紧密。工行软开在客户营销文字类智能体项目中探索 A4AT 工程化测评方法，构建可复用、可演进、可解释的测评体系，并阐述整体框架、技术实现、局限与演进方向。",
+      "link": "https://mp.weixin.qq.com/s/W0CwGOvNkKXZqdJ-GcrZBA",
+      "source_file": "sources/2026-12-17_文字类智能体的智能测评方法探析_中国金融电脑+.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "解码第9期｜当智能体走进金融机构研发：从“单点提效”走向“全链路闭环”",
+      "source": "金融电子化",
+      "digest": "《金融电子化》解码栏目聚焦智能体进入金融机构软件研发的现状。近期一场调研覆盖十几家国有大行、股份制银行、券商和险企的研发、测试团队，显示智能体已进入需求分析、编码、单元测试、功能测试等环节。文章指出金融机构对确定性要求近乎苛刻，各家在效率与可控之间寻找平衡，差异更多来自风险偏好而非技术能力。落地模式上，从规格驱动到辅助编程为主、AI 原生探索并行是多数选择；架构上各家在模型、算力、数据、安全底座之上沉淀自有工具链和研发 Skill；环节上基本覆盖研发全流程，但测试环境与测试数据治理仍是普遍短板。文章认为工具易得，真正的分水岭在流程与组织重塑，并围绕 Harness 全链路闭环给出观察。",
+      "link": "https://mp.weixin.qq.com/s/Wnv6G9MG62c05dhei3AlOw",
+      "source_file": "sources/2026-12-17_解码第9期｜当智能体走进金融机构研发：从“单点提效”走向“全链路闭环”_金融电子化.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Google 将允许美国学校退出 AI Mode",
+      "source": "Solidot",
+      "digest": "一个半月前，Google 负责教育的高管 Chris Phillips 表示搜索和 AI 高度集成，无法分离，美国学校如果想要禁止 AI 那么搜索功能也将会同时被禁止。现在 Google 与 FTC 就 Children's Online Privacy Protection Act 指控达成和解，",
+      "link": "https://www.solidot.org/story?sid=86191",
+      "source_file": "sources/2026-12-17_Google 将允许美国学校退出 AI Mode_Solidot.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-16",
       "title": "Base Labs 发布 Nibbling：Inkling 2 Small 后训练版，输出 Token 减少 35%",
