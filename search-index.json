@@ -1,7 +1,197 @@
 {
-  "updated_at": "2026-12-18T07:13:24.380813",
-  "total": 4216,
+  "updated_at": "2026-12-19T05:13:28.928108",
+  "total": 4235,
   "articles": [
+    {
+      "date": "2026-12-18",
+      "title": "Mistral AI 发布 Mistral 5 Flash 与 Nano 开源权重 MoE 模型",
+      "source": "MarkTechPost",
+      "digest": "Mistral AI 发布 Mistral 5 Flash 和 Mistral 5 Nano 两款开源权重预览模型，均为混合专家（MoE）架构，具备 100 万 token 上下文，昵称 NemoChonks，由 NVIDIA 通过 Nemotron 联盟共同预训练。Flash 总参数 4221 亿、每 token 激活 241 亿，Nano 总参数 952 亿、激活 67 亿，后者可在单张 H100 或 H200 上运行。两者支持文本与图像输入、工具调用和三级推理强度，覆盖 49 种语言。架构采用 512 个路由专家、top-10 路由加 1 个共享专家，引入快捷 MoE 与 GDP 线性注意力混合设计，多 token 预测从头训练、服务时用三 token 推测解码。在 Artificial Analysis 智能指数上 Flash 得 40 分、Nano 得 36 分，Flash 是中国境外得分最高的开源权重模型，在 AA 网络安全指数上以 65 分居开源模型首位。",
+      "link": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/",
+      "source_file": "sources/2026-12-18_Mistral AI Releases Mistral 5 Flash and Nano Open-_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Cloudflare 允许网站为 AI 代理提供搜索端点",
+      "source": "InfoQ",
+      "digest": "Cloudflare 推出 Search for Agents 功能，通过其 AI 搜索服务对网站建立索引，并在网站自有域名的 /.well-known/search 路径下提供搜索端点，让 AI 智能体直接查询内容，无需逐页爬取。网站所有者可在区域页面 Quick Actions 或 API 开启，Cloudflare 随即创建 AI 搜索实例并响应查询。该端点刻意返回带相关性评分的 Markdown 片段而非生成好的答案，因为调用方智能体自有模型和对话上下文，只需原材料。端点支持 GET 参数及 HTTP QUERY 方法，默认每 24 小时同步一次索引，单次查询最多返回 10 个片段，内容切分为 1024 token、片段间重叠 10%。实测首次 GET 约 1.3 秒、重复约 800 毫秒，计费已于 12 月 1 日开始。有开发者指出该 search 路径是 Cloudflare 惯例而非已注册 Web 标准，爬虫会移除查询字符串导致部分链接返回 404。",
+      "link": "https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG",
+      "source_file": "sources/2026-12-18_Cloudflare 允许网站为 AI 代理提供搜索端点_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "CopilotKit 发布 OpenBot：面向企业的免费 Grok 机器人开源替代方案",
+      "source": "MarkTechPost",
+      "digest": "各大 AI 实验室都在推出全天候运行的 AI 同事，如 xAI 的 Grok Bot、OpenAI 的 dots、Anthropic 的 Claude Cowork、Meta 的 Muse，但它们绑定各自的云和生态，团队无法引入自研智能体，也难以在更好的模型出现时切换。CopilotKit 发布开源智能体工作区 OpenBot（open.bot），可自托管、完全定制，兼容任意模型和智能体栈，采用 MIT 许可，GitHub 星标超 1.6 万。每个 AI 同事是一个 Bot，拥有独立沙箱计算机（浏览器、shell、文件）、连接应用、例行任务和记忆，可在桌面、Web、移动端运行，也可部署到自有 Kubernetes 集群。企业版内置 SSO、SCIM 配置、Bot 角色和完整审计轨迹，每个 Bot 运行在 gVisor 沙箱，审计日志可导出到 SIEM，并支持白标。任何兼容 AG-UI 的智能体，如基于 LangChain、Google ADK、Mastra、Claude Agent SDK 构建的，都能作为 Bot 加入。",
+      "link": "https://www.marktechpost.com/2026/12/17/copilotkit-openbot-open-source-grok-bot-alternative/",
+      "source_file": "sources/2026-12-18_CopilotKit Releases OpenBot_ A Free Grok Bot alter_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "ChatGPT 智能界面（Intelligent UI）是如何构建的",
+      "source": "OpenAI",
+      "digest": "OpenAI 工程团队撰文介绍 ChatGPT 新响应系统 Intelligent UI 的构建过程。文章指出，随着模型能力增强，纯文本回答形式本身成为限制：理解复杂概念的模型应能画图辅助理解，理解用户意图的模型应能构建工具帮助行动。为此团队构建了 Intelligent UI，让 ChatGPT 用专为该答案设计的用户界面作答，同时保持聊天的速度与原生体验。支撑这一格式需要在响应栈中新建服务端编译器、客户端运行时和平台原生渲染器，是 ChatGPT 上线以来响应系统最大的更新之一。文章通过星轨为何弯曲、文档改动对比、三对二拍手教学、食谱份量换算等示例，展示模型如何根据问题动态生成最合适的呈现与交互形式。",
+      "link": "https://openai.com/index/how-we-built-intelligent-ui",
+      "source_file": "sources/2026-12-18_How we built Intelligent UI in ChatGPT_OpenAI.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Hugging Face 推出容器仓库，用于托管 OCI 镜像及模型",
+      "source": "InfoQ",
+      "digest": "Hugging Face 推出容器仓库（Container Repos），这是 Hub 上一种新型仓库，用于存储 Docker 及其他 OCI 镜像，由 cr.hf.co 注册表提供、存储在 Xet 后端，需在账户设置中开启。镜像与模型、数据集、Spaces 并列，共享成员、角色、可见性和访问令牌，占用空间计入组织配额。推荐客户端 hf containers 将未压缩镜像层存于 Xet，推送只上传变化的块，拉取通过 CDN 多连接获取。文档以 2GB 镜像层为例，当 100MB 依赖更新后，docker push 需重传整层，而 hf containers 只需传约 100MB；工程师报告拉取 SGLang 镜像耗时 66.5 秒，Docker Hub 需 121.2 秒。取舍在于摘要与 docker push 不同、占用更多存储，需摘要锁定的场景可用 --preserve-digests 选项。任何 OCI 客户端仍可推拉，并支持多架构镜像与签名。",
+      "link": "https://www.infoq.cn/article/ofixbeYa8lkBqSaSxvZB",
+      "source_file": "sources/2026-12-18_Hugging Face 推出容器仓库，用于托管 OCI 镜像及模型_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "弃用 Kilo Code？开发者正在转向的五款 AI 编程智能体",
+      "source": "MarkTechPost",
+      "digest": "Kilo Code 的 v7 重写把 VS Code 扩展迁移到基于 OpenCode 的内核，部分用户因缺陷、变慢和功能缺失回退到 v5，文章据此盘点开发者正在转向的五款 AI 编程智能体。Anaconda 于 2026 年 7 月收购 Kilo，称其拥有超 300 万开发者和 500 多个模型；v7 于 5 月上线后首周即承认用户遇到真实缺陷并建议降级，Windows 用户三周后仍报告核心进程占用数 GB 内存。替代方案包括：OpenCode，MIT 许可、模型中立的开源终端智能体，支持 200 多家提供商；Cline，Roo Code 的原始上游、Apache 2.0 许可；Zoo Code 与 Cline 被 Roo Code 停运公告列为继任者；Claude Code 与 Aider 则面向终端优先、以 git 为中心的工作流。文章逐一分析各自的适用人群与注意事项。",
+      "link": "https://www.marktechpost.com/2026/12/18/leaving-kilo-code-5-ai-coding-agents-developers-are-switching-to/",
+      "source_file": "sources/2026-12-18_Leaving Kilo Code_ 5 AI Coding Agents Developers A_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "让营销不必受限于资源：ChatGPT 营销插件发布",
+      "source": "OpenAI",
+      "digest": "OpenAI 推出 ChatGPT for Marketing 营销插件，帮助团队把一个想法转化为完整营销活动。该插件连接团队已有工具，利用客户调研、品牌规范和过往活动，辅助规划、创作与衡量营销活动。使用时，团队向 ChatGPT 指明上下文所在位置，如指南、模板、设计系统、调研等，每次调用插件都会拉取合适的上下文，确保产出一致且符合品牌调性。功能覆盖调研客户真实想法、规划活动与撰写简报、设计视觉与落地页、制作视频音频等，可对接 Dropbox、Brandfolder、Notion、Slack、Ahrefs、SurveyMonkey、Asana、Figma、Adobe Creative Cloud、Replit 等工具。文章以示例展示如何让 ChatGPT 比对客户访谈与公开评论、找出分歧并逐条链接来源。",
+      "link": "https://openai.com/index/market-beyond-your-means",
+      "source_file": "sources/2026-12-18_Market beyond your means_OpenAI.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "保持人在回路：衡量人类对智能体主导 AI 研究的监督",
+      "source": "OpenAI",
+      "digest": "OpenAI 发布研究，探讨智能体主导的 AI 研究中人类监督的作用。文章指出，在 OpenAI 内部，智能体不仅执行实验，越来越多地做出影响研究测试内容和结果解读的设计决策。剔除批量工作流后，Codex 做出的研究设计决策数从 4 月到 11 月增长 16 倍，而流量仅增长 8 倍。但当研究者被要求回忆智能体在近期 Codex 会话中的行为时，对于自评最重要的决策，正确作答率仅 51%，随机基线为 33%；新入职研究者对内部系统运作的回答正确率低于资深员工。研究也指出智能体可强化监督：负责关键决策的员工表示，智能体帮助他们收集相关信息，同时保留了对最终决策的责任。",
+      "link": "https://openai.com/index/human-oversight-of-ai-research",
+      "source_file": "sources/2026-12-18_Staying in the loop_ Measuring human oversight of _OpenAI.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Uber 使用 AutoClean 清理百万行过期代码与 16000 个功能开关",
+      "source": "InfoQ",
+      "digest": "Uber 使用 AutoClean 智能体系统，在单体代码仓库中清理了超过 1.6 万个功能开关、100 余万行代码。该系统将 AI 智能体与确定性代码转换、持续集成和独立校验结合，为人工评审准备变更。AutoClean 接入功能开关管理系统，识别可安全移除的开关；清理智能体检索并编辑代码，再通过 MCP 协议调用结构化代码转换引擎 PolyglotPiranha，把开关替换为固定值并沿调用链传播。生成的改动进入 CI，构建或测试失败时分派给修复器，优先确定性修复；修复器作用范围受限，例如测试修复器只能改测试文件，防止篡改业务逻辑。通过 CI 后还要经静态检查和 CodeCourt 智能体校验层，从无新增内容、语义不变、无意图漂移、无遗留智能体产物四个维度独立评审，任一不通过即丢弃，最终是否移除仍由人工拍板。",
+      "link": "https://mp.weixin.qq.com/s/UUzLHiIQK42zhL7NMil3ug",
+      "source_file": "sources/2026-12-18_Uber 使用 AutoClean 清理百万行过期代码与 16000 个功能开关_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "别急着把键盘扔进垃圾桶！OpenAI Skydive 确实快到飞起，但“动口不动手”的代价，你付得起吗？",
+      "source": "软件工程3.0时代",
+      "digest": "OpenAI 于 2026 年 12 月 14 日发布 Skydive，奥特曼将其与 2007 年 iPhone 多点触控革命相提并论，演示中工作人员不动鼠标、靠语音指挥 AI 完成玩 2048、写邮件、用 Illustrator 绘图等任务。文章分析其技术底层从回合制转向端到端实时流：抛弃截图等待循环，直接把桌面实时视频流喂给模型（底层基于 GPT-6.1 Terra）；抛弃语音转文字中转，直接以音频 Token 流输入。移动目标点击默认模式快 17 倍、最快模式 26 倍，OSWorld 2.1 平均耗时从 11 分钟压到约 2 分钟。文章同时指出键盘鼠标不会消失：办公室噪音与隐私问题、自然语言信息带宽远低于键鼠微操、速度变快后翻车也更快，OpenAI 因此保留连按两次 Esc 急停、动鼠标夺回控制权等安全机制；顶级 Pro 500 套餐以最快模式一周仅约 2.7 小时。",
+      "link": "https://mp.weixin.qq.com/s/dfUcjE79XilTwbOV_pNb6A",
+      "source_file": "sources/2026-12-18_别急着把键盘扔进垃圾桶！OpenAI Skydive 确实快到飞起，但“动口不动手”的代价，你付得起吗？_软件工程3.0时代.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "手工编程已死！Stack OverflowCEO：新软件越来越好做，程序员却没那么容易甩掉旧系统",
+      "source": "51CTO技术栈",
+      "digest": "Stack Overflow CEO 普拉尚特表示，手写代码占比正在下降，开发方式已越过自动补全阶段。他以计算器作比：人仍可手算训练思维，但不必坚持手工完成所有工作，代码产量很难超过模型，接下来要考虑的是生成代码哪里可能出错、哪里过于复杂、如何简化，架构和测试工作未必减少。他介绍，Stack Overflow for Agents 由两名工程师和一名设计师开发，岗位分工开始交叉，设计师提交上线代码、工程师写产品需求文档，但强调三人从白纸起步、无历史包袱，进入大企业现有代码库则因隐私、安全、数据分散而完全不同，受监管严格的机构更难快速改变。对于一次性软件设想，他认为尚未走远，成熟软件公司仍有很强生存能力，我做得出来会越来越普通，用户为何愿意换成关键。",
+      "link": "https://mp.weixin.qq.com/s/MzgKRQYUrjJ-Ro77kTnRYg",
+      "source_file": "sources/2026-12-18_手工编程已死！Stack OverflowCEO：新软件越来越好做，程序员却没那么容易甩掉旧系统_51CTO技术栈.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创",
+      "source": "量子位",
+      "digest": "MiniMax 发布金融基准 Finance Last Exam（FLE）v1.0，号称金融界的人类最后考试，出题人约 40 位来自黑石、TPG、贝恩资本等机构的资深金融专家。FLE 从 13 个金融领域、42 个子行业梳理出 90 项原子能力，形成覆盖 7 个市场、五大业务板块的 28 项长程任务，制定 1346 条专家核验项。其特点是极度贴近真实工作：在 28 项任务的 27 项中设置 89 条具有一票否决权的硬性标准，考察 AI 交付成果能否通过金融机构董事总经理验收。评测显示，不考虑红线时 8 个前沿模型平均 49.8 分，引入一票否决后暴跌至 27.6 分，最强的 Claude Opus 5.5 仅 38.3 分，无一及格。拆解发现模型在数据提取、格式呈现上得心应手，但量化准确性和专业判断薄弱，机械执行类通过率 59.3%，专业判断类仅 48.8%。",
+      "link": "https://www.qbitai.com/2026/12/517972.html",
+      "source_file": "sources/2026-12-18_刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创_量子位.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Qoder 上架了微服务拆分 Skill：来自一篇 ASE 2026 顶会论文",
+      "source": "Qoder",
+      "digest": "Qoder 上线微服务拆分 Skill，打开项目、选好技能即可从分析单体走到可编译的多模块微服务工程。该 Skill 背后是 EDAS 团队两年多的微服务拆分探索，源自一篇 ASE 2026 顶会论文。文章以汽车换发动机作比，指出 AI Coding 改变软件被写出来的方式，但软件上线后的工程形态未变：服务边界、依赖、事务、发布顺序等问题仍需人把关，出了事签字的是人。关于服务粒度，文章回顾从两个披萨团队、三个火枪手、弓箭模型到 DDD 限界上下文的演进，指出这些方法多从组织出发、回答人怎么分，落到几千个类的代码库仍需人工逐个判断。论文方法是把拆分写成带约束的优化问题求解，再让 Agent 多轮审查，并用七项指标打分归因，其中四项从代码依赖算出、三项由大模型盲评取中位数。",
+      "link": "https://mp.weixin.qq.com/s/IL2FJkTDIyAFfjxh_Csm1Q",
+      "source_file": "sources/2026-12-18_Qoder 上架了微服务拆分 Skill：来自一篇 ASE 2026 顶会论文_Qoder.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "从辅助编码到 Agent 主导交付：“懂淘宝技术”的 AI 原生研发系统实战",
+      "source": "千问AI平台",
+      "digest": "文章复盘淘宝核心业务过去一年 AI 原生研发的实战演进，聚焦超大规模存量系统如何跨越单点提效、跑通全局交付。淘宝核心系统历经 23 年演进，属千级仓库、亿级代码的第三级复杂工程，隐性业务规则散落代码碎片。文章回答三个问题：一是协同范式重构，把研发作业主体从人转向 Agent，构建人与 Agent、Agent 与 Agent 的协同底座，沉淀需求端到端半托管与全托管两种范式；二是架构与评测，基于阶段上下文高内聚、过程产物契约化、单智能体认知负荷可控三原则，给出 TL 编排中枢加四阶段专职 Agent 矩阵方案，建立面向代码事实、主动取证的 Agent-as-Judge 离线评测机制；三是私域知识工程，验证企业上下文知识是决定 Agent 交付上限的关键变量，并对比动态注入通用模型与内化至领域专家模型两条路线。",
+      "link": "https://mp.weixin.qq.com/s/GIFC1_xZw5BvIQF6l5-lVg",
+      "source_file": "sources/2026-12-18_从辅助编码到 Agent 主导交付：“懂淘宝技术”的 AI 原生研发系统实战_千问AI平台.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "对话陈安妮：搞破产了都要做仿生Agent",
+      "source": "量子位",
+      "digest": "量子位对话快看漫画创始人陈安妮，其 AI 原生产品 Livo 于 9 月开启内测，如今进入二测，团队已在 arXiv 发表 AI 论文并做 Benchmark。Livo 是主打互动叙事的仿生 Agent，用户可进入创作者构建的故事世界，与拥有独立人格、长期记忆、自主行动和持续演化能力的角色互动。陈安妮认为 Agent 将成为 AI 时代新一代应用范式，各行各业都值得用 Agent 重做一遍，快看要做的是变形金刚而非加了点 AI 的电动车。为让角色真正活着，快看构建模拟人类心智的机制，核心包括人格、主动意图、预测与决策、自进化四部分：人格自下而上分层构建而非角色卡约束，角色有独立日程、与其他角色互动、受世界影响改变决策。文章也记录了作者对产品体验与范式革新之间差距的观察。",
+      "link": "https://www.qbitai.com/2026/12/517876.html",
+      "source_file": "sources/2026-12-18_对话陈安妮：搞破产了都要做仿生Agent_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "当AI读懂业务对话：企业工作流智能体如何走进业务现场",
+      "source": "智东西",
+      "digest": "文章以中国联通旗下联通云犀为范本，分析企业工作流智能体如何走进业务现场。CallMiner《2025 客户体验行业全景报告》显示 96% 客户体验管理者认为 AI 至关重要，但 42% 企业仍靠人工分析客户数据；麦肯锡 2026 研究指出仅 7% 企业实现 AI 全面规模化，数据准备度是瓶颈。Gartner 分析师指出，AI 智能体需理解数据背后的业务语义、关系和规则，否则难以稳定工作。电话是长期被低估的数据入口：物流、金融、公共服务等行业普遍面临话务量大、记录靠手工、质检靠抽查的困境。联通云犀 2021 年发布，历经五年打磨，智能语音服务已升级为工作流智能体平台，累计服务超 6 万家企业、900 万用户，日均大模型调用突破百亿 Tokens，形成 AI 数析、AI 助销、AI 助手三条产品线。文章拆解一通电话从采集、标注、分析到应用四关，最终转化为企业数据资产。",
+      "link": "https://mp.weixin.qq.com/s/7G06DFXShvTPZKAOi2kP3Q",
+      "source_file": "sources/2026-12-18_当AI读懂业务对话：企业工作流智能体如何走进业务现场_智东西.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "按下回车之后，Agent 到底做了什么？——从 DeepSeek Harness 源码看一次完整执行",
+      "source": "腾讯技术工程",
+      "digest": "腾讯技术工程撰文，以 DeepSeek 开源 Agent Harness（dsh）源码为例，讲清从按下回车到模型回复上屏之间发生的事。文章指出行业共识正从模型即一切转向 Agent = Model + Harness：模型负责推理，Harness 决定 Agent 能做什么、怎么做，包括每次请求看到什么（系统提示词、历史对话、工作目录、AGENTS.md、技能说明）、能调用什么（读写文件、执行命令、搜索网页、派生子 Agent）、边界在哪（沙箱、审批、超时、循环检测）、事情怎么被记住（断线重连、进程崩溃、几天后追问）。dsh 的最大不同在元架构：一切皆插件，模型适配器、工具注册表、会话日志乃至 Agent 主循环都是可在配置中替换的插件；会话日志是唯一事实源，任何进入模型请求的内容都必须能从日志重建，重启、回放、fork、压缩全部从日志派生；能力可整体替换，每种能力拆成服务定义、服务提供者、消费者三个角色。文章还梳理了 dsh 五层架构与仓库结构。",
+      "link": "https://mp.weixin.qq.com/s/-Pz2Pr6TFNVNo5DxDSwiPg",
+      "source_file": "sources/2026-12-18_按下回车之后，Agent 到底做了什么？——从 DeepSeek Harness 源码看一次完整执行_腾讯技术工程.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "基于AI的分行特色研发流程与人才能力培养实践",
+      "source": "中国金融电脑+",
+      "digest": "工商银行山东省分行撰文介绍基于 AI 的分行特色研发流程与人才能力培养实践。文章梳理 AI 在软件开发中从碎片化辅助、系统化开发到技能统筹多 Agent 协同的三阶跃升，指出分行紧扣总行技术布局，运用总行工银智涌平台加速研发智能化转型。核心是流程重塑与人才重塑双线并行：流程方面，把 AI 嵌入敏捷交付七个关键环节，包括需求分析与最小可用产品、细化开发目标与测试案例、多轮次冲刺开发与白盒测试等，AI 自动化完成 80% 代码编写，开发人员审核把关；人才方面，科技人员核心竞争力向业务建模、架构设计、结构化编程与高级运维四大能力聚焦。文章强调，基础代码实现的边际价值趋近于零，软件核心价值从能否开发出来转向能否贴合业务、创造业务价值。",
+      "link": "https://mp.weixin.qq.com/s/Q3WzWOBsISwz7oA5eUfmbg",
+      "source_file": "sources/2026-12-18_基于AI的分行特色研发流程与人才能力培养实践_中国金融电脑+.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-18",
+      "title": "砸钱买算力不如把AI当员工养！中欧国际工商学院方跃破解企业AI转型难题｜MEET2027",
+      "source": "量子位",
+      "digest": "量子位整理中欧国际工商学院 AI 与管理创新研究中心主任、深圳市硅基管理创新研究院创始执行院长方跃在 MEET2027 智能未来大会的演讲。方跃指出，过去四年企业密集推进 AI 转型，但技术投入与芯片采购持续加码，财务指标却未见明显增长，根源是把 AI 当外挂工具换不来组织生产力，技术并不等于价值。他认为 AI 第一次同时跨入劳动力、技术工具与生产资料三个维度，冲击原有金字塔分权结构、绩效考核与权责边界，个人赋能跑在了组织前面。核心观点包括：走向规模化会触动组织结构与分工，需要手术式组织变革；企业沉淀的知识多为静态死知识，AI 首次让个人智慧有可能沉淀为组织智慧；不要把 AI 当技术做 IT 部署，而要当员工培养；检验 AI 原生最实在的标准是三到六个月把例会砍掉一半；中小企业应坚持小切口、轻武装、重生态，不必自造大模型。",
+      "link": "https://mp.weixin.qq.com/s/Qd3h58bJzaCKDC7Rhia6Ng",
+      "source_file": "sources/2026-12-18_砸钱买算力不如把AI当员工养！中欧国际工商学院方跃破解企业AI转型难题｜MEET2027_量子位.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-17",
       "title": "谷歌发布前沿网络安全模型 Gemini Titanium 强化网络防御",
