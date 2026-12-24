@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T05:13:02.582203",
-  "total": 4343,
+  "updated_at": "2026-12-25T07:04:36.577737",
+  "total": 4342,
   "articles": [
     {
       "date": "2026-12-24",
@@ -64,11 +64,11 @@
     },
     {
       "date": "2026-12-24",
-      "title": "时区如何影响漏洞响应速度",
-      "source": "Solidot",
-      "digest": "文章转述 Python 软件基金会安全开发者 Seth Larson 对时区如何影响漏洞响应速度的分析。在 AI 辅助漏洞发现的时代，漏洞从披露到被利用的时间间隔显著缩短，过去数天的利用开发窗口使几小时时区差异并不重要，如今一个时区工作时段披露漏洞，另一时区开发者睡醒后可能已面临利用开始。Larson 分析 2026 年 CVE 数据集发现，位于 UTC+4 到 UTC+8 时区的开发者受到明显的响应时间差异影响，星期几同样关键，周五披露会让部分地区提前进入周末而拉大差距。他建议尽量避免周五、周六披露漏洞，优先选择周一至周四以缩小地区间响应差异，并指出微软选择周二释出例行安全更新有助于减少部分时区之间的响应时差。",
-      "link": "https://www.solidot.org/story?sid=86248",
-      "source_file": "sources/2026-12-24_时区如何影响漏洞响应速度_Solidot.md",
+      "title": "re:Invent｜《 2026 · Quick 新发布》",
+      "source": "InfoQ",
+      "digest": "文章为 InfoQ 在 re:Invent 现场对 Amazon Quick 企业级 AI 助手的探展报道，以四关梳理其从演示走进生产的路径。第一关有人用，Quick 将研究、BI 分析与自动化放进同一工作空间，减少员工在多个应用间切换；第二关能合规，内置 50 多个连接器直连 Salesforce、SharePoint、Snowflake、Redshift，并可通过 MCP 接入上千个应用，查询不用于模型训练且沿用既有访问控制；第三关推得开，Spaces 把文件、数据集与 Agent 打包复用，一个团队配置后全公司开箱即用；第四关接得上，Quick Flows 让业务用自然语言搭建流程，Quick Automate 承担跨系统复杂编排，将洞察接续为行动。文章据此提出企业级 AI 工具落地需同时跨过使用、合规、推广与行动衔接四道门槛。",
+      "link": "https://www.infoq.cn/article/zQZpduY2xkpAlXVqxCeO",
+      "source_file": "sources/2026-12-24_re_Invent｜《 2026 · Quick 新发布》_InfoQ.md",
       "category": "国际",
       "is_model_related": false
     },
@@ -104,9 +104,19 @@
     },
     {
       "date": "2026-12-24",
+      "title": "Hy4.1 flash 发布并开源：又快又好的生产力模型",
+      "source": "腾讯混元",
+      "digest": "腾讯混元发布并开源 Hy4.1 flash，通过扩大后训练规模提升日常工作、前端与电脑操作能力，同时静默更新 Hy4 以缓解过度思考并提升 token 效率，两款模型定价均维持不变。新模型将 WorkBuddy Harness 引入强化学习训练，扩充典型日常工作场景数据，在 PPT 编辑、Word 与表格处理上较 Hy4 flash 显著提升，前端「许愿式」编程、SVG、2D 动画、Code2Img 与视觉设计能力超过 Hy4。自动电脑操作已在 WorkBuddy 上线，OSWorld 2.1 任务成功率 74.9%，较 Hy4 flash 提升 6.8 个百分点，擅长网页操作、表单填写与文件整理，跨应用协作仍有进步空间。企业伙伴在 OpenCode 上以 30 个真实 GitHub PR 测试，完成 26 个，其中最难的 5 个完成 4 个，token 用量较上代少约 18%。WorkBuddy 评测显示综合得分较 Hy4 flash 提升 6.64 分、任务通过率 95.24%；与 DeepSeek V4.1 Flash（1214 版本）效果接近时，平均任务耗时降低约 23%、单任务成本降低约 83%。元宝场景深度思考模式效果普遍提升 3.5%—5%、搜索与复杂任务的平均输出 Token 节省 16%—20%，ima 内容质量评分提升 5.4%、平均完整响应耗时缩短约 15%。模型已接入 WorkBuddy（限免至 2027 年 1 月 31 日）、元宝、ima 等产品，API 上线腾讯云 TokenHub、OpenRouter、OpenCode 等平台，vLLM 与 SGLang 已完成开源适配。",
+      "link": "https://mp.weixin.qq.com/s/ZnBUBrqW7HYNx5DiYKc2cg",
+      "source_file": "sources/2026-12-24_Hy4.1 flash 发布并开源：又快又好的生产力模型_腾讯混元.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-24",
       "title": "刘知远预判 2027 年 AI 三大转向！面壁智能让AI从零写训练框架：端侧 RSI 或在 2028 年出现",
       "source": "InfoQ",
-      "digest": "12 月 23 日，面壁智能联合创始人、首席科学家刘知远宣布公司愿景由 AGI for Lives 转向 AI for Lives，并发布原生全双工全模态智能体模型 MiniCPM-o 5.5，采用 35B-A3B MoE 架构，依托 LES 2.0 推理加速方案已在 iPad 上实现本地实时交互，端侧实时工具调用尚未实现，模型权重有待后续开源。团队同时披露用 AI 自主研发 AI 基础设施的进展，覆盖 GPU 算子生成、训练框架开发、推理系统优化、芯片适配与科学计算软件，其中由 AI 自主编写的训练框架 ForgeTrain 已用于实际模型预训练。刘知远预判 2027 年将出现从模型能力转向系统生命力、从训练模型转向训练真实世界的智能、从生成答案转向验证事实三大转向，强调可验证的真实世界反馈闭环将成稀缺基础设施。团队还提出密度定律，称相近能力模型参数量约每 100 天减半、相关 API 与部署成本约 32 个月下降三个数量级；首席科学家李宇轩预测端侧 AI 或在 2028 年实现递归自我改进。",
+      "digest": "12 月 23 日，面壁智能联合创始人、首席科学家刘知远宣布将公司愿景从「AGI for Lives」调整为「AI for Lives」，聚焦通用底座之上的普惠落地，并同步发布原生全双工全模态智能体模型 MiniCPM-o 5.5。该模型采用 35B-A3B MoE 架构，在持续交互中同时进行视觉感知、语音理解与生成、思考与工具调用，已在 iPad 实现实时交互，端侧实时工具调用尚未实现，模型权重有待后续开源。面壁还披露了利用 AI 自主研发 AI Infra 的进展，覆盖 GPU 算子生成、训练框架开发、推理系统优化、芯片适配与科学计算软件研发，其中由 AI 自主编写的训练框架 ForgeTrain 已投入实际模型预训练。刘知远以「超越、自进化、抵达」总结 2026 年，并预判 2027 年 AI 出现三大转向：从模型能力转向系统生命力、从训练模型转向训练真实世界的智能、从生成答案转向验证事实；智能进化首席科学家李宇轩预测端侧 AI 或在 2028 年实现递归自我改进。",
       "link": "https://www.infoq.cn/article/rWkOEexC2tmBTze1BQKB",
       "source_file": "sources/2026-12-24_刘知远预判 2027 年 AI 三大转向！面壁智能让AI从零写训练框架：端侧 RSI 或在 2028_InfoQ.md",
       "category": "国内",
@@ -119,16 +129,6 @@
       "digest": "智谱正式开放旗舰模型 GLM-5.4 权重，在 Hugging Face 提供 MXFP8 与 BF16 两个版本，支持自行部署、微调和商用。GLM-5.4 于 11 月 23 日发布，参数规模 7540 亿，是智谱首个采用 Loop Transformer 架构的旗舰模型，将底座中间 28 层网络循环运行两遍，把等效计算深度从 78 层提升至 106 层，并通过门控渐进式更新、混合 KV Cache 与稀疏注意力索引复用三项改造支撑 750B 规模下的循环计算；官方称其智能水平可比肩 2 万亿至 3 万亿参数模型。模型已支持 SGLang、vLLM、TokenSpeed 与 Transformers 部署，权重开放数小时内第三方团队 RadixArk 即发布 MXFP4-FP8 量化版，权重体积缩小 45.5% 而 HumanEval 成绩保持 98.78%。文章同时指出 GLM-5.4 在复杂场景存在过度思考、Token 消耗偏高等问题，自适应计算仍是开放课题。",
       "link": "https://mp.weixin.qq.com/s/hdayzUpKolgRpptMDXWcfQ",
       "source_file": "sources/2026-12-24_刚刚，智谱开放GLM-5.4权重，社区量化版光速秒出_量子位.md",
-      "category": "国内",
-      "is_model_related": true
-    },
-    {
-      "date": "2026-12-24",
-      "title": "腾讯：史上性价比最高！Hy4.1 flash开源，实测生成速度暴涨",
-      "source": "智东西",
-      "digest": "腾讯发布并开源新一代多模态模型 Hy4.1 flash，总参数量 2200 亿、激活参数约 120 亿，支持 100 万 Token 上下文，距上一代 Hy4 flash 发布仅一个多月。腾讯称公测反馈显示新模型较上一代提速 25%、总 Token 消耗减少 30% 以上，升级集中在日常办公、前端编程和电脑操作，在 SVG、2D 动画、代码生成图像与视觉设计等任务上表现超过自家旗舰 Hy4。智东西在 WorkBuddy 中实测对照红笔批注修改 PPT，模型准确完成文字修改、柱状图数据联动与完成率重算、表格行序调整且保留交替底色、局部排版对齐；经典鹈鹕骑自行车动画测试用时 3 分 37 秒，短于 Hy4 的 22 分 1 秒，但画面细节相对简约。定价与前代持平，每百万 Token 输入 0.5 元、输出 2 元，命中缓存输入低至 0.02 元，已接入 WorkBuddy、元宝、ima 与企业微信，腾讯计划每两三周迭代一次 Flash 系列。",
-      "link": "https://mp.weixin.qq.com/s/6MPOLaGsitjNiT85-Mgjyg",
-      "source_file": "sources/2026-12-24_腾讯：史上性价比最高！Hy4.1 flash开源，实测生成速度暴涨_智东西.md",
       "category": "国内",
       "is_model_related": true
     },
@@ -149,16 +149,6 @@
       "digest": "文章整理蚂蚁集团高级技术专家苏乐在 AICon 北京站的演讲，回顾 AI Infra 从单机框架、多卡并行、多机分布式到强化学习后训练拼装式系统的四个阶段，并提出训推一体方案。作者指出，7B 模型训练峰值显存即可达约 84GB，推动 Megatron 等框架引入数据并行、张量并行与流水线并行；后训练引入 RL 后，推理生成轨迹进入训练循环，推理访存密集与训练计算密集的特征差异使系统须同时擅长生成与训练。当前用 vLLM 或 SGLang 推理、Megatron 或 FSDP 训练、Ray 调度的拼装方式带来训推引擎割裂、算子与 checkpoint 不一致、每步传输数百 GB 权重等问题。苏乐介绍开源后训练引擎 AReno，让训练与推理共用同一张计算图、同一套算子与同一份参数，逐 token 平均对数概率差异实测为 0，并主张借超节点从 scale out 转向单机 scale up。",
       "link": "https://mp.weixin.qq.com/s/uRBhEGcJCDqoH25daYGi5w",
       "source_file": "sources/2026-12-24_从单机、多机、RL 到拼装：AI Infra 演进四个阶段后，下一代引擎该怎么设计？_InfoQ.md",
-      "category": "国内",
-      "is_model_related": false
-    },
-    {
-      "date": "2026-12-24",
-      "title": "告别文档苦力！智能体接手用例编写，工程师回归实车测试",
-      "source": "量子位",
-      "digest": "文章报道上汽大众联合浪潮信息在企业内网部署 ADAS 测试用例生成 Agent 系统，将智驾测试用例编写从人工数周压缩至几天自动生成加人工审核。此前一个高阶智驾项目动辄数千条需求、上万条用例，工程师平均每小时仅能写五六条，全队需连轴转 4 到 6 周，且需跨界查阅气象国标解释大雨等模糊描述；需求间父子关系与 V 模型下开发需求变更不同步，还容易造成用例返工。团队先梳理智驾测试全链路 6 大阶段、18 个场景，选取输入规范、输出格式固定且可逐条追溯需求的 ADAS 功能测试用例生成作为切口，在元脑企智 EPAI 平台上串联需求拆解、场景定义、用例生成三个智能体，分别负责拆清跨行父子需求、补全道路天气与交通参与者参数并标出未写清条件、按统一模板输出前提条件与操作步骤和预期结果，使工程师回归实车测试。",
-      "link": "https://www.qbitai.com/2026/12/519077.html",
-      "source_file": "sources/2026-12-24_告别文档苦力！智能体接手用例编写，工程师回归实车测试_量子位.md",
       "category": "国内",
       "is_model_related": false
     },
@@ -234,21 +224,21 @@
     },
     {
       "date": "2026-12-24",
-      "title": "re:Invent｜《 2026 · Quick 新发布》",
-      "source": "InfoQ",
-      "digest": "文章为 InfoQ 在 re:Invent 现场对 Amazon Quick 企业级 AI 助手的探展报道，以四关梳理其从演示走进生产的路径。第一关有人用，Quick 将研究、BI 分析与自动化放进同一工作空间，减少员工在多个应用间切换；第二关能合规，内置 50 多个连接器直连 Salesforce、SharePoint、Snowflake、Redshift，并可通过 MCP 接入上千个应用，查询不用于模型训练且沿用既有访问控制；第三关推得开，Spaces 把文件、数据集与 Agent 打包复用，一个团队配置后全公司开箱即用；第四关接得上，Quick Flows 让业务用自然语言搭建流程，Quick Automate 承担跨系统复杂编排，将洞察接续为行动。文章据此提出企业级 AI 工具落地需同时跨过使用、合规、推广与行动衔接四道门槛。",
-      "link": "https://www.infoq.cn/article/zQZpduY2xkpAlXVqxCeO",
-      "source_file": "sources/2026-12-24_re_Invent｜《 2026 · Quick 新发布》_InfoQ.md",
+      "title": "微软将询问 Edge 用户自愿将密码和浏览记录同步到 Copilot",
+      "source": "Solidot",
+      "digest": "报道称微软将于 2027 年 1 月中旬起询问 Edge 用户是否自愿将密码和浏览记录同步到 AI 工具 Copilot。微软表示功能启用后，对已登录账户，所选密码、个人信息、设置和浏览记录将在两个应用之间保持同步，支付信息不在同步范围内，目的在于节省时间与提升体验连续性，例如用户让 Copilot 在亚马逊搜索打折笔记本电脑时无需在 Copilot 浏览窗口再次登录。文章仅涉及产品数据同步范围与用户体验安排，未涉及底层技术实现。",
+      "link": "https://www.solidot.org/story?sid=86245",
+      "source_file": "sources/2026-12-24_微软将询问 Edge 用户自愿将密码和浏览记录同步到 Copilot_Solidot.md",
       "category": "其他",
       "is_model_related": false
     },
     {
       "date": "2026-12-24",
-      "title": "微软将询问 Edge 用户自愿将密码和浏览记录同步到 Copilot",
+      "title": "时区如何影响漏洞响应速度",
       "source": "Solidot",
-      "digest": "报道称微软将于 2027 年 1 月中旬起询问 Edge 用户是否自愿将密码和浏览记录同步到 Windows 11 的 AI 工具 Copilot。微软表示功能启用后，对已登录账户，所选密码、个人信息、设置和浏览记录将在两个应用之间保持同步，支付信息不在同步范围内，目的在于节省时间与提升体验连续性，例如用户让 Copilot 在亚马逊搜索打折笔记本电脑时无需在 Copilot 浏览窗口再次登录。文章仅涉及产品数据同步范围与用户体验安排，未涉及底层技术实现。",
-      "link": "https://www.solidot.org/story?sid=86245",
-      "source_file": "sources/2026-12-24_微软将询问 Edge 用户自愿将密码和浏览记录同步到 Copilot_Solidot.md",
+      "digest": "文章转述 Python 软件基金会安全开发者 Seth Larson 对时区如何影响漏洞响应速度的分析。在 AI 辅助漏洞发现的时代，漏洞从披露到被利用的时间间隔显著缩短，过去数天的利用开发窗口使几小时时区差异并不重要，如今一个时区工作时段披露漏洞，另一时区开发者睡醒后可能已面临利用开始。Larson 分析 2026 年 CVE 数据集发现，位于 UTC+4 到 UTC+8 时区的开发者受到明显的响应时间差异影响，星期几同样关键，周五披露会让部分地区提前进入周末而拉大差距。他建议尽量避免周五、周六披露漏洞，优先选择周一至周四以缩小地区间响应差异，并指出微软选择周二释出例行安全更新有助于减少部分时区之间的响应时差。",
+      "link": "https://www.solidot.org/story?sid=86248",
+      "source_file": "sources/2026-12-24_时区如何影响漏洞响应速度_Solidot.md",
       "category": "其他",
       "is_model_related": false
     },
