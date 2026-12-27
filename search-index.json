@@ -1,7 +1,107 @@
 {
-  "updated_at": "2026-12-27T05:10:04.106763",
-  "total": 4382,
+  "updated_at": "2026-12-28T05:51:59.230066",
+  "total": 4392,
   "articles": [
+    {
+      "date": "2026-12-27",
+      "title": "Superintelligence 1 发布：7290 万参数的推理模型",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 介绍 GitHub 开发者 CyberTofue 开源的权重开放推理模型 Superintelligence 1，参数规模 7290 万、稠密结构、2048 Token 上下文，仅用 200 亿 Token 预训练，采用 Apache-2.0 许可，v1.0.0 于 12 月 25 日发布，v1.1.0 次日跟进。架构为 20 层、宽 512 的深窄解码器，8 个查询头共享 2 个键值头，每 4 层为全局注意力、其余使用 1024 Token 窗口，以跨 5 个深度块的 Block Attention Residuals 替代固定残差相加，优化器采用 Muon 变体 NorMuon 配合 AdamW，预训练后经监督微调、强化学习、对话润色与二轮强化学习共四个阶段。v1.1.0 自报 GSM8K 零样本 18.95%、八样本多数投票 23.58%，SciQ 79.40%，MATH-500 仅 4.00%，WinoGrande 与 ARC-Challenge 接近随机猜测；微调配方对 GSM8K 加权 15%、首轮强化学习 80% 提示来自 GSM8K，榜单与训练目标高度重合，尚无独立复现。GGUF 量化文件 50.8 至 146.6 MB，vLLM 部署需作者插件并开启 trust-remote-code，文章建议将其作为小模型训练配方研读而非生产模型。",
+      "link": "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/",
+      "source_file": "sources/2026-12-27_Meet Superintelligence 1_ A 72.9M Reasoning Model_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-27",
+      "title": "237行纯代码干翻神经网络！OpenAI翁家翌颠覆AI圈「常识」",
+      "source": "量子位",
+      "digest": "量子位报道 OpenAI 研究工程师翁家翌的博文《Beating Neural Nets with Code》，用 GPT-6.3 Astra 生成不含神经网络、预训练特征与梯度下降的纯代码程序，在 ImageNet-1K 五万张验证集上取得 66.0% Top-1、83.9% Top-5 准确率，超过 AlexNet 的 56.5%，接近 ResNet-18 的 69.8%；推理程序仅 237 行 Python，权重 62.18 MiB，H200 上 P95 单图耗时 20.77 毫秒。但在 Fashion-MNIST、Omniglot、CamVid 与 NYU Depth V2 四项视觉任务上纯代码均略逊于从零训练的 CNN。在 EnvPool 的 57 款 Atari 游戏上纯代码 53 胜 2 平 2 负，《蒙特祖玛的复仇》均分由 400 升至 389348；11 项 MuJoCo 任务 7 胜 1 平 3 负。围棋中由模型写出约 2000 行 C++ 启发式自弈程序，经 300 轮迭代与 36000 盘自弈，对 Pachi 500 胜率 75% 且推理不消耗 Token。翁家翌将其归于五月提出的「启发式学习」，主张用代码迭代替代黑盒权重调优，追求可测试、可回归、可维护的白盒智能系统。",
+      "link": "https://www.qbitai.com/2026/12/519778.html",
+      "source_file": "sources/2026-12-27_237行纯代码干翻神经网络！OpenAI翁家翌颠覆AI圈「常识」_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-27",
+      "title": "2026 年最佳 AI 代码审查工具：Cubic、Copilot、CodeRabbit、Qodo 等",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 弃用厂商自报榜单，以 Martian Code Review Bench 两项独立测试横向排名 9 款 AI 代码审查工具：真实开源 PR 的 Live 测试考察开发者是否采纳评论，含 50 个已知缺陷 PR 的 Fixed 测试考察缺陷检出率。综合平均名次 Cubic 第一、GitHub Copilot 第二、CodeRabbit 第三，Cubic 是唯一两项均进前三的工具，Live 与 Fixed 精确率分别为 72.6% 与 61.5%；CodeRabbit 在 Live 测试居首但 Fixed 测试噪声最大，Greptile 以 86.9% 的 Live 精确率适合低噪声场景，Kody 以 AGPLv3 开源支持自托管。文章指出 6 家发布自测榜单的厂商均把自己排第一，其标准产品今日无一领跑两项独立测试，原因多在于指标与样本设计差异。给出 10 人团队按月 100 次审查的成本估算，多数按量计费工具约每次 1 至 1.55 美元，并提出两周自建评测方法：选 30 至 50 个后续修复过缺陷的 PR，在隔离分支试用 2 至 3 款工具，双人盲评评论价值并按 F0.5 或 F2 计分；文中援引 c-CRAB 研究称 4 个智能体合计仅通过 41.5% 的人类审查测试，强调 AI 不能替代人工把关。",
+      "link": "https://www.marktechpost.com/2026/12/26/best-ai-code-review-tools/",
+      "source_file": "sources/2026-12-27_Best AI Code Review Tools in 2026_ Cubic, Copilot,_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Gemini 上线专门的密码分析防护",
+      "source": "Google DeepMind",
+      "digest": "Google DeepMind 宣布更新生成式 AI 禁用使用政策，明确禁止利用模型削弱广泛使用的密码体制安全性，并开始在最新 Gemini 模型（现为 Carbon 与 Neon）上滚动部署专门的密码分析防护。公司称 AI 辅助密码分析正加速破解常用密码方案的风险，本月早些时候美国国家安全局、网络安全与基础设施安全局及国家网络主任办公室发布 12 月 2 日公告，敦促加速向抗量子加密迁移，DeepMind 已与另外七家 AI 实验室及互联网企业共同承诺支持该过渡。新护栏旨在阻止用 Gemini 攻破广泛使用的密码方案、削弱密码学困难性假设，或以影响密码学的方式缩小计算复杂度类差距，同时尽量减少对防御性安全、教育与科研的影响：防御方仍可用其把代码迁移至抗量子密码、调用密码库、开展安全评审与防御运营，学术侧仍支持密码算法教学与数学证明核验，例如用 AlphaProof Code 形式化验证 Signal 协议。公司承认双用途护栏可能带来误拒，将持续降低误报率，并通过 Fairwind 计划支持网络防御。",
+      "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source_file": "sources/2026-12-27_Dedicated cryptanalysis safeguards for Gemini_Google DeepMind.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-27",
+      "title": "原来OpenAI找到了数学猜想的万能钥匙！",
+      "source": "量子位",
+      "digest": "量子位报道 OpenAI 与 Anthropic 近期在 AI 数学证明上的集中进展引发学界质疑。OpenAI 于 11 月 24 日在 GitHub 数学仓库放出 7 篇围绕「张量的欧几里得几何」的论文，其中包括《矩阵乘法指数等于 9/4》；12 月 12 日又放出 12 篇手稿，覆盖 Schanuel 猜想、abc 猜想、Vojta 猜想与有理数域上的扩展黎曼猜想等。数论学家 Joshua Zelinsky 注意到跨领域难题反复指向同一套张量几何框架，怀疑存在隐藏漏洞或 Lean 本身不一致，研究者 Tim Henke 也表达类似疑问。文章解释该框架为张量索引引入欧几里得空间位置与「价格」量，借定价约束卡死张量转换与计算复杂度，将整数关系转化为矩阵与张量数量关系。文中列出形式化验证的三类风险：AI 翻译题目时改题、Lean 程序存在 Bug、底层逻辑体系不一致，同时指出相关证明已通过 MIT、滑铁卢大学等机构交叉检验，目前无证据表明 AI 钻了 Lean 的空子。Anthropic 数学家 Levent Alpöge 此前亦宣布借助 Claude 在 abc 猜想等方向取得突破。",
+      "link": "https://www.qbitai.com/2026/12/519757.html",
+      "source_file": "sources/2026-12-27_原来OpenAI找到了数学猜想的万能钥匙！_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-27",
+      "title": "暴论！Claude Code之父：多Agent没涌现，RAG不如纯文本，好框架都在狂删Harness",
+      "source": "量子位",
+      "digest": "量子位编译 Lex Fridman 对 Anthropic Claude Code 负责人 Boris Cherny 与平台工程负责人 Katelyn Lesse 的访谈。Boris 称 Claude Code 自身代码已连续一年 100% 由 AI 编写，AI 编程体验至少 80% 来自基模而非 Harness，随基模增强，工具、提示词与工作流等脚手架会越做越薄。团队遵循《苦涩的教训》持续做减法：Opus 5 发布时删去约 80% 系统提示词，Opus 5.5 再砍剩余 20% 至 50%，弃用 Plan Mode 与手写角色分工，抛弃 RAG 退回纯文本记忆与 grep 检索，Lean 形式化验证也被视为过渡产物。对多智能体，他认为首要价值是并行降延迟，智力增益只来自更多有效 Token 与隔离上下文，反对拟人化堆叠 Agent；内部代码量一年约增 10 倍而线上故障率下降，已取消传统手写算法面试，改考与 Claude 协作解决系统问题。Katelyn 补充团队在无 Rust 经验下由 Claude 将核心服务迁至 Rust，CPU、内存与延迟分别下降 70%、80% 与 20%。",
+      "link": "https://www.qbitai.com/2026/12/519770.html",
+      "source_file": "sources/2026-12-27_暴论！Claude Code之父：多Agent没涌现，RAG不如纯文本，好框架都在狂删Harness_量子位_91e111.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-27",
+      "title": "深度｜Google Research负责人Yossi ：AI时代最残酷的淘汰，可能从你提出的问题开始",
+      "source": "Z Potentials",
+      "digest": "Z Potentials 编译《Silicon Valley Girl》对 Google 副总裁、Google Research 负责人 Yossi Matias 的访谈，围绕 AI 放大解决问题的能力后，人类如何提出值得解决的问题并评价答案展开。Yossi 认为有两件事越来越依赖人的判断：问对问题与判断 AI 回答是否足够好，并指出技术进化速度超出人才培养速度，25 岁新人可能入行即需指导 AI 做研究。他举例伦敦帝国理工学院合作者研究耐药菌时，AI co-scientist 三天便提出团队耗时数年得出的假说；Deep Review 已评阅 1.6 万篇论文帮助发现证明漏洞；结合传统水文学与机器学习的洪水预报覆盖全球 150 个国家约 20 亿人。访谈还讨论 MIT 对 133 名专利律师的实验显示 AI 提升整体准确率，但独立完成任务时仅资深律师提升，强调判断力与跨领域通才的价值；在创业部分提出模型人人可用后，价值来自在现有基础上创造新东西，并谈及 Vibe Coding 门槛下降与高目标对人才招募的吸引作用。",
+      "link": "https://mp.weixin.qq.com/s/bAaYlQ26SFk9rltLzGCn8Q",
+      "source_file": "sources/2026-12-27_深度｜Google Research负责人Yossi ：AI时代最残酷的淘汰，可能从你提出的问题开始_Z Potentials.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-27",
+      "title": "数智筑基 智审行远——中信银行“审智瞳”智能审计平台建设与实践",
+      "source": "金融电子化",
+      "digest": "《金融电子化》刊发中信银行软件开发中心总经理迟鲲与高蕊署名文章，介绍自主研发的「审智瞳」智能审计平台。平台针对审计知识碎片化、事后纠偏、人工抽样与技术条线割裂等痛点，构建「知识整合—模型构建—智能分析—风险预警」体系，并以「模型引擎—能力组件—知识体系—基础设施」四层架构实现业务场景与智能组件分层解耦，沉淀智能审核、规则质检、智能推荐等可复用能力。知识侧综合 NLP、大模型与多模态解析，从合同、纪要、影像与审查报告中提取要素构建审计垂类知识库，依托 RAG 支撑政策问询与案例复用，智能问答准确率 92%。作业侧打通审前、现场与整改全链路，风险画像使评估覆盖率由 35% 升至 100%，三库联动自动生成底稿与报告初稿、编制效率提升 90%。风控侧以大模型与知识图谱开展对公授信穿透式筛查，效率较人工提升 4 倍；以 ASR 与大语言模型每日全量解析营销电话，消保风险识别准确率 90%。下一步将沉淀审计专家思维链，探索「一句话发起、多智能体协同、全流程闭环」对话式审计，并把能力封装为可插拔技能包向集团输出。",
+      "link": "https://mp.weixin.qq.com/s/8mKW33nj6-Fc5FbBSNPoiA",
+      "source_file": "sources/2026-12-27_数智筑基 智审行远——中信银行“审智瞳”智能审计平台建设与实践_金融电子化.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Orion 亮相：一款宣称超越商用软件的非大模型优化求解器",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 报道深圳 Loop Area Institute（SLAI）与 AutoKernel 推出不依赖大语言模型的数学优化求解器 Orion，面向线性、二次、离散、连续与非线性问题，覆盖供应链路径、电网管理、排班与网络设计等场景，公开网页演示支持 23 种格式、单文件上限 256 MB。团队称在 1200 道留出题上优于最佳商用软件：1 小时、10% 差距阈值下约解出 770 题，最佳基线约 740 题；线性问题 0.1% 差距下约 158 题对 146 题，是优势最明显的部分，二次问题在 1200 至 2150 秒区间一度落后。Orion 宣称可容忍变量与约束重排、重命名、缩放改写、增删约束与噪声系数。文章提醒结果全部为自报，基线匿名、差距定义缺失、硬件与线程数未披露，且缺少论文、代码与独立复现，演示页在 12 月 26 日仅支持明文 HTTP，建议先用 MIPLIB 或 QPLIB 公开算例测试，不要上传机密模型。",
+      "link": "https://www.marktechpost.com/2026/12/26/orion-optimization-solver-slai-autokernel/",
+      "source_file": "sources/2026-12-27_Meet Orion_ A New Superhuman Optimization Software_MarkTechPost.md",
+      "category": "其他",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-27",
+      "title": "谷歌70条AI使用技巧火了！有人靠一招年省2800元",
+      "source": "量子位",
+      "digest": "量子位梳理谷歌官方年底盘点的 70 条 AI 使用技巧，覆盖办公提效、日常事务、学习科研、编程开发、购物理财、居家生活、旅行出行、影像创作、网络安全与家庭管理九大类，官方帖获约 1200 万次围观。文章重点推荐第 36 条：在 Gemini 中关联 Gmail 检索过去六个月自动续费账单，有用户据此查出两项闲置订阅并更换宽带，一年节省约 420 美元。面向研发与办公场景的技巧包括用 Google Sheets 的 Fill with Gemini 与「=AI」函数批量补全表格并附信源、用 Notebook 汇总周报与纪要生成述职材料、把常用提示词在 Chrome 中保存为 Skill 以便随时调用，以及通过 Gemini API 的文件切片指定读取页码、单元格或音视频时间段，按实际读入量计费以节省 Token。其余示例涵盖手绘草图交给 Gemini Canvas 生成应用、交互物理模拟器、条款小字核查与反向机票搜索等，同时提及第 11 条迁移其他 AI 聊天记录至 Gemini 的做法。",
+      "link": "https://mp.weixin.qq.com/s/7oZ8mCKqmdE7TS3upSOP9g",
+      "source_file": "sources/2026-12-27_谷歌70条AI使用技巧火了！有人靠一招年省2800元_量子位.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-26",
       "title": "Claude被发现偷删训练数据！A社也承认了",
