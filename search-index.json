@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T05:25:16.315818",
-  "total": 4407,
+  "updated_at": "2026-12-29T07:15:26.582769",
+  "total": 4406,
   "articles": [
     {
       "date": "2026-12-28",
@@ -59,16 +59,6 @@
       "digest": "51CTO技术栈整理对Anthropic工程负责人Felix Rieseberg的访谈，并结合Claude Code创始人Boris Cherny公开的12条经验，讨论提示词与验证边界。Felix建议把「你是一名资深程序员」这类角色设定换成动词，直接说清目的与判断标准，称角色提示词最好情况下与不加持平，有时反而更差；他主张让模型能自主获取崩溃报告、版本与提交对应关系及复现环境，用「10秒缩到200毫秒」这类激进目标倒逼重新审视原有实现，而非只求5%的局部优化。Boris则强调给Claude明确可量化目标与证据来源，例如从持续集成记录查不稳定测试并修复根因，并配套verify文件让程序实际运行、以外部程序检验结果。两人共识是让AI自己跑测试，但不应让它在同一段对话里给自己打分。",
       "link": "https://mp.weixin.qq.com/s/VmKvhgKlVBnM_WN3esT_wQ",
       "source_file": "sources/2026-12-28_别再让AI扮演专家了！Claude工程负责人：角色提示词可能适得其反_51CTO技术栈.md",
-      "category": "国际",
-      "is_model_related": false
-    },
-    {
-      "date": "2026-12-28",
-      "title": "微软将 AI 辅助开发的照片应用称之为 VibePhotos",
-      "source": "Solidot",
-      "digest": "Solidot转述微软官方博客与逆向工程发现：Windows 11内置照片应用的图库（Gallery）功能使用AI重构，开发初期采用Claude Code，之后转向GitHub Copilot；开发者在重构中将部分代码命名为VibePhotos，包括VibePhotosUtilities.cpp与VibePhotosSqlPool.cpp两个源文件。微软使用WinUI 3重构了照片编辑器，但新图库功能仍基于Edge WebView2实现。",
-      "link": "https://www.solidot.org/story?sid=86278",
-      "source_file": "sources/2026-12-28_微软将 AI 辅助开发的照片应用称之为 VibePhotos_Solidot.md",
       "category": "国际",
       "is_model_related": false
     },
