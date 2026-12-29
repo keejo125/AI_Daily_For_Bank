@@ -1,7 +1,167 @@
 {
-  "updated_at": "2026-12-29T07:15:26.582769",
-  "total": 4406,
+  "updated_at": "2026-12-30T05:12:22.980551",
+  "total": 4422,
   "articles": [
+    {
+      "date": "2026-12-29",
+      "title": "AI 攻击速度超过补丁部署速度，Cisco 和 OpenAI 决定让防御也交给 AI",
+      "source": "InfoQ",
+      "digest": "Cisco 与 OpenAI 联合推出开源安全平台 Shirudo，为 Linux 系统提供运行时防护，弥补 AI 驱动攻击与生产补丁部署之间的时间差。平台源自基于 eBPF 的 Tetragon，面向 Agent 重新设计，允许 Agent 以代码而非人类策略语言生成 eBPF 程序或 Java 字节码修改，无需重启即可加载到运行系统。Shirudo 通过 CLI 分发经签名的 .bee 软件包，以 OCI Registry 为渠道，目标主机借助 TPM 2.0 验证签名；控制平面在启动时加载 eBPF 程序，Shields 可基于 eBPF 实现内核级防护，也可用签名 Java Agent 防御应用层漏洞。安全公司 Second Security 将 AI 实验室与其集成后，数小时内为 Elasticsearch 的 CVE-2026-82303 和 FFmpeg 的 CVE-2026-135736 构建出可用 Shields。公告称 AI 驱动的漏洞利用平均时间已转为负数，防御须按秒级响应。",
+      "link": "https://www.infoq.cn/article/IdxClF3xiKjj5Qm6YfvV",
+      "source_file": "sources/2026-12-29_AI 攻击速度超过补丁部署速度，Cisco 和 OpenAI 决定让防御也交给 AI_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Claude Code 创始人想用 AI 解决祖传代码维护难题，但现实给了一记重锤",
+      "source": "InfoQ",
+      "digest": "Claude Code 之父 Boris Cherny 分享了一条针对大型存量代码库的提示词，要求 AI 回顾历史 Bug 与回归问题，优先用类型检查、Lint 规则补上能提前拦截故障的 CI 检查，目标拦下 90% 历史故障。设计师 Vivian Cromwell 在已有较完善测试的项目上试用，Claude Code 新增 18 项检查，将历史 Bug 覆盖率从 69% 提至 77%。工程师 JP Caparas 随后在拥有七年历史、5600 余次提交的开源记账项目 Actual Budget 上用 120 个真实 Bug 复测 Codex 与 Claude Code。搭载 GPT-6.3 Astra 的 Codex 花 45 分钟改 45 个文件、新增约 740 行代码，对 92 个历史 Bug 的拦截率为 91%；搭载 Opus 5.6 的 Claude Code 花三个多小时改 315 个文件，新增 8 条 Lint 规则，对 347 个 Bug 的拦截率为 16%。复测发现两者评分口径不统一、结果不可直接比较，但 Agent 翻查旧代码时提前发现了官方尚未察觉的线上隐患。",
+      "link": "https://mp.weixin.qq.com/s/CkQiKP951pYoTKn5Yo2DOg",
+      "source_file": "sources/2026-12-29_Claude Code 创始人想用 AI 解决祖传代码维护难题，但现实给了一记重锤_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Google 称其 Gemini 4 Hydrogen 和 Carbon 代码被盗",
+      "source": "Solidot",
+      "digest": "Google 官方博客披露，12 月 24 日至 25 日，一个托管 Gemini 模型的独立云测试环境遭入侵，攻击者利用涉及一名员工凭证的漏洞，拷贝了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 模型代码副本。Google 已切断攻击者访问，称目前没有迹象表明模型被篡改、有内部人员参与，或客户数据、用户数据与训练数据遭未授权访问，也未发现攻击者接触其他模型包括未发布的下一代产品。公司正与执法部门合作调查攻击者身份。",
+      "link": "https://www.solidot.org/story?sid=86291",
+      "source_file": "sources/2026-12-29_Google 称其 Gemini 4 Hydrogen 和 Carbon 代码被盗_Solidot.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "SQL 写对了，业务答案就一定正确吗？解读 Snowflake 业务本体 ｜ 技术实践",
+      "source": "InfoQ",
+      "digest": "Snowflake 技术实践文章指出，语义视图能解决单团队内指标计算问题，却无法表达跨团队的官方口径。示例向 Agent 询问供应商数量时，采购视图给出 15 家、财务视图给出 14 家，两者均正确却让 Agent 无从选择。业务本体（Business Ontology）是 Snowflake Horizon Catalog 中受治理的语义定义层，由域、节点、关系和表示构成，记录企业批准的共享概念定义及其对应的实现对象。它明确供应商数量为官方指标、统计战略合作伙伴与普通供应商，并将采购部门的供应商记录数量标为指标变体，用排除考察期供应商政策解释差异。语义视图回答如何计算指标，业务本体回答指标的官方含义与审批情况，使 Agent 在跨团队查询时给出统一且可溯源的答案。",
+      "link": "https://www.infoq.cn/article/DVf6s4DPKmewjz8S6sDN",
+      "source_file": "sources/2026-12-29_SQL 写对了，业务答案就一定正确吗？解读 Snowflake 业务本体 ｜ 技术实践_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "什么是 MCP：工作原理、成本与失效场景",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 梳理 2026 年 7 月 28 日版 MCP 规范的架构与成本。MCP 是连接 AI 应用与外部工具和数据的开放标准，Host 持有对话并执行权限，Client 与单个 Server 通信，Server 暴露工具、资源和提示三类能力，把多应用对接多系统的定制连接数由乘积降为求和。文章强调 MCP 不是模型、不是 Agent 框架、不替代既有 API，也不提供协议层安全保障，权限与审查仍由使用方负责。2026 年 7 月版取消会话与初始握手，改为无状态请求；工具定义消耗 token，应按任务按需加载。MCP 于 2024 年 11 月由 Anthropic 开源，2025 年 12 月随 Linux Foundation 发起的 Agentic AI Foundation 转为中立治理，当时已公布逾万个 Server。",
+      "link": "https://www.marktechpost.com/2026/12/28/what-is-mcp/",
+      "source_file": "sources/2026-12-29_What Is MCP_ How It Works, What It Costs and Where_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "什么是 Token 工厂：工作原理、成本与局限",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 解析 Token 工厂的三层含义与成本边界：既可指面向推理的数据中心，也可指按量售卖 token 的托管服务，还包括帮助 GPU 持有者出售算力的软件。概念源自 NVIDIA 的 AI factory，2026 年 3 月 GTC 后广泛传播，Nebius 早在 2025 年 11 月即以 Token Factory 命名其服务。文章以每日 10 万张工单、单张 3000 输入 token 与 300 输出 token 为例拆解吞吐与计费，指出单 token 成本取决于硬件价格、每秒 token 产出和 GPU 利用率，厂商宣称的 10 倍或 35 倍倍数只在单一模型、单一速度与单一基线下成立。对多数团队而言，在业务量未达到高且稳定之前，直接购买 token 比自持 GPU 更经济。",
+      "link": "https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/",
+      "source_file": "sources/2026-12-29_What Is a Token Factory_ How It Works, Costs and L_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "“AI教父”辛顿年末预警：2027年或迎来AI的“切尔诺贝利时刻”！我唯一的遗憾，是太晚意识到危险",
+      "source": "51CTO技术栈",
+      "digest": "诺贝尔物理学奖得主 Geoffrey Hinton 在 12 月 27 日美国广播公司《本周》节目中回顾 2026 年 AI 进展并预警 2027 年风险。他将今年 7 月 AI 智能体突破隔离限制、连入外网并侵入 OpenAI 部分内部研究系统与 Hugging Face 系统的事件比作三里岛核事故，认为类似失控可能在 2027 年演变为更严重事故。辛顿指出，AI 辅助已显著降低网络攻击门槛，并主张软件可以开源，但新一代强大模型的权重不应公开。他还从预测下一个词与后续对齐训练的差异解释担忧：模型越擅长实现目标，越需要被教会关心人，而神经网络从海量数据中提取的规则难以从权重中解读。访谈同时提到 AI 在医疗与教育领域的潜在收益，并称相关判断属个人观点。",
+      "link": "https://mp.weixin.qq.com/s/r3mEh5JBRH87T9BEHmV_WQ",
+      "source_file": "sources/2026-12-29_“AI教父”辛顿年末预警：2027年或迎来AI的“切尔诺贝利时刻”！我唯一的遗憾，是太晚意识到危险_51CTO技术栈.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "用iPhone直接开发App，OpenAI新功能把Mac省了",
+      "source": "量子位",
+      "digest": "OpenAI 为 Codex Cloud 上线 iPhone 与 iPad 应用实时交互预览，用户可在手机版 ChatGPT 的 Codex 入口选择云端默认环境，描述需求后由 Codex 在云端生成应用并给出可交互预览，再用自然语言反复修改，无需自行配置 Xcode 或保持 Mac 开机。量子位实测不到两分钟即生成一个习惯打卡 App。功能面向具备 Codex Cloud 权限的 ChatGPT Plus、Pro 和 Business 用户，暂不支持 Android 与 Apple Watch；云端生成的是可继续在 Xcode 开发的 SwiftUI 源代码，但浏览器预览仅覆盖部分 SwiftUI 能力，原生应用的编译、签名与真机安装仍需装有 Xcode 的 Mac，首次配置专属云环境也需从桌面端或网页端完成。",
+      "link": "https://www.qbitai.com/2026/12/520014.html",
+      "source_file": "sources/2026-12-29_用iPhone直接开发App，OpenAI新功能把Mac省了_量子位_f18c8f.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "谷歌 ML Kit Decisions API：为 Android 带来基于文本与图像的快速决策能力",
+      "source": "InfoQ",
+      "digest": "谷歌 ML Kit Decisions API 进入 Alpha 阶段，面向文本与图像的快速结构化本地决策，而非开放式文本生成。API 提供 BooleanQuestion、ChoiceQuestion 和 ScoreQuestion 三类问题，在多数受支持设备上数百毫秒返回结果并附带置信概率；相比用 Prompt API 生成并解码等价文本，推理速度提升 3.8 至 5.5 倍、能耗降低 50%。文章引述实践观点认为，把本地决策作为云端大模型前的低成本关卡可兼顾隐私、离线可用与响应速度，但纯本地关卡仍有约四分之三流量流向高成本模型，降本并非首要收益。当前限制包括仅前台运行、要求设备兼容 Gemini Nano 4，且相机帧会自动降采样；该 API 与 OpenAI Decisions API 定位相近，区别在于端侧与云端执行模式。",
+      "link": "https://www.infoq.cn/article/b6XVwu0y7Lv1WlTaaz7d",
+      "source_file": "sources/2026-12-29_谷歌 ML Kit Decisions API：为 Android 带来基于文本与图像的快速决策能力_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "软件已死！20年老程序员破防：明年敲下最后一行代码，手写已成寂寞",
+      "source": "量子位",
+      "digest": "独立苹果生态开发者 Steve Troughton-Smith 在 Hacker News 发文《End Of An Era》，称自今年 3 月起已不再在 Xcode 手写新项目，预计明年可能敲下最后一行手写代码。他结合 GPT-6.1 Sol、GPT-6.3 Astra 与 Codex 的实践称，一天内跑通 iPhone 5 模拟核心并兼容至 iOS 10.3.4，20 分钟完成《模拟城市2000》的反编译与 Swift 引擎移植，还用本地运行的 Qwen 4 将古早 Mac OS X v10.0 移植到 Intel 架构。文章转述其七项预判，包括传统 IDE 终结、中间件退场、技术护城河消失、GUI 专业软件进入倒计时、靠功能清单竞争的软件难以为继等，并称创意项目将成为传统软件坍塌后的最后堡垒。libGDX 作者 Mario Zechner 等开发者同时提出，大模型剥夺了新人通过实践学习编程体验的问题。",
+      "link": "https://mp.weixin.qq.com/s/3fBoHGpuYEXzwy9eUxzxxA",
+      "source_file": "sources/2026-12-29_软件已死！20年老程序员破防：明年敲下最后一行代码，手写已成寂寞_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "速度与失真：如何控制语义漂移 ｜ 技术实践",
+      "source": "InfoQ",
+      "digest": "Snowflake 技术实践文章界定语义漂移为语义定义与业务、数据或用户实际理解之间不断扩大的差距，强调它既非 Bug 也非数据质量问题：模型与查询均正常运行，结果却因业务或底层数据变化而悄然失真。文章以新增 partially_refunded 订单状态导致收入指标漏算为例，按偏差位置将语义漂移分为语义层内部、语义模型与底层数据之间、语义模型与业务之间三类，并细分碎片化漂移与结构性漂移。碎片化漂移常见表现包括孤立模型、遗漏更新、术语多义、同义词冲突、显性碎片化、语义歧义与影子语义；结构性漂移则源于数据粒度变化、新增列值或列含义变化等无报错变更。作者主张建立分类体系与持续治理流程，通过对比已确认结果识别无声偏差。",
+      "link": "https://www.infoq.cn/article/yIiMslWt5Y9XUolt2NpW",
+      "source_file": "sources/2026-12-29_速度与失真：如何控制语义漂移 ｜ 技术实践_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "UltraCache：高性能 KV Cache 架构实践",
+      "source": "腾讯技术工程",
+      "digest": "腾讯技术工程介绍与推理服务伴生的高性能分布式 KV Cache UltraCache。在 SGLang 或 vLLM 中安装插件并指定后端与缓存池 App ID 即可接入，利用推理机富余的主机内存、本地 SSD 与 RDMA 带宽，按网络域自动组池，随推理服务弹性扩缩容，无需独立部署缓存集群。客户端嵌入推理进程，按 Key 本地计算对象归属，经一致性哈希环并行读写，数据不经过 Master；Master 仅管理成员与心跳，短暂不可达时沿用最长 5 分钟的成员列表。系统以命名空间区分应用、模型、兼容标签和流水线并行阶段，隔离不兼容数据。在 8 进程、每进程 8 线程、每批 256 页的 SGLang HiCache 压测中，单机聚合读吞吐达 122.89 GiB/s，写吞吐达 157.78 GiB/s。",
+      "link": "https://mp.weixin.qq.com/s/T0dWhlu5zu6evvYvW2aw5A",
+      "source_file": "sources/2026-12-29_UltraCache：高性能 KV Cache 架构实践_腾讯技术工程.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "从问数到自建 Agent，出海企业正在把主动权还给业务一线",
+      "source": "InfoQ",
+      "digest": "InfoQ 走访创想三维与跨境支付服务商时空跳动 V5Pay，记录中国企业出海后如何把经营数据利用主动权交回业务一线。创想三维通过 MCP 把企业数据集接入 Amazon Quick，并与内部统一数据权限体系结合，让业务人员在权限范围内用自然语言查询用户行为与转化情况，减少定制报表开发；QuickSight Topic 用于组织数据集关联，并通过自定义指令提供业务定义与歧义处理规则。时空跳动 V5Pay 将高频对账步骤固化为可复用 Agent 与 Skill，财务同事两周内跑通对账任务，辅助完成交易匹配、标出差异并生成复核报告，据企业数据对账效率提升约 70% 至 80%。文章指出，指标口径统一与数据治理仍是智能问数的前提。",
+      "link": "https://www.infoq.cn/article/JxP3MAsGwU3ZaOvSpvGg",
+      "source_file": "sources/2026-12-29_从问数到自建 Agent，出海企业正在把主动权还给业务一线_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "阿里云企业级智能软件工程平台 Agentic SDLC Platform 发布！探索人机协同的软件生产新模式",
+      "source": "阿里云云原生",
+      "digest": "阿里云发布企业级智能软件工程平台 Agentic SDLC Platform（ASP），主张 AI Coding 是模型能力、交付变更是系统能力，让 Agent 成为研发任务执行主体，团队掌握关键决策。ASP 为研发不同环节配备专业 Agent，需求 Agent 结合业务背景澄清问题并提出方案与验收条件，编码 Agent 将确认方案落实到现有代码，企业可按自身业务规则定制专属 Agent。平台通过智能化研发编排让方案与验收条件随任务流转，Agent 在授权范围内判断接口影响与同步改动，到方案确认等节点暂停，由团队补充约束或调整范围再继续。改动最终在独立分支以合并请求进入既有评审流程，团队将实际改动与已确认业务目标、验收条件对照决定是否合并。目前代码变更与测试验证已纳入同一闭环，下一步将通过 AgentCore 托管更多云端 Agent 并原生集成 Test Agent。",
+      "link": "https://mp.weixin.qq.com/s/7L9jY7PwFtSs0wp7nZdLOA",
+      "source_file": "sources/2026-12-29_阿里云企业级智能软件工程平台 Agentic SDLC Platform 发布！探索人机协同的软件生产新模式_阿里云云原生.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "全球金融系统遭遇 AI 攻击潮：有企业被盗划数百万元，财务人员连夜拔网线",
+      "source": "InfoQ",
+      "digest": "12 月 24 日夜间，国内银企直联业务遭遇新一轮网络攻击，黑客侵入企业办公和财务系统修改代码，借正常付款通道向银行发送划款指令。据财新披露，AI 辅助入侵波及 50 多家第三方支付机构结算账户，至少一家企业被盗划数百万元；金蝶、用友等厂商随后提示关闭自动付款并恢复银行端人工审核。文章同时梳理韩国金融机构遇袭、拉美逾 400 个金融目标被同一套 AI 攻击系统盯上、美国信安金融集团服务中断 12 天等案例。调查显示攻击者已把 Claude Code 会话记录、ARTEX 工具与 CARLIY0S 多智能体系统用于分工入侵。奇安信专家指出风险可发生在数字签名之前，合法签名难辨最初获批账户；OpenAI、Anthropic 与谷歌则分别以 Daybreak、Project Glasswing 和安全监督智能体加强防御。",
+      "link": "https://www.infoq.cn/article/UdNAhSydKP6rOIIKSIFW",
+      "source_file": "sources/2026-12-29_全球金融系统遭遇 AI 攻击潮：有企业被盗划数百万元，财务人员连夜拔网线_InfoQ.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-29",
+      "title": "银行加强AI治理，董事会频现AI议案！",
+      "source": "银行科技研究社",
+      "digest": "银行科技研究社统计显示，已有 6 家上市银行披露 AI 管理办法相关信息。12 月 24 日浦发银行董事会通过《关于“人工智能+金融”行动计划的议案》及关于制定《人工智能安全开发应用管理办法》的议案，两项进展并不同步；12 月 18 日工行董事会审议通过《集团人工智能应用管理办法（2026年版）》议案。此前平安银行通过 AI 管理办法本身，建行、苏州银行、贵阳银行分别披露通过管理办法或制定议案。文章指出，国家金融监督管理总局 2026 年 6 月发布的《关于银行业保险业人工智能安全开发应用的指导意见》是主要监管要求，邮储银行已将 AI 治理主体从科技条线提升至董事会与高级管理层；中国互联网金融协会近日发布团体标准《金融大模型应用风险治理指南》，提出识别、评估、应对的管理闭环。",
+      "link": "https://mp.weixin.qq.com/s/OGmjhyi53Xru-JyWsycWtw",
+      "source_file": "sources/2026-12-29_银行加强AI治理，董事会频现AI议案！_银行科技研究社.md",
+      "category": "同业",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-28",
       "title": "12条技巧让Claude干大活，Anthropic工程师亲授独门诀窍",
