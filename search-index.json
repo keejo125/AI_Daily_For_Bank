@@ -1,7 +1,187 @@
 {
-  "updated_at": "2026-12-31T05:12:34.402062",
-  "total": 4431,
+  "updated_at": "2027-01-01T05:08:03.364573",
+  "total": 4449,
   "articles": [
+    {
+      "date": "2026-12-31",
+      "title": "微软只开源权重，Tiiny连训练流水线也公开：4B编程Agent再现突破",
+      "source": "InfoQ",
+      "digest": "InfoQ报道，Tiiny发布开源编程Agent模型OpenFrogNano-4B，基于Qwen3.5-4构建、40亿参数，复现并扩展微软FrogNano-4B研究成果，公开完整训练流程、合成任务数据集与评估工具。在SWE-bench Verified上，基础模型Qwen3.5-4成绩40.73%，OpenFrogNano-4B的avg@3达61.33%，SWE-bench Pro V2取得51.61%的avg@3，表现与微软FrogNano-4B相当；微软发布时仅提供权重，难以复现和扩展，而Tiiny以Apache-2.0许可证开放各阶段检查点、用于Loop RL的794个任务数据集及OpenFrogNano-RL、TaskPilot、Hermes等代码库。团队将任务生成、在线难度校准与强化学习优化结合，使演进中的策略同时作为学习者与生成筛选下一轮任务的实时信号。YouTube Bench Tested AI频道评测中，社区bartowski提供的Q4_K_M GGUF版本在仅用CPU、16GB内存的云虚拟机上获25分中的23分，超过Phi-4 Mini的19分，评测建议关闭思考模式。完整技术栈由TaskPilot生成校准仓库级任务、改造自MOLT-RL的OpenFrogNano-RL执行异步强化学习、改编自Hermes Agent的运行时在容器中执行多轮任务构成。Reddit讨论中，开发者就小模型适合的精简Harness展开分歧，有人推荐Pi以节省初始提示词开销，也有人建议改用更轻量且内置MCP与Skills支持的Mistral Vibe。",
+      "link": "https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg",
+      "source_file": "sources/2026-12-31_微软只开源权重，Tiiny 连训练流水线也公开了：4B 编程 Agent 再现突破_InfoQ.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-31",
+      "title": "15款主流智能体运行框架横评：同一模型，不同账单",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost依据Runta与Baseten发布的FrontierHarness Eval v1.1评测，对15款智能体运行框架作横向比较。该测试覆盖5款开源模型、62个终端任务、27280次运行，按单任务解决成本、权限默认安全度、模型选择自由度、开源许可与初始提示词大小加权打分。Codex CLI以90.0分居首，单任务解决成本0.94美元、通过率61.1%，默认提供沙箱；DeepSeek Harness与mini-SWE-agent分列二三位。15款中12款开源，Claude Code、Copilot CLI与Antigravity CLI为闭源。跨5款模型时最贵框架成本为最便宜的1.7倍，固定单一模型后差距扩大至4.1倍，其中DeepSeek-V4.1-Flash下Pi与Cline CLI相差4.1倍。文章指出初始提示词长短与账单关联很弱，真正推高成本的是执行步数；权限默认设置影响显著，Pi成本排名第二却因权限得零分降至第九。以每月解决1000个任务估算，Codex CLI约需937美元，Claude Code约1550美元，Antigravity CLI约1630美元，均为模型支出。作者同时提醒权重设定属主观判断，在五项等权方案中mini-SWE-agent列第一、Codex CLI列第三，且没有任何框架在所有模型上全面占优。",
+      "link": "https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/",
+      "source_file": "sources/2026-12-31_15 Best Agent Harnesses Compared_ Same Model, Diff_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "2027年AI展望：从2020到2026的演进与预测",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost以2020至2026年七年间的关键发布为线索，回顾AI从补全句子到独立完成数小时软件任务的演进，并梳理对2027年的预测。文章以网购结账故障为例，展示人的角色从2020年输入文字、2021年粘贴代码、2023年粘贴修复，逐步转为2026年定位问题、修复并测试后请求批准；对应节点包括GPT-3的少样本学习、InstructGPT与思维链提示、ChatGPT、o1与MCP、DeepSeek-R1与Claude Code，以及2026年可连续自主工作数小时的Claude 5、Kimi K3、GPT-6、Gemini 4。作者称当前最好的公开模型约可承担40个人工小时的工作、用时减半，并预计2027年任务时长从小时级延伸至天级、结果价格继续下降、个人智能体增多而账单变大，失误、安全与电力供应将构成主要限制。对于「2027年出现超级人类AI」的预测，文章强调这是严肃人士的真实判断而非既定事实，无任何单一实验室独立完成这一进程，OpenAI、谷歌、Anthropic、Kimi、DeepSeek等均各有推进；文中同时回顾了缩放定律、AlphaFold 2、DALL·E、Copilot、Stable Diffusion与开放权重扩散等基础节点。",
+      "link": "https://www.marktechpost.com/2026/12/31/ai-in-2027/",
+      "source_file": "sources/2026-12-31_AI in 2027_ What to Expect, and How We Got Here Fr_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Anthropic 利用基于结果的策略进行代码审核，将回滚数量减少了三分之二",
+      "source": "InfoQ",
+      "digest": "InfoQ报道，Anthropic工程团队重新设计代码审核工作流以应对AI编程带来的合并量激增：Claude Code CLI及网页、桌面、移动端的拉取请求量约每45天翻一番，2026年6月至11月每周合并变更从3099增至38876，增长超12倍，部分团队靠Slack自动审批频道互相解锁，另一些则积压数周。团队指出仅添加AI审阅者而保留人工逐次批准无法解开瓶颈，据此开发处于测试期的确定性策略引擎Claude Approvals，对每个拉取请求应用预定义规则与细粒度分类器，按变更类型而非整个文件判定敏感度，并识别评审后后续推送是否实质改变请求初衷或风险；若仍在已批准范围内则可直接合并。评估数据集基于12个月内可追溯至生产事故、热门GitHub问题、回滚、修复后回归及金丝雀推广失败等实际结果构建，到2026年9月底系统可捕获近80%真实历史事件。双层反馈循环中，内层结合代码审核、安全扫描与风险分类器分派零至两位人工审核员，外层每日核查生产结果以重校准分类器。策略约束与架构债务被明确区分，计费、用户数据、安全、认证、凭证与合规流程仍需人工监督；启动序列重构为最小组件也隔离了无关代码风险。截至11月初，四个代码库96%的变更仅经一人或更少人工审核合并，约三分之一零人工审核；6月至10月每千次合并回滚从4.9降至1.6，月度合并量从13362增至100788，审批中位等待从5小时缩至2小时、合并到生产从11小时缩至4小时。",
+      "link": "https://www.infoq.cn/article/FC5OgZvht6phZr84pN7y",
+      "source_file": "sources/2026-12-31_Anthropic 利用基于结果的策略进行代码审核，将回滚数量减少了三分之二_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Anthropic岁末大乱斗：Amodei年终宣言如“废话”，开发者困境明年继续",
+      "source": "InfoQ",
+      "digest": "InfoQ梳理岁末围绕Anthropic的多重争议。《纽约时报》披露SpaceX工程师秘密收集约10万个Claude分步完成编程任务的样本用于训练Grok，原计划收集100万个、合计约5000亿Token；马斯克回应称Grok训练约130万亿Token、这些样本无足轻重，并表示是自己下令暂停SpaceX与特斯拉使用Anthropic，起因是数据污染与知识产权争议。报道称参与训练Grok的人员被永久取消访问权限，Anthropic还获得审计SpaceX模型使用方式的权利，双方同时在Colossus 1算力上保持最高达1205亿美元的合作。文章对比两家公司服务条款，指出客户拥有输出权利与禁止用于训练竞争模型的限制分列不同条目，Grok企业条款同样禁止蒸馏。个人开发者侧，巴西研究者Victor Taelin称支付10万美元后研究请求被拒且退款遭驳回，Codex负责人公开留言招揽；另有开发者反映Claude以版权为由拒绝处理其本人上传至YouTube的视频，以及Claude Opus 5.6重构代码时删除其认为不道德的功能。12月31日，Anthropic CEO Dario Amodei发长帖确认公司本周遭遇网络攻击，称能否挡住攻击有时看运气，计划2027年1月加大安全投入。文章认为这些风波共同指向Anthropic最看重的安全二字，并引述社区关于模型蒸馏边界与条款许可的讨论。",
+      "link": "https://www.infoq.cn/article/kBF3Us7OeLiPCrhyIW9s",
+      "source_file": "sources/2026-12-31_Anthropic岁末大乱斗：Amodei年终宣言如“废话”，开发者困境明年继续_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "谷歌云开源SpannerCG：面向编程智能体的共享代码图谱",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost报道，谷歌云开源面向编程智能体的代码图谱工具SpannerCG，以共享图谱查询替代逐文件搜索，目标是降低智能体寻找代码所消耗的轮次与Token。谷歌团队称智能体常把40%至60%的轮次与Token花在找代码上，内部测试报告Token最多减少50%、工具调用最多减少65%，但未公布具体仓库、模型与运行次数，且节省幅度随代码库、语言、推理强度与运行框架变化。SpannerCG源自MIT许可的本地工具CodeGraph，由平台团队通过census选择文件、index构建并发布图谱、sync从CI仅同步变更文件；符号为节点、引用为边，调用搜索转为图遍历，默认按名称尽力匹配，也可导入构建生成的SCIP文件获得编译器校验引用，某项Django外部测试中已解析引用比例从59%升至97%。智能体主要通过spannercg_explore工具获取相关源码、调用路径与依赖方，并可查询未克隆的仓库。当前版本0.1.19列出34种语言，CLI要求Node.js 22.16以上，图谱运行在Spanner Enterprise或Docker中的Spanner Omni。三项独立本地测试结果为：72次Claude Code会话中5项任务的工具调用中位数下降、仅1项Token下降52%而Django问题增加79%；另一测试中Antigravity降11.2%、Claude Code增11.9%；第三项工具调用从17降至8但Token由232K升至250K。文章指出工具调用减少与Token减少并非同一件事，小规模本地测试尚未覆盖多仓库共享图谱的目标场景。",
+      "link": "https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/",
+      "source_file": "sources/2026-12-31_Google Cloud Open-Sources SpannerCG, a Code Graph _MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Kiro Crew 保障软件工厂每周千条 PR 稳定交付",
+      "source": "InfoQ",
+      "digest": "InfoQ报道，亚马逊开源编程智能体工作空间Kiro Crew团队发文回应「三名工程师七天内合并1000个PR」的声明，详述支撑高吞吐的五阶段质量管控体系。团队将约20%时间投入自动化基础设施，把测试覆盖率推高至90%以上并以100%为目标。第一阶段引入自动评审机器人并要求合并前处理完所有意见，却因意见不断新增反而增加摩擦；第二阶段引入问题严重程度分级，阻塞级须在同PR修复、次要意见转为后续跟进，并由第二个AI评审器一次性找出实质问题；第三阶段迁移到GitHub后接入持续集成与隔离测试Pod，为每个PR附上截图与视频，评审按设计、第一性原理、UX等角色拆分，并用不同系列模型构建评审器以避免同源模型的认知盲区；第四阶段将测试纳入智能体循环，内置prepare-pr技能执行「修复—复检」直至PR变绿，把80多项检查合并为统一就绪标志，简单PR自动批准合并；第五阶段设置发布门禁与智能体真实应用测试，并辅以每小时合规检查、每日安全扫描和持续尝试突破护栏的机器人。团队还针对评审修复循环中小改动滚成子系统的问题加入复盘与conductor智能体策略调整，并要求安全修复尽量精简。文章提及Claude Code团队将评审周期上限设为三轮、HubSpot用裁判智能体过滤低价值评论、Netflix只发布经验证的阻塞性问题，相关工作流与技能已在Kiro Crew仓库开源。",
+      "link": "https://www.infoq.cn/article/jykKeNfwExF3imqZfjEM",
+      "source_file": "sources/2026-12-31_Kiro Crew 保障软件工厂每周千条 PR 稳定交付_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "一觉醒来被 CTO 灵魂拷问：Jira 创始人亲测无人软件工厂，揭秘行业烧掉十万美元 Token 却全盘搞砸的真相",
+      "source": "InfoQ",
+      "digest": "InfoQ编译Latent Space对Jira联合创始人、Atlassian CEO Mike Cannon-Brookes的深度访谈。他直接否定「无人软件工厂」概念，主张「有生命的软件工厂」，认为人类需投入同等甚至更多精力持续维护与演进工厂本身，不是所有代码都需要审查，也不是所有代码都不需要审查，真正难题是判断哪些需要。他透露自己多次让Agent通宵执行任务，醒来发现一夜烧掉数千美元并收到CTO追问，而行业内有人烧掉十万美元Token后彻底搞砸；若未做小规模验证便放大一千倍，即便单轮准确率99%，误差累积也会产出只能丢弃的结果。Atlassian 11月AI SDLC Index显示227家企业样本中AI编写代码占合并代码69.7%，但近万名研发人员的PR与合并量激增使CI等待成为新拥堵点，组织交付效率未必同步提升。访谈还提出代码留存率、哪些变更可跳过审查等新问题，并介绍Atlassian用拥有超2500亿对象与连接的Teamwork Graph为Agent注入企业记忆，在特定案例中降低20%至40%以上Token消耗，且相比MCP更推荐CLI以节省Token；Story Factory可读取Swift客户端并以React、HTML和CSS在像素级复刻，一次生成20段4K演示视频。他强调从Prompt、Skills、Agent到Harness、Context、Loops、Factories需要组织逐步掌握，团队协作仍是AI时代的基本方式。",
+      "link": "https://www.infoq.cn/article/dvlBk8Ef92u5bF5A4eAR",
+      "source_file": "sources/2026-12-31_一觉醒来被 CTO 灵魂拷问：Jira 创始人亲测无人软件工厂，揭秘行业烧掉十万美元 Token 却_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "微软给 10 亿人推了个用 Claude 一周 vibe 出来的 Win11 内置应用",
+      "source": "InfoQ",
+      "digest": "InfoQ报道，微软公开称用Vibe Coding方式重做Windows 11内置「照片」应用中的图库，核心文件直接命名为VibePhotos，并于2026年11月16日全面推送至超10亿Windows 11用户，前端代码主要由AI Agent编写。项目起于2026年3月一次内部黑客松，团队原计划复用OneDrive网页版替换旧版照片应用，几名工程师尝试一周内用AI重构桌面端图库，选用Claude Code并在5月起向GitHub Copilot迁移、底层混用Anthropic与OpenAI模型；3月18日微软放弃原方案切换至新代码库，五周内提交达1021次，绝大部分由AI Agent编写。团队随后遇到Agent缺乏长程上下文记忆的问题，修复新Bug时反复带回旧Bug，被迫将精力从写代码转向建护栏，沉淀30多套可复用Agent规范技能、搭建6个分别盯无障碍、本地化与SQL查询安全等边界的并行评审Agent，并用AI模拟跑通47000张本地照片的连续滚动压测。Windows Latest逆向Build 26300发现VibePhotosUtilities.cpp等源文件名及72个独立SQL查询文件，其中179条遗漏注释包含禁止复用代码块以常规图库文件夹过滤的警告；架构上弃用WinUI 3，改用HTML、JavaScript与WebGL编写网页应用并塞入Edge WebView2容器，形成双击看图用57.2MB原生Photo Viewer、从开始菜单启动604MB网页应用的双轨制。依附OneDrive运行导致卸载过OneDrive的用户更新后照片应用消失，引发社区吐槽。前微软项目经理Daniel Kornev与前高管David Sobeski公开质疑该框架选择，认为应回归WinUI 3或C++、Win32原生开发。",
+      "link": "https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X",
+      "source_file": "sources/2026-12-31_微软给 10 亿人推了个用 Claude 一周 vibe 出来的 Win11 内置应用_InfoQ.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "8192张昇腾芯片训的国产大模型，开源了！智能指数超DeepSeek",
+      "source": "智东西",
+      "digest": "中国电信人工智能科技有限公司星辰AGI实验室开源星辰语义大模型Xing4.1-Flash，全程基于8192张昇腾910C芯片与国产训练框架昇思MindSpore训练，采用稀疏MoE架构，总参数285B、单次激活17B，原生支持1M Token上下文，主打智能体编程与长程复杂Agent任务，已在Hugging Face以Apache 2.0协议开放，可通过Transformers、SGLang、vLLM加载部署。第三方机构Artificial Analysis智能指数中该模型得33分，领先Muse Glimmer 1.5与DeepSeek-V4.1-Flash-1017，落后于DeepSeek-V4.1-Flash-1214、Claude Haiku 5.5与Grok 4.7。官方基准显示，Terminal-Bench 4.1得50分、Terminal-Bench-Science 0.1得32分、DeepSWE v1.1得73.5分，Toolathlon与WorkspaceBench-lite均领先对比的DeepSeek与GLM-5.3，CyberGym得89.8分、IFBench得80分，MMLU-Pro得86.8分略低于两款对比模型。软硬件协同方面，团队针对昇腾910C矩阵算力占比高、向量计算受限的特点适度增加宽度、降低深度以提升Cube单元利用率，采用MLA、DSA与IndexShare注意力架构并通过每4层共享索引将索引计算减少75%，定制词表使Agent场景Token压缩率提升16%、Coding场景提升23%。后训练依托自研TeleGym平台串起任务执行、评估、轨迹构建与强化学习闭环，模型已适配Codex、OpenCode、Pi、Claude Code、WorkBuddy等主流Agent运行框架。",
+      "link": "https://mp.weixin.qq.com/s/Iv-oY8OcZY_FuWFW7k1plg",
+      "source_file": "sources/2026-12-31_8192张昇腾芯片训的国产大模型，开源了！智能指数超DeepSeek_智东西.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-31",
+      "title": "清华三兄弟：Skydive还需要更本质的创新",
+      "source": "量子位",
+      "digest": "量子位报道，清华类脑计算研究中心背景的晰见科技发布时空稀疏视觉大模型XeeAGI-Vision，三位核心成员吴双、杨哲宇、王韬毅参与的研究曾登上《Nature》封面。与传统视觉大模型用均匀网格将整帧画面全部切为Token不同，XeeAGI-Vision通过时间差分与空间差分两道动态筛选，只对变化区域与关键细节高频、高精度采样，静止背景粗尺度带过，视觉Token消耗削减近九成，从而支持4K高分辨率与30FPS高帧率视频理解。在21项视频理解Benchmark中，模型以66.6分平均成绩在开源模型中排名第一，与闭源GPT-6 Sol仅差0.8分，高帧率与运动理解、视频时序定位、三维空间理解三个细分维度均列第一。4K测试中像素增至720P的9倍而视觉Token从14080降至1478，首Token延迟116毫秒；30FPS下连测8次均捕获仅持续0.1秒的蓝绿色电弧，Token减少83%。配套的电脑操作智能体Xeedive在极速打靶中2.5秒击中30靶，为OpenAI Skydive的9.12倍，每帧仅耗176个视觉Token、上下文占用13.9%；Minecraft场景48.29秒跑通砍树至挖石6步长程任务，速度为Skydive的3.23倍。团队还推出端侧Token Camera与云端Token Server，主张给AI看的视觉技术将与给人看的视觉技术分化为两条赛道，XeeAGI系列后续将在Hugging Face开源。",
+      "link": "https://mp.weixin.qq.com/s/q2fjiWL6_ESVVLUycwL8BQ",
+      "source_file": "sources/2026-12-31_清华三兄弟：Skydive还需要更本质的创新_量子位.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2026-12-31",
+      "title": "2026年，大厂明星智能体产品“集体阵亡”，一个时代结束了",
+      "source": "智东西",
+      "digest": "智东西报道，字节扣子火山引擎旧版企业套餐下线、百度文心智能体平台正式停运，此前腾讯元器已于11月9日停服，OpenAI旗下Agent Builder与Evals也于11月底停服；与此同时，LangChain完成3亿美元C轮融资、估值30亿美元，Dify完成3000万美元Pre-A轮融资，非与智能累计融资超1000万美元并在成立首季获得企业付费订单，有赞经营智能体「有赞龙虾」已服务3万多家付费商家、累计完成5000万次任务。文章分析，头部大模型已能自主拆解任务与调用工具，加上公众号智能回复等宿主应用自带能力，夹在中间的通用Agent Builder独立价值变薄，Anthropic移除Sprint机制等实验也显示部分复杂编排脚手架不再必要。企业采购理由转向成本、易用、增长与数据安全：Dify企业版帮助马士基将同一应用开发从4人4个月压缩至1人2周，截至2025年底部署约90个业务应用；中望软件因核心源码与工程知识需留在内网，引入非与智能私有化平台一个月后追加采购并在11月下了第三单。IDC数据显示，2025年中国智能体开发平台软件收入约20亿元，其中私有化约17.5亿元、占近九成，火山引擎、腾讯云、阿里云位列前三，超一半份额分散在其他厂商。阿里云AgentCore、华为云智果AgentArts正把重心转向构建、运行与治理环节，开发工具、运行与监控可能分属不同厂商。",
+      "link": "https://mp.weixin.qq.com/s/8GwQmWkmnqQC-dlg1WZ-Cw",
+      "source_file": "sources/2026-12-31_2026年，大厂明星智能体产品“集体阵亡”，一个时代结束了_智东西.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "2026：AI从“能力竞赛”走向“自主行动”，同样，软件研发的执行主体与分工方式正在改写",
+      "source": "软件工程3.0时代",
+      "digest": "文章将2026年AI的主线概括为从回答问题、生成内容的工具转向理解目标、调用工具并在一定范围内独立完成工作的行动系统，软件工程随之从人使用AI开发软件转向人定义目标与规约、Agent承担工程执行。基础模型方面，作者引用斯坦福《2026 AI Index Report》称中美顶尖模型性能差距显著缩小，2026年3月Anthropic领先中国顶尖模型约2.7%；开放权重成为产业力量，OpenRouter截至11月开放权重模型开发者前十中七家为中国公司，中国模型占其开放权重Token使用量83%，Vercel AI Gateway中开放权重Token占比升至62%。Agent竞争延伸至工具链与执行环境，DeepSeek于8月开源Harness框架，三个月后官方API日活达154万、第三方插件约3.5万个；麦肯锡8月调查显示年收入超10亿美元企业中40%正规模化应用AI Agent、31%规模化应用软件编码Agent，32%因可借助Agentic Coding自建软件而放弃采购外部产品。对软件工程，文章提出工作对象从代码扩展为工程任务，执行由人定义目标、Agent连续推进，形成人定目标与规约、Spec表达需求、Agent执行、Harness提供环境与过程控制、质量工程独立验证的新分工，并以规约工程、驾驭工程、质量工程三支柱闭环。末段提示须避开基准高分等同通用工程能力、多步执行等同真正自主、工具普及等同组织转型、代码变便宜等同交付总成本下降等五种误判。",
+      "link": "https://mp.weixin.qq.com/s/0wmUFUwhc7eYdU5BPX-W2w",
+      "source_file": "sources/2026-12-31_2026：AI从“能力竞赛”走向“自主行动”，同样，软件研发的执行主体与分工方式正在改写_软件工程3.0时代.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "一个 Agent 跑通之后，企业靠什么把智能变成生产力？",
+      "source": "InfoQ",
+      "digest": "InfoQ围绕企业如何从单个Agent跑通走向规模化应用展开讨论，阿里云智能集团研发副总裁周琦以「缸中之脑」作比，称模型像缸里的大脑，Harness是接入眼睛手脚的躯壳，为Agent提供工具、上下文与执行流程。周琦将企业构建Agent的关键要素概括为Model、Harness与Context，认为模型能力正像电力一样成为可调用的基础资源，平台层应统一提供身份校验、工具接入、运行观测等共性工程能力，各团队再按业务需要选择Harness，避免个人自建形成割裂应用；InfoQ内部曾让Agent用Computer Use模拟点击后台页面，反而带来误操作风险与额外Token消耗，说明稳定接口与权限边界仍需专业工程能力。远东控股的客情研报是典型案例：过去人工搜集整理一份线索报告需2至3小时，如今在AgentCore上由研报主理智能体与四个专项智能体协作，分别负责研究框架编排、经营动态、工商与风险核验、历史交易分析和招投标识别，报告可在2分钟内生成。远东将模型调用、知识库检索、工具接入与多智能体协作交给平台，自身集中投入客户研究框架、业务规则与判断标准，并要求业务人员从设计阶段参与、上线后持续运营。截至2026年11月，远东已开通25个工作区、部署62个智能体和10个协作团队，覆盖11家产业子公司，为约2000名核心员工提供支持。",
+      "link": "https://mp.weixin.qq.com/s/5Q1M_mFPqdpM3oKNndkVLQ",
+      "source_file": "sources/2026-12-31_一个 Agent 跑通之后，企业靠什么把智能变成生产力？_InfoQ.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "让 Agent 住进操作系统，龙蜥想清楚了两件事",
+      "source": "InfoQ",
+      "digest": "InfoQ报道12月29日举行的2026龙蜥操作系统大会，主论坛发布《面向智能体的操作系统演进与实践研究报告》，提出Agent正成为操作系统需长期承载的新型工作负载，并参与操作系统自身研发、测试与运维，演进同时发生在运行侧与研发侧。报告将智能体操作系统能力框架划分为内核与驱动、运行环境、公共服务、任务服务四层，以应对任务状态跨进程保存、按阶段调度资源、权限细化到具体操作、中断后恢复现场与核验结果等新要求；郑纬民院士提出未来衡量操作系统竞争力还需看同等算力下能稳定承载多少智能体，周明辉指出执行路径不再预先确定，生态成果需经换芯片、换场景的跨场景验证。OpenAtom OpenAnolis委员会主席马涛透露龙蜥技术已累计支撑超10亿次Agent运行，计划2027年发布Anolis OS 27作为AI原生操作系统落点，围绕自然语言交互入口ANOLISA·cosh、快照回滚与资源调度、以及将Agent引入软件包选型、补丁维护、门禁与构建发布等研发环节展开；对比测试中峰值内存占用降低20%、任务完成速度提升10%，Token节约插件在测试案例节约约70%Token，Kitta门禁准确率97.6%、意见采纳率71.5%，内核CI补丁验证月均从一季度949个升至9至11月4391个，超八成内核CVE修复可由智能体自动完成。分论坛还呈现中兴通讯关于工具处理耗时最高超90%、Arm嵌套虚拟化MicroVM隔离、阿里云异步RPC与去冗余KV Cache优化、沐曦InferAtlas性能建模偏差校正等底层实践。",
+      "link": "https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI",
+      "source_file": "sources/2026-12-31_让 Agent 住进操作系统，龙蜥想清楚了两件事_InfoQ_176036.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "鹏城实验室 - MindSpore HyperParallel - openJiuwen联合首发 HyperInfraRSI：开启昇腾超节点训练系统自我进化",
+      "source": "CSDN",
+      "digest": "鹏城实验室·鹏城云脑与华为HyperParallel团队联合发布面向昇腾超节点的HyperInfraRSI，探索训练基础设施的递归自我改进并公开技术报告与开源仓库。方案把调优分为当前训练任务优化与跨任务经验学习两个相连循环：Agent在JiuwenSwarm中加载调优技能、读取代码与训练记录，依据设备轨迹找出拖慢训练的操作，通过HyperParallel落实并行配置、模型代码与算子改动，经固定基线、输出与梯度对齐、轨迹核验及至少20个稳态步独立复测后，把通过验收的版本作为下一轮基线；换到新模型时先查历史试验与相近条件再决定起点。在双机16个昇腾910B die上调优Qwen3-8B时，Agent启用RMSNorm、GQA注意力与SwiGLU三项算子融合，自动回退无效尝试，结合微批量与图编译把MFU从23.7%提升至32.9%。以DeepSeek V4.1 Flash在256个die上的轨迹为例，Agent通过将各进程轨迹放回同一时间线识别计算与通信重叠，再定位必须等待的环节；自动并行搜索组件SAPP ND在昇腾A3上对7种布局的显存估算相对实测偏差为-2.6%至+1.1%。团队对比117次各跑30步的实验发现，只看第4至8步平均步时波动可达快10.8%或慢22.5%，其中15次偏差超3.7%，故正式测速须关闭剖析并独立复测；GLM-4上SwiGLU打包候选因梯度范数偏离6.38%超过5%容差被退回。五个模型实测中，Qwen3.5-9B文本主干步时从54.598秒降至9.603秒、提速5.69倍，MFU从6.41%升至36.44%；经验沉淀为Skill与回归测试后，同样8项检查判断正确数从2项增至8项，六次模型接入需人工介入的决策从5次减到0次。",
+      "link": "https://mp.weixin.qq.com/s/ADj7tyJ-P06GWmEZTKiyQw",
+      "source_file": "sources/2026-12-31_鹏城实验室 - MindSpore HyperParallel - openJiuwen联合首发 HyperInfraRSI：开启昇腾超节点训练系统自我进化_CSDN.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "程序员用AI提效，最后给产品经理创造了就业机会！Suno首席产品官：我原以为AI能让企业少招PM，结果恰恰相反",
+      "source": "51CTO技术栈",
+      "digest": "51CTO技术栈整理AI音乐平台Suno首席产品官杰克·布罗迪访谈，核心观点是AI提高程序员效率后，产品经理需求反而增长。布罗迪称过去十年科技公司大致每8至10名工程师配一名产品经理，如今借助AI同样10人可完成过去50人的工作，产品经理要操心的决策随之增多，需要提高其在研发团队中的占比，但不会机械扩大五倍；主持人也观察到设计师招聘基本停滞，而产品经理成为其跟踪的产品团队中招聘需求增长最快的岗位。布罗迪认为，当任何人都能用AI做出可用原型，拉开差距的是选对值得做的事的判断力与审美，各小组各自出色却可能让公司走向不同方向，产品经理需促成共识。谈及Suno产品实践，他强调用户只说一次想要什么便给两个版本，既让用户理解生成结果的差异，也让团队从选择中了解偏好，同时不能一味汇总多数偏好以免模型只剩流行风格；模型升级需分曲风评估，而非只看总胜率。他还提到与用户留存最密切的是做出满意作品后回到工具里回听，团队应复盘成功项目而非只复盘失败项目。文章同时梳理了AI降低音乐创作门槛、专业音乐人空间与工具演进的关系，指出技术门槛降低后判断力、创造力与审美更重要。",
+      "link": "https://mp.weixin.qq.com/s/8EGp2BykFrkLahgA7L_tZw",
+      "source_file": "sources/2026-12-31_程序员用AI提效，最后给产品经理创造了就业机会！Suno首席产品官：我原以为AI能让企业少招PM，结果恰恰相反_51CTO技术栈.md",
+      "category": "其他",
+      "is_model_related": false
+    },
+    {
+      "date": "2026-12-31",
+      "title": "腾讯全员邮件：让所有核心业务站在AI革命最前线",
+      "source": "财联社AI daily",
+      "digest": "财联社AI daily报道，腾讯总办发布全员邮件，披露Hy模型进入国内第一梯队、Token调用量跃升至每天100T以上，WorkBuddy成为AI ToB办公行业第一，小微融入微信生态，元宝产品体验与留存持续提升。邮件同时提出三大方向：一是坚定发展AI新业务，二是让所有核心业务站在AI革命最前线、开启新一轮创业，三是以联合作战凝聚整体优势，使整个腾讯在AI时代获得新生。《科创板日报》记者就相关内容向腾讯寻求置评，截至发稿暂未获得回复。",
+      "link": "https://mp.weixin.qq.com/s/RRvFa9qwLpXeoyRVyE3-Cg",
+      "source_file": "sources/2026-12-31_腾讯全员邮件：让所有核心业务站在AI革命最前线_财联社AI daily.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-30",
       "title": "Copilot Fusion 优化智能体编码任务的每一轮交互以降低成本",
