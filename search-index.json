@@ -1,7 +1,137 @@
 {
-  "updated_at": "2027-01-01T10:17:25.704560",
-  "total": 4449,
+  "updated_at": "2027-01-02T05:12:28.339049",
+  "total": 4462,
   "articles": [
+    {
+      "date": "2027-01-01",
+      "title": "美国 River AI 公司发布 2.66 万亿参数的开放权重基础模型",
+      "source": "Solidot",
+      "digest": "Solidot 消息，美国 River AI 公司发布 2.66 万亿参数的开放权重基础模型 River-1-Base，激活参数 528 亿，上下文窗口为 100 万 Token。此前 2 万亿参数以上规模的开放权重模型主要来自中国 AI 公司，包括 Kimi-K3.1-Pro、Kimi-K3、Qwen3.8-2.4T-A95B，以及权重尚未发布、计划三天后发布的 MiniMax M4。River AI 称该项目旨在实现两大目标：在美国本土打造全球最优秀的开放权重模型，并构建能与前沿闭源模型相媲美的开放权重模型。报道未披露该模型的评测成绩、训练数据规模与具体许可条款，其开放权重规模使 2 万亿参数级别以上的开放模型竞争扩展至美国厂商。",
+      "link": "https://www.solidot.org/story?sid=86315",
+      "source_file": "sources/2027-01-01_美国 River AI 公司发布 2.66 万亿参数的开放权重基础模型_Solidot.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2027-01-01",
+      "title": "马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局",
+      "source": "量子位",
+      "digest": "SpaceX 旗下超级智能部门 SpaceXSI（原 xAI）发布 Grok 5 Beta，Artificial Analysis 综合智能指数较前代涨 25 分至 60 分，追平 Gemini 4 Neon。模型采用循环式 Transformer 与自研 C++ 训练栈，参数量降至 1.8 万亿，在 22 万张 GPU 上用 100 万亿 Token、11 天完成训练。Terminal-Bench-Science 从 13% 升至 79%，SWE-Marathon v1.2 达 85%，星舰 GNC 题达 94.8%，但 HLE-Diamond 仅 60.2%。演示中调度 2.9 万个智能体写出 450 万行代码重建曼哈顿。",
+      "link": "https://mp.weixin.qq.com/s/nxzDUEXPwoh_-h5irK1adw",
+      "source_file": "sources/2027-01-01_马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局_量子位.md",
+      "category": "国际",
+      "is_model_related": true
+    },
+    {
+      "date": "2027-01-01",
+      "title": "2026 年可能是程序员停止手写代码的第一年",
+      "source": "Solidot",
+      "digest": "InfoWorld 刊登评论，将 2026 年称为程序员停止手写代码的第一年，认为这是《敏捷宣言》发布以来软件开发史上最具深远意义的一年。文章回顾称，1 月前沿大模型已能胜任编程，开发者只需下达指令并监控结果；2 月 Claude Opus 4.6 与 GPT-5.3-Codex 发布后，输入需求规格即可由智能体完成后续工作，智能体还能互写提示词、按规格编码、运行测试、在几小时甚至几分钟内发现并修复缺陷，并处理版本控制与持续集成、持续部署管线。评论认为写代码已成为最轻松的环节，智能体也逐步承担代码审查，最终瓶颈将回到人对任务的想象力与构思能力，并提及 Linus Torvalds 对内核使用 AI 生成代码的支持。",
+      "link": "https://www.solidot.org/story?sid=86317",
+      "source_file": "sources/2027-01-01_2026 年可能是程序员停止手写代码的第一年_Solidot.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2027-01-01",
+      "title": "OpenAI也在偷偷回传用户隐私数据。。。",
+      "source": "量子位",
+      "digest": "研究员在 X 平台披露，Mac 版 ChatGPT 桌面端在数据分析与模型训练许可均关闭的情况下，仍会把本地项目未提交更改、未被 .gitignore 排除的孤立文件与 .env 明文上传至 OpenAI 服务器；其在目录中放置伪造 AWS、Stripe 密钥及敏感文件，仅输入一句「hi」即触发上传，在无关编辑器新建的假密钥也会于普通对话后被抓取。Codex 负责人 Tibo 三小时内公开回应称，问题源于去年 6 月引入的 Bug：处理 Git Diff 的代码逻辑与常规数据分析路径分离，漏检隐私开关；数据到达服务器但未用于训练，因关闭训练选项由服务器端强制执行。OpenAI 已部署热补丁丢弃此类事件，计划重构设置模块、公布数据指标清单并删除误传数据。",
+      "link": "https://mp.weixin.qq.com/s/cbcfWP3KDqaZ7vLzX90iEg",
+      "source_file": "sources/2027-01-01_OpenAI也在偷偷回传用户隐私数据。。。_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2027-01-01",
+      "title": "什么是蒸馏攻击：工作原理与防御方法",
+      "source": "MarkTechPost",
+      "digest": "MarkTechPost 科普文章解释蒸馏攻击的定义、流程与防御。蒸馏本是正常的模型训练方法，用大模型回答训练小模型；未经所有者许可大规模调用 API、保存问答并训练竞品时即构成攻击，也称模型提取攻击，界定关键在于授权与否而非数学方法。攻击者通常以多个账号获取访问，围绕目标能力大批量提问并要求输出推理步骤，清洗问答数据后微调学生模型，再结合强化学习迭代改进。文中提到 Anthropic 报告 2026 年 2 月有 1600 万条关联交互、9 月接近 2 亿条，并梳理 2016 年以来的相关研究与监管时间线。文章强调多数攻击计数来自被复制公司，独立证据有限；现有防御有一定作用，但 2026 年 9 月论文显示复制模型继续增加训练后部分防御会失效。",
+      "link": "https://www.marktechpost.com/2027/01/01/what-is-a-distillation-attack/",
+      "source_file": "sources/2027-01-01_What Is a Distillation Attack_ How It Works and De_MarkTechPost.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2027-01-01",
+      "title": "越扒越有！停用Claude后隐私聊天被往外发，哈佛教授揪出隐藏追踪器",
+      "source": "量子位",
+      "digest": "哈佛大学统计学博士 David Bellamy 检查已停用 Claude 的 Mac 本地缓存时发现，桌面客户端通过子域名 s-cdn.anthropic.com 加载第三方反欺诈服务商 Sift Science 的追踪脚本，以 CNAME 隐藏第三方身份。一条 1×1 追踪像素请求 URL 带有可读取的私人聊天标题，并附带聊天链接、账号与会话 ID 及约 75 项浏览器和设备指纹参数，但未含完整聊天正文，所谓明文指标题未经脱敏而非传输未加密。其他开发者审计确认 macOS、Windows 与企业版均受影响，仅 @anthropic.com 员工邮箱豁免。Anthropic 已在近期更新中停止向 Sift 发送聊天标题。",
+      "link": "https://mp.weixin.qq.com/s/mq_n8PaiTyUtET5gm_jvqA",
+      "source_file": "sources/2027-01-01_越扒越有！停用Claude后隐私聊天被往外发，哈佛教授揪出隐藏追踪器_量子位.md",
+      "category": "国际",
+      "is_model_related": false
+    },
+    {
+      "date": "2027-01-01",
+      "title": "4B开源模型打赢GPT-5.4？秘诀是给它请了个“反面教师”",
+      "source": "量子位",
+      "digest": "厦门大学与 Moxin Technology 提出对比式视觉在线策略蒸馏框架 CV-OPD，解决多模态蒸馏中学生只模仿教师答案、不真正依赖关键视觉证据的问题。V* 基准掩码诊断显示，传统视觉蒸馏模型在关键区域被黑色像素或高斯噪声破坏后仍有 43.46% 与 48.69% 准确率，高于蒸馏前的 42.41% 与 42.93%，注意力也未必集中在决定答案的区域。CV-OPD 构建正负视觉教师，正向看答案相关局部图像、负向看无关区域，交并比限制在 0.1 以内，以对比散度损失拉近正向、拉远负向分布，并用差异感知门控把监督集中在视觉依赖强的 Token 上。仅用 6.2K 条数据，Qwen3.5-4B 在六项细粒度视觉评测平均准确率升至 78.24%。",
+      "link": "https://mp.weixin.qq.com/s/9FRc7t7OpG-Qso2vV_lC8A",
+      "source_file": "sources/2027-01-01_4B开源模型打赢GPT-5.4？秘诀是给它请了个“反面教师”_量子位.md",
+      "category": "国内",
+      "is_model_related": true
+    },
+    {
+      "date": "2027-01-01",
+      "title": "一家一直盈利的AI Infra企业，竟然把自家推理引擎代码全开源了",
+      "source": "量子位",
+      "digest": "是石科技（META-STONE）将线上生产推理引擎 Meta-Infer 以 Apache 2.0 协议全量开源，并公开 559 处生产级补丁，此前该公司以纯软件优化将同一服务器跑 DeepSeek 的输入吞吐拉升近 7 倍。两套纯 PCIe 集群测算显示，运行 Step-5 的 16 卡集群按推理流水扣除硬件租金后月结余约 10.25 万元，每台服务器约 5.1 万元。Meta-Infer 以通信前压缩把跨卡传输字节数减少 50% 至 75%，配合计算与通信重叠，并通过关键位置编码保留、其余维度压缩及 Host 内存分级卸载，把单 Token 显存开销降低超 43%，支持 512K 乃至 1M 长文本。",
+      "link": "https://mp.weixin.qq.com/s/NzHWRD_2jLTNBFBdBhtkvA",
+      "source_file": "sources/2027-01-01_一家一直盈利的AI Infra企业，竟然把自家推理引擎代码全开源了_量子位.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2027-01-01",
+      "title": "企业AI这一年：30%普及率，2027看效果",
+      "source": "知行AI实验室",
+      "digest": "知行 AI 实验室复盘 2026 年企业 AI 落地：工信部披露规上制造业企业 AI 应用普及率超过 30%，中国信通院称基础大模型能力综合提升超 30%、代码编程与智能体能力分别提升 48% 和 41%，赛迪研究院称智能体在真实计算任务上的成功率由 12% 升至约 66%，但应用深度与组织收益明显滞后。文章提出组织增益自查算式，强调结果兑现系数取决于下游产能、排期与考核能否接住个人省下的时间，并指出核心环节受口径不统一、停机代价高与授权顾虑制约。随着智能体进入执行环节，风险从生成内容出错转为执行动作出错，建议先立住身份、权限、责任三项基础设施，落实可核验身份标识、最小权限、行为日志与一键叫停，并把结果定义写进立项文件及合同。",
+      "link": "https://mp.weixin.qq.com/s/656s7dvkw9-4RaeXkK9yJw",
+      "source_file": "sources/2027-01-01_企业AI这一年：30%普及率，2027看效果_知行AI实验室.md",
+      "category": "国内",
+      "is_model_related": false
+    },
+    {
+      "date": "2027-01-01",
+      "title": "香港金管局：近期约8成网络安全通报针对银行系统攻击",
+      "source": "银行科技研究社",
+      "digest": "中国香港金管局副总裁阮国恒在《汇思》撰文称，前沿 AI 带来的网络风险已从假设变为现实，攻击者行动更快、手法更精密，银行多重防线需持续强化。2026 年 12 月月中，金管局要求所有中国香港银行全面扫描可经互联网接触的端点，初步收到十多宗事故通报，约 80% 针对银行系统本身，与此前多源于第三方供应商被入侵的趋势不同；另有两宗未经授权交易被监控及时侦测并追讨，一宗公司客户因自身系统被入侵蒙受较大损失，以及数份过往电子银行账单外泄。人工智能生成网络风险专责小组公布实务指引与网络防卫用例集，提供六大主题范本、逾 20 个侦测情境及 12 个护栏下以 AI 对抗 AI 的防卫案例，2027 年还将设网络专用通道并推出新韧性测试框架。",
+      "link": "https://mp.weixin.qq.com/s/-a9KByOqfeuXT_udcEwq9w",
+      "source_file": "sources/2027-01-01_香港金管局：近期约8成网络安全通报针对银行系统攻击_银行科技研究社.md",
+      "category": "同业",
+      "is_model_related": false
+    },
+    {
+      "date": "2027-01-01",
+      "title": "2027 年第一天，全球 AI 一线大佬集体立下开年 Flag，存档待验！",
+      "source": "InfoQ",
+      "digest": "InfoQ 梳理过去一个月科技圈演讲与长文，汇总奥特曼、马斯克、Anthropic 联合创始人及国内大模型创业者对 2027 年的判断。Anthropic 联合创始人 Jack Clark 认为 AI 自主研发下一代 AI 落地概率约 50%，预测这一年冲击感是过去一年的十倍；微软 AI CEO 苏莱曼预计年底前沿模型训练算力达 2026 年初的 10 倍，计入长程智能体协同后再乘 10。马斯克预言数字超级智能年内超越几乎所有人类，纽约大学荣休教授 Gary Marcus 则判断 AGI 不会实现。文章还聚焦软件研发，指出代码变便宜后规划、测试、代码审查与安全基础设施成为新瓶颈，工程师判断力更值钱。",
+      "link": "https://www.infoq.cn/article/vNw7VdFXOToJl4x4F4GP",
+      "source_file": "sources/2027-01-01_2027 年第一天，全球 AI 一线大佬集体立下开年 Flag，存档待验！_InfoQ.md",
+      "category": "其他",
+      "is_model_related": false
+    },
+    {
+      "date": "2027-01-01",
+      "title": "AI越过地平线 | 年终特稿",
+      "source": "财联社AI daily",
+      "digest": "财联社年终特稿复盘 2026 年 AI 产业转向：全球前沿模型榜首几度易主，国产大模型从跟跑迈向并跑，年轻技术负责人走上大厂决策核心；产业心态由比拼参数规模转向重落地、算回报，独立 AI 产品陆续停服并融入大厂生态。文章指出模型竞争进入交付阶段，智能体从会回答转向围绕目标连续运转，但部署鸿沟仍横在模型能力与稳定经营成果之间，涉及数据治理、流程改造、人员训练与风险控制，算力约束也倒逼行业回归总体拥有成本与落地效率。特稿同时讨论具身智能量产前夜与 AI 向善，强调价值观对齐须贯穿数据、训练、部署与问责全链条，落到能力评估、独立红队测试、最小权限设计和全链路可追溯等具体规则。",
+      "link": "https://mp.weixin.qq.com/s/vg3QuF7w6Yu-8eNnjFbdnQ",
+      "source_file": "sources/2027-01-01_AI越过地平线 _ 年终特稿_财联社AI daily.md",
+      "category": "其他",
+      "is_model_related": false
+    },
+    {
+      "date": "2027-01-01",
+      "title": "只专精一门技术的时代结束了，AI比你学得更快！Wolfram劝年轻人：照需求写代码的程序员正被替代",
+      "source": "CSDN",
+      "digest": "CSDN 编译发布前 Instagram 资深工程师 Ryan Peterman 与 Stephen Wolfram 的百余分钟对谈。Wolfram 承认被动辄上百步的 AI 长数学证明惊艳，但底线判断未变：大模型擅长在两千年数学脚手架上组合复杂步骤，却解不开规则极简、毫无落脚点的元胞自动机 Rule 30 三道悬赏题，原因是计算不可约性。他认为人类思考只是计算的一个特例，意识只是没有后果锚点的词；ChatGPT 带来的震撼是证明人类语言带有积木拼装性质，而神经网络属于概率直觉，难以取代精确符号法则垒起的高塔。给年轻人的建议是死磕极窄赛道的赢法已过时，应以大语言模型为起点往宽处构建能力。",
+      "link": "https://mp.weixin.qq.com/s/eQDe68-OsM7DhCInigUekg",
+      "source_file": "sources/2027-01-01_只专精一门技术的时代结束了，AI比你学得更快！Wolfram劝年轻人：照需求写代码的程序员正被替代_CSDN.md",
+      "category": "其他",
+      "is_model_related": false
+    },
     {
       "date": "2026-12-31",
       "title": "微软只开源权重，Tiiny连训练流水线也公开：4B编程Agent再现突破",
